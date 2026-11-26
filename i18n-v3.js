@@ -28,7 +28,8 @@
       if(!p||/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)||p.closest('[data-no-i18n]'))return NodeFilter.FILTER_REJECT;
       return n.textContent.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;
     }});
-    while(walker.nextNode())texts.push({node:walker.currentNode,en:walker.currentNode.textContent});
+    while(walker.nextNode()){const c=walker.currentNode.parentElement.closest('[data-i18n-ctx]');
+      texts.push({node:walker.currentNode,en:walker.currentNode.textContent,ctx:c?c.dataset.i18nCtx:''});}
     document.body.querySelectorAll('*').forEach(el=>{
       if(el.closest('[data-no-i18n]'))return;
       ATTRS.forEach(a=>{const v=el.getAttribute(a);if(v&&v.trim())attrs.push({el,a,en:v});});
@@ -38,10 +39,10 @@
     titleEn=document.title;
   }
 
-  function translateNode(en){
+  function translateNode(en,ctx){
     if(lang==='en')return en;
     const d=DICT[lang];
-    const v=d&&d[norm(en)];
+    const k=norm(en),v=d&&((ctx&&d[ctx+'|'+k])||d[k]); // "ctx|text" wins inside [data-i18n-ctx]
     if(!v)return en;
     const lead=en.match(/^\s*/)[0],trail=en.match(/\s*$/)[0];
     return lead+v+trail;
@@ -57,7 +58,7 @@
   function apply(next,persist){
     if(!LANGS[next])next='en';
     lang=next;
-    texts.forEach(t=>{const v=translateNode(t.en);if(t.node.textContent!==v)t.node.textContent=v;});
+    texts.forEach(t=>{const v=translateNode(t.en,t.ctx);if(t.node.textContent!==v)t.node.textContent=v;});
     attrs.forEach(t=>{const v=lang==='en'?t.en:lookup(t.en);if(t.el.getAttribute(t.a)!==v)t.el.setAttribute(t.a,v);});
     document.title=lookup(titleEn);
     if(metaDesc)metaDesc.content=lookup(metaDescEn);

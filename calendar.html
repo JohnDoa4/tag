@@ -4,33 +4,42 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Gatherings — Terapi Gibi Akademi</title>
   <meta name="description" content="Reading groups, workshops, trainings and courses. Choose a date and reserve a place.">
+  <link rel="preload" as="image" href="assets/hero-arches.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles-v4.css?v=chips32"><link rel="stylesheet" href="pages-v1.css?v=13"><link rel="stylesheet" href="calendar-v1.css?v=47"><link rel="stylesheet" href="table-v1.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,700&family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles-v4.css?v=read3"><link rel="stylesheet" href="pages-v1.css?v=14"><link rel="stylesheet" href="calendar-v1.css?v=51"><link rel="stylesheet" href="steps-v1.css?v=2">
   <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
-  <script src="locales-v3.js?v=grp3" defer></script><script src="i18n-v3.js?v=cal1" defer></script><script src="pages-v1.js?v=5" defer></script><script src="calendar-v1.js?v=13" defer></script><script src="auth-v1.js?v=3" defer></script>
+  <script src="locales-v3.js?v=read2" defer></script><script src="i18n-v3.js?v=crs1" defer></script><script src="pages-v1.js?v=7" defer></script><script src="calendar-v1.js?v=15" defer></script><script src="steps-v1.js?v=1" defer></script><script src="hero-v3.js?v=6" defer></script><script src="auth-v1.js?v=3" defer></script>
+  <script>/* hide the first screen until hero-v3.js starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},4000)})(document.documentElement)</script>
 </head>
-<body class="pg cal" id="top">
+<body class="pg cal hero-v3" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="header">
   <a class="brand" href="index.html" aria-label="Terapi Gibi Akademi home"><img src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi"></a>
   <button class="menu-button" aria-expanded="false" aria-controls="navigation"><span class="mb-label mb-menu">Menu</span><span class="mb-label mb-close">Close</span><svg class="mb-icon mb-burger" width="12" height="9" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M0 .5h12M0 4.5h12M0 8.5h12" stroke="currentColor" stroke-width="1"/></svg><svg class="mb-icon mb-x" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1"/></svg></button>
   <nav id="navigation" aria-label="Main navigation"><ul class="header-links">
-    <li><a href="calendar.html" aria-current="page">Calendar</a></li><li><a href="groups.html">Groups &amp; workshops</a></li><li><a href="courses.html">Courses</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li>
-    <li class="header-more-item"><details class="header-more"><summary>More</summary><ul><li><a href="psychotherapy.html">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
-    <li class="header-extra"><a href="psychotherapy.html">Psychotherapy</a></li><li class="header-extra"><a href="read.html">Read with us</a></li><li class="header-extra"><a href="contact.html">Contact</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="groups.html">Groups &amp; workshops</a></li>
+    <li><a href="courses.html">Courses</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="#">Blog</a></li>
+    <li class="header-more-item"><details class="header-more"><summary>More</summary><ul><li><a href="calendar.html" aria-current="page">Calendar</a></li><li><a href="psychotherapy.html">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
+    <li class="header-extra"><a href="calendar.html" aria-current="page">Calendar</a></li>
+    <li class="header-extra"><a href="psychotherapy.html">Psychotherapy</a></li>
+    <li class="header-extra"><a href="read.html">Read with us</a></li>
+    <li class="header-extra"><a href="contact.html">Contact</a></li>
   </ul>
   <div class="header-tools"><span class="header-languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr" data-lang="tr">TR</a></span><a class="login-btn" href="login.html">Log in</a></div></nav>
 </header>
 <main id="main">
-<section class="cal-hero" aria-labelledby="cal-title">
-<div class="cal-hero-bg"><img src="assets/hero-vases.jpg" alt="" width="1620" height="972" fetchpriority="high"></div>
-<div class="cal-hero-frame" aria-hidden="true"></div>
-<div class="cal-hero-fade" aria-hidden="true"></div>
-<div class="cal-hero-in">
-<ol class="crumbs cal-in" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Calendar</li></ol>
-<div class="cal-hero-row"><h1 id="cal-title" class="cal-in">Gatherings</h1></div>
-</div>
+<section class="home-hero hero-inner hero-calendar hero-fold" aria-labelledby="cal-title">
+  <div class="home-hero-art">
+    <div class="home-hero-bg" role="img" aria-label="A garden table set with books, flowers and tea beneath stone arches"></div>
+    <div class="home-hero-flare" aria-hidden="true"></div>
+  </div>
+  <ol class="crumbs hero-crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Calendar</li></ol>
+  <div class="home-hero-copy"><p class="eyebrow">Calendar</p><h1 id="cal-title">Ga<em>th</em>erings</h1></div>
 </section>
 
 <div class="cal-wrap">
@@ -42,52 +51,61 @@
 <p class="count-note" id="cal-note" role="status" aria-live="polite"></p>
 
 <div style="margin-top:.5rem;padding-bottom:clamp(3rem,6vw,5.5rem)">
-<ul class="ledger etable" id="cal-list"><li class="rv"><a class="ledger-row" href="event.html" data-type="workshop" data-price="free" data-month="nov">
-<div class="dnum"><strong>07</strong><b>NOV</b><span>SAT · 15.00</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/client-workshop-painting.jpg" alt="Participants painting fabric lampshades at a workshop" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Workshop</p><h3>An evening in colour</h3><p>Paint a fabric lampshade together at a shared table.</p><div class="tags"><span>3 hours</span><span class="tag-price" aria-hidden="true">Free</span></div></div>
-<div class="ledger-meta"><span class="price price--free">Free</span></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="event.html" data-type="workshop" data-price="free" data-month="nov">
-<div class="dnum"><strong>14</strong><b>NOV</b><span>SAT · 11.00</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/client-workshop-setup.jpg" alt="A table set for a morning drawing workshop" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Workshop</p><h3>Drawing at the table</h3><p>Sketch together with pencils and ink over a cup of tea.</p><div class="tags"><span>2 hours</span><span class="tag-price" aria-hidden="true">Free</span></div></div>
-<div class="ledger-meta"><span class="price price--free">Free</span></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="event.html" data-type="reading" data-price="paid" data-month="nov">
-<div class="dnum"><strong>14</strong><b>NOV</b><span>SAT · 18.30</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/book-read-people.jpg" alt="The book Read People Like a Book on a painted table" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Reading group</p><h3>One book, many stories</h3><p>Read at home, meet around one table and talk about what the book leaves with us.</p><div class="tags"><span>2 hours</span><span class="tag-price" aria-hidden="true">₺450</span></div></div>
-<div class="ledger-meta"><span class="price num">₺450</span></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="event.html" data-type="workshop" data-price="paid" data-month="nov">
-<div class="dnum"><strong>18</strong><b>NOV</b><span>WED · 19.30</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Workshop</p><h3>Clay, slowly</h3><p>An evening at the wheel. No experience needed, just curiosity.</p><div class="tags"><span>2.5 hours</span><span class="tag-price" aria-hidden="true">₺600</span></div></div>
-<div class="ledger-meta"><span class="price num">₺600</span></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="event.html" data-type="training" data-price="paid" data-month="nov">
-<div class="dnum"><strong>21</strong><b>NOV</b><span>SAT · 14.00</span></div>
-<figure class="frame frame--art" style="--ar:4/3"><img src="assets/conversation.png" alt="Two armchairs facing each other" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Training</p><h3>A closer look at human experience</h3><p>An introduction to the traces of trauma, with room for questions.</p><div class="tags"><span>5 hours</span><span class="tag-price" aria-hidden="true">₺1,200</span></div></div>
-<div class="ledger-meta"><span class="price num">₺1,200</span></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="event.html" data-type="reading" data-price="free" data-month="nov">
-<div class="dnum"><strong>28</strong><b>NOV</b><span>SAT · 17.00</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/book-thinking-fast-slow.jpg" alt="The book Thinking, Fast and Slow on a pink desk" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Reading group</p><h3>Short stories, long evenings</h3><p>Three short stories, one table, and as much tea as we need.</p><div class="tags"><span>2 hours</span><span class="tag-price" aria-hidden="true">Free</span></div></div>
-<div class="ledger-meta"><span class="price price--free">Free</span></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="course.html" data-type="course" data-price="paid" data-month="dec">
-<div class="dnum"><strong>03</strong><b>DEC</b><span>THU · 19.00</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/books.jpg" alt="An engraved open book with a leafy branch" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Course</p><h3>Reading slowly</h3><p>Six evenings with short novels, joining the same group throughout.</p><div class="tags"><span>6 evenings</span><span class="tag-price" aria-hidden="true">₺2,400 / course</span></div></div>
-<div class="ledger-meta"><span class="price num">₺2,400</span> <small class="small">/ course</small></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="event.html" data-type="workshop" data-price="paid" data-month="dec">
-<div class="dnum"><strong>05</strong><b>DEC</b><span>SAT · 15.00</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/workshop.jpg" alt="Hands assembling a mosaic lamp" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Workshop</p><h3>Glass and light</h3><p>Build a small mosaic lamp from coloured glass.</p><div class="tags"><span>3 hours</span><span class="tag-price" aria-hidden="true">₺500</span></div></div>
-<div class="ledger-meta"><span class="price num">₺500</span></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li><li class="rv"><a class="ledger-row" href="course.html" data-type="course" data-price="paid" data-month="dec">
-<div class="dnum"><strong>12</strong><b>DEC</b><span>SAT · 11.00</span></div>
-<figure class="frame" style="--ar:4/3"><img src="assets/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy"></figure>
-<div class="ledger-copy"><p class="eyebrow">Course</p><h3>Thinking with our hands</h3><p>A four-meeting ceramics course: getting to know the material, shaping it and making together.</p><div class="tags"><span>4 meetings</span><span class="tag-price" aria-hidden="true">₺3,200 / course</span></div></div>
-<div class="ledger-meta"><span class="price num">₺3,200</span> <small class="small">/ course</small></div>
-<span class="round-link" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></a></li></ul>
+<ul class="gather-grid" id="cal-list"><li class="rv"><a class="ev-cell gcard" href="event.html" data-type="workshop" data-price="free" data-month="nov">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/client-workshop-painting.jpg" alt="Participants painting fabric lampshades at a workshop" loading="lazy"></div>
+    <div class="ev-date"><strong>07</strong><b>NOV</b><span>SAT · 15.00</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Workshop</p><h3>An evening in colour</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">3 hours</span><span class="ev-cost is-free">Free</span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="event.html" data-type="workshop" data-price="free" data-month="nov">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/client-workshop-setup.jpg" alt="A table set for a morning drawing workshop" loading="lazy"></div>
+    <div class="ev-date"><strong>14</strong><b>NOV</b><span>SAT · 11.00</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Workshop</p><h3>Drawing at the table</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">2 hours</span><span class="ev-cost is-free">Free</span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="event.html" data-type="reading" data-price="paid" data-month="nov">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/book-read-people.jpg" alt="The book Read People Like a Book on a painted table" loading="lazy"></div>
+    <div class="ev-date"><strong>14</strong><b>NOV</b><span>SAT · 18.30</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Reading group</p><h3>One book, many stories</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">2 hours</span><span class="ev-cost">₺450</span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="event.html" data-type="workshop" data-price="paid" data-month="nov">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy"></div>
+    <div class="ev-date"><strong>18</strong><b>NOV</b><span>WED · 19.30</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Workshop</p><h3>Clay, slowly</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">2.5 hours</span><span class="ev-cost">₺600</span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="event.html" data-type="training" data-price="paid" data-month="nov">
+  <div class="gcard-top"><div class="gcard-photo is-art"><img src="assets/conversation.png" alt="Two armchairs facing each other" loading="lazy"></div>
+    <div class="ev-date"><strong>21</strong><b>NOV</b><span>SAT · 14.00</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Training</p><h3>A closer look at human experience</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">5 hours</span><span class="ev-cost">₺1,200</span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="event.html" data-type="reading" data-price="free" data-month="nov">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/book-thinking-fast-slow.jpg" alt="The book Thinking, Fast and Slow on a pink desk" loading="lazy"></div>
+    <div class="ev-date"><strong>28</strong><b>NOV</b><span>SAT · 17.00</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Reading group</p><h3>Short stories, long evenings</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">2 hours</span><span class="ev-cost is-free">Free</span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="course.html" data-type="course" data-price="paid" data-month="dec">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/books.jpg" alt="An engraved open book with a leafy branch" loading="lazy"></div>
+    <div class="ev-date"><strong>03</strong><b>DEC</b><span>THU · 19.00</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Course</p><h3>Reading slowly</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">6 evenings</span><span class="ev-cost">₺2,400 <small>/ course</small></span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="event.html" data-type="workshop" data-price="paid" data-month="dec">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/workshop.jpg" alt="Hands assembling a mosaic lamp" loading="lazy"></div>
+    <div class="ev-date"><strong>05</strong><b>DEC</b><span>SAT · 15.00</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Workshop</p><h3>Glass and light</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">3 hours</span><span class="ev-cost">₺500</span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+<li class="rv"><a class="ev-cell gcard" href="course.html" data-type="course" data-price="paid" data-month="dec">
+  <div class="gcard-top"><div class="gcard-photo"><img src="assets/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy"></div>
+    <div class="ev-date"><strong>12</strong><b>DEC</b><span>SAT · 11.00</span></div></div>
+  <div class="gcard-copy"><p class="gcard-kind">Course</p><h3>Thinking with our hands</h3></div>
+  <div class="gcard-foot"><span class="tag gcard-tag">4 meetings</span><span class="ev-cost">₺3,200 <small>/ course</small></span><span class="ev-go" aria-hidden="true"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></span></div>
+</a></li>
+</ul>
 
 <div id="cal-month" hidden>
   <div class="month-nav"><button class="round-link" id="month-prev" type="button" aria-label="Previous month" style="transform:scaleX(-1)"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></button><h2 id="month-title">November 2026</h2><button class="round-link" id="month-next" type="button" aria-label="Next month"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></button></div>
@@ -98,16 +116,16 @@
 </div>
 </div>
 
-<section class="cal-steps" aria-labelledby="how-title">
-<img class="cal-steps-edge cal-steps-edge--top" src="assets/paper-1.png" alt="" aria-hidden="true">
-<div class="cal-steps-in"><div class="cal-steps-text"><h2 id="how-title">Three <em class="alt">small steps.</em></h2>
-<ol class="cal-steps-list">
+<section class="how-steps" aria-labelledby="how-title">
+<img class="how-steps-edge how-steps-edge--top" src="assets/paper-1.png" alt="" aria-hidden="true">
+<div class="how-steps-in"><div class="how-steps-text"><h2 id="how-title">Three <em class="alt">small steps.</em></h2>
+<ol class="how-steps-list">
 <li><span class="roman" aria-hidden="true">I</span><div><h3>Choose a gathering</h3><p>Pick a date that suits you. Every gathering page names the venue, the host and how many places are left.</p></div></li>
 <li><span class="roman" aria-hidden="true">II</span><div><h3>Reserve your place</h3><p>Free gatherings are confirmed straight away. Paid ones are confirmed after payment.</p></div></li>
 <li><span class="roman" aria-hidden="true">III</span><div><h3>We send the details</h3><p>You will get an email with the venue, the time and a reminder a day or two before.</p></div></li>
 </ol></div>
-<div class="cal-steps-arches" aria-hidden="true"><img class="cal-arch cal-arch--1" data-speed="-0.10" src="assets/steps-arch-clock-chair.png" alt="" width="360" height="640" loading="lazy"><img class="cal-arch cal-arch--2" data-speed="0.07" src="assets/steps-arch-vase-table.png" alt="" width="360" height="640" loading="lazy"><img class="cal-arch cal-arch--3" data-speed="-0.04" src="assets/steps-arch-bird.png" alt="" width="360" height="600" loading="lazy"></div></div>
-<img class="cal-steps-edge cal-steps-edge--bottom" src="assets/paper-2.png" alt="" aria-hidden="true">
+<div class="how-steps-arches" aria-hidden="true"><img class="how-arch how-arch--1" data-speed="-0.10" src="assets/steps-arch-clock-chair.png" alt="" width="360" height="640" loading="lazy"><img class="how-arch how-arch--2" data-speed="0.07" src="assets/steps-arch-vase-table.png" alt="" width="360" height="640" loading="lazy"><img class="how-arch how-arch--3" data-speed="-0.04" src="assets/steps-arch-bird.png" alt="" width="360" height="600" loading="lazy"></div></div>
+<img class="how-steps-edge how-steps-edge--bottom" src="assets/paper-2.png" alt="" aria-hidden="true">
 </section>
 <section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2>A note before<br>our <em class="alt">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="email-row"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="form-status" role="status"></p></form></div></section>
 </main>

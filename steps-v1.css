@@ -1,0 +1,55 @@
+/* Shared block "three steps with arches" (Figma 778:1960 on Calendar, 745:330 on Courses).
+   Torn paper edges, a title, a numbered list I-III and three arch pictures that drift at their own speed (steps-v1.js).
+   Pictures keep their places: .how-arch--1 top left (180x320), --2 bottom middle (180x320), --3 right (180x300). */
+.how-steps{position:relative;isolation:isolate;overflow:hidden;background:#ece9c6;padding:calc(5rem + 40px) 0}
+.how-steps-edge{position:absolute;left:0;width:100%;height:auto;aspect-ratio:1440/70;z-index:1;pointer-events:none}
+.how-steps-edge--top{top:0}
+.how-steps-edge--bottom{bottom:0}
+.how-steps-in{max-width:112.5rem;padding-inline:4.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5rem;align-items:start}
+.how-steps-text{display:flex;flex-direction:column;gap:1.5rem;min-width:0}
+.how-steps h2{margin:0;font:350 3.75rem/1.1 var(--display);letter-spacing:-.02em}
+.how-steps-list{margin:0;padding:0;list-style:none;width:min(100%,40rem);display:flex;flex-direction:column;gap:2.5rem}
+.how-steps-list li{display:flex;gap:.5rem;align-items:flex-start;border-top:1px solid #beb990;padding-top:1.5rem}
+.how-steps-list .roman{flex:0 0 6.25rem;font:350 6rem/1 var(--display);letter-spacing:-.02em;color:var(--muted)}
+.how-steps-list h3{margin:0 0 .5rem;font:350 2rem/1.1 var(--display);letter-spacing:-.02em}
+.how-steps-list p{margin:0;font-size:1rem;line-height:1.5;color:var(--muted);max-width:25.6875rem}
+@media(max-width:700px){
+  .how-steps{padding:5rem 0}
+  .how-steps-in{padding-inline:1.375rem}
+  .how-steps h2{font-size:2.5rem}
+  .how-steps-list .roman{flex-basis:3.5rem;font-size:3.5rem}
+  .how-steps-list h3{font-size:1.5rem}
+  .how-steps-edge{height:2.1875rem;aspect-ratio:auto;object-fit:cover}
+}
+.how-steps-arches{position:relative;width:100%;aspect-ratio:608/545}
+.how-arch{position:absolute;display:block;height:auto;width:29.6053%;will-change:transform;transform:translate3d(0,var(--py,0px),0)}
+.how-arch--1{left:0;top:0}
+.how-arch--2{left:34.2105%;top:45.1376%}
+.how-arch--3{left:70.3947%;top:22.5688%}
+@media(max-width:900px){
+  .how-steps-in{grid-template-columns:1fr;gap:3rem}
+  .how-steps-arches{width:min(100%,38rem);margin-inline:auto}
+}
+@media(max-width:700px){
+  .how-steps-in{padding-inline:1.375rem}
+}
+@media(min-width:701px){
+  .how-steps{padding-block:calc(6.25rem + 100vw*70/1440)}
+}
+@media(max-width:700px){
+  .how-steps{padding-block:calc(35px + 2.5rem)}
+  .how-steps-in{grid-template-columns:1fr;gap:2.5rem;padding-inline:1.375rem}
+  .how-steps h2{font-size:2rem;letter-spacing:-.02em}
+  .how-steps-list{width:100%;gap:0}
+  .how-steps-list li{gap:.5rem;padding-block:1rem 1rem}
+  .how-steps-list .roman{flex:0 0 3.5rem;font-size:2.25rem}
+  .how-steps-list h3{margin:0 0 .5rem;font-size:1.5rem}
+  .how-steps-list p{max-width:none}
+  .how-steps-arches{width:100%;aspect-ratio:331/310}
+  .how-arch--1{top:.3%}
+  .how-arch--2{top:43.5%}
+  .how-arch--3{top:21.9%}
+}
+
+/* the title fills its lines as in the mockup (no balancing) */
+body main .how-steps h2{text-wrap:wrap!important}

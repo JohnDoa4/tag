@@ -110,3 +110,42 @@
     map.forEach((a,id)=>{const s=document.getElementById(id);if(s)io.observe(s);});
   }
 })();
+
+/* Questions and answers (.faq .acc): the height glides open and shut. Without script <details> still works. */
+(()=>{
+  const TIME=300,EASE='cubic-bezier(.25,.8,.35,1)';
+  document.querySelectorAll('.faq details.acc').forEach(d=>{
+    const head=d.querySelector('summary');
+    let run=null;
+    head.addEventListener('click',e=>{
+      if(!d.animate||document.documentElement.classList.contains('motion-still'))return;
+      e.preventDefault();
+      const wasShown=d.open&&!d.classList.contains('is-closing'),show=!wasShown;
+      const from=d.getBoundingClientRect().height; // mid-way height if clicked again while moving
+      if(run){run.onfinish=null;run.cancel();}
+      /* measure the final height without transitions, then go back to where we are and let everything move */
+      d.classList.add('is-measuring');
+      d.classList.remove('is-closing');d.open=show;
+      const to=d.getBoundingClientRect().height;
+      d.open=true;d.classList.toggle('is-closing',!wasShown);
+      d.classList.add('is-moving');
+      void d.offsetHeight;
+      d.classList.remove('is-measuring');
+      void d.offsetHeight;
+      d.classList.toggle('is-closing',!show);
+      run=d.animate({height:[from+'px',to+'px']},{duration:TIME,easing:EASE,fill:'forwards'});
+      run.onfinish=()=>{
+        d.open=show;d.classList.remove('is-closing','is-moving');
+        run.cancel();run=null;
+      };
+    });
+  });
+})();
+
+/* Sticky filter bars (--stick): sit under the header while it is visible, at the top edge while the header is hidden. */
+(()=>{
+  const header=document.querySelector('.header');if(!header)return;
+  const set=()=>document.documentElement.style.setProperty('--stick',header.classList.contains('is-hidden')?'0px':header.offsetHeight+'px');
+  new MutationObserver(set).observe(header,{attributes:true,attributeFilter:['class']});
+  addEventListener('resize',set);set();
+})();
