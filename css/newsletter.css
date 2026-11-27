@@ -1,0 +1,212 @@
+/* Newsletter block */
+
+.newsletter {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: end;
+}
+
+.newsletter h2 {
+  font-size: 3.3125rem;
+  margin: 1.25rem 0;
+}
+
+.newsletter>div>p:last-child {
+  font-size: 0.75rem;
+}
+
+.newsletter form>label {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+.newsletter__email {
+  display: flex;
+  border-bottom: 1px solid var(--ink);
+  margin: 0.5rem 0 1.25rem;
+}
+
+.newsletter__email input {
+  background: none;
+  border: 0;
+  padding: 0.875rem 0;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.checkbox {
+  display: flex;
+  gap: 0.625rem;
+  align-items: start;
+  font-size: 0.6875rem !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.checkbox input {
+  margin-top: 0.3125rem;
+  accent-color: var(--accent);
+}
+
+.page--home .newsletter__status {
+  font-size: 0.75rem;
+  margin-top: 0.875rem;
+}
+
+@media(max-width:1050px) {
+  .newsletter {
+    gap: 2.5rem;
+  }
+}
+
+@media(max-width:700px) {
+  .newsletter form>label {
+    margin: 0;
+  }
+  .newsletter__email {
+    margin: 12px 0 0;
+  }
+  .checkbox {
+    margin: 12px 0 0;
+  }
+}
+
+.newsletter h2 {
+  font-weight: 350 !important;
+  letter-spacing: -.035em !important;
+}
+
+.newsletter__email button .arrow {
+  margin: 0;
+  vertical-align: middle;
+}
+
+.newsletter__email button {
+  border: 0;
+  background: transparent;
+  font-size: 1.75rem;
+  padding: 0.3125rem 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.newsletter__email button img.arrow {
+  vertical-align: middle;
+  margin: 0 !important;
+}
+
+.newsletter>div>p:not(.eyebrow) {
+  font-size: 1rem;
+  line-height: 1.7 !important;
+  color: var(--color-ink);
+}
+
+@media(min-width:701px) {
+  /* Desktop vertical rhythm: 100px top and bottom for every home block.
+   Calendar keeps its tuned top gap under the hero; shop adds 40px for the torn edges (visible space 100px). */
+  /* 100px at 1440 and below; 6.25rem scales with the page on wider screens, like the type does */
+  #newsletter {
+    padding-block: 6.25rem;
+  }
+}
+
+.newsletter-section {
+  background: none !important;
+}
+
+@media(max-width:700px) {
+  /* ===== Mobile, all pages: subscription block (Figma 935:5507) and footer (Figma 935:5534) =====
+   moved here from calendar-v1.css so that every page shows the same block */
+  /* subscription block: 16px between eyebrow, heading and text; 40px before the form */
+  .newsletter {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .newsletter .eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1 !important;
+  }
+  .newsletter h2 {
+    font-size: 32px;
+    font-weight: 370 !important;
+    margin: 16px 0;
+    letter-spacing: -.02em !important;
+  }
+  .newsletter>div>p:not(.eyebrow) {
+    font-size: 16px;
+    line-height: 1.5 !important;
+  }
+  .newsletter form {
+    padding-bottom: 15px;
+  }
+  .newsletter .newsletter__email {
+    margin: 8px 0 0;
+  }
+  .newsletter .checkbox {
+    margin: 0;
+    padding: 20px 0 14px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .newsletter .checkbox span {
+    font-size: 12px;
+    line-height: 1.5 !important;
+  }
+  .newsletter .newsletter__status:empty {
+    display: none;
+  }
+  .newsletter form>label:not(.checkbox) {
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 1 !important;
+    display: block;
+  }
+  .newsletter .newsletter__email input {
+    font-size: 16px;
+    line-height: 1;
+    min-height: 0;
+    height: 44px;
+    padding-block: 0;
+  }
+  .newsletter .newsletter__email button {
+    height: 44px;
+    padding: 0 14px;
+    line-height: 1 !important;
+  }
+  .page--home .newsletter__form .newsletter__email+.checkbox {
+    margin-top: 0;
+  }
+}
+
+.newsletter__status:where(body.page *) {
+  min-height: 1.6em;
+  font-size: .875rem;
+  color: var(--accent);
+  margin: 1rem 0 0;
+}
+
+/* ---------- list rows (Figma 742:443) ---------- */
+/* newsletter: no own background, 100px rhythm like the home page */
+.page--calendar .newsletter-section {
+  background: none;
+  padding-block: 100px;
+}
+
+@media(max-width:700px) {
+  .page--calendar .newsletter-section {
+    padding-block: 40px;
+  }
+}
+
+@media(min-width:701px) {
+  /* desktop vertical rhythm: 100px (scales like the type above 1440) + torn edge height for Three small steps */
+  .page--calendar .newsletter-section {
+    padding-block: 6.25rem;
+  }
+}

@@ -1,0 +1,96 @@
+/* Design tokens. Loaded first on every page; all other stylesheets take these values.
+   Naming: --color-*  palette (never redefined in a scope)
+           --ease-*   animation curves
+           short role names (--paper, --accent ...) may be redefined by a theme (body.th)
+
+   Breakpoints (media queries cannot read variables, so they are listed here):
+     phone        max-width: 700px
+     burger menu  max-width: 1120px
+     narrow       max-width: 1100px and 1320px
+     large        min-width: 1440px  (the root font size starts to scale: 1.1111vw) */
+:root{
+  /* palette */
+  --color-olive:#5d6939;
+  --color-pine:#3f5945;
+  --color-pine-deep:#253e2d;
+  --color-ink:#1f3026;
+  --color-moss-grey:#59685b;
+  --color-white:#fff;
+  --color-ivory:#fcfff6;
+  --color-cream:#f4f3e1;
+  --color-sand:#ece9c6;
+  --color-khaki:#dcd9ae;
+  --color-sage-100:#dfe6d8;
+  --color-sage-150:#e8eddf;
+  --color-sage-200:#ccd2c4;
+  --color-sage-300:#b9c4b3;
+  --color-peach:#f1e3da;
+  --color-blush:#f3e9e2;
+  --color-rose-mist:#ece3e0;
+  --color-terracotta:#9b5e42;
+  --color-cocoa:#7a5852;
+  --color-error:#a63a2b;
+
+  /* colours used in one or two places */
+  --color-brown-light-eee3cd:#eee3cd;
+  --color-green-dark-213b2d12:#213b2d12;
+  --color-green-mid-526b57:#526b57;
+  --color-green-mid-a5b29e:#a5b29e;
+  --color-grey-dark-15251dc9:#15251dc9;
+  --color-grey-dark-1f302612:#1f302612;
+  --color-grey-light-b9c8b7:#b9c8b7;
+  --color-grey-light-c7d3c3:#c7d3c3;
+  --color-grey-light-e9eee4:#e9eee4;
+  --color-grey-light-eef1e6:#eef1e6;
+  --color-grey-light-f4f3ea:#f4f3ea;
+  --color-grey-light-f7f7ef:#f7f7ef;
+  --color-grey-mid-a7b1a1:#a7b1a1;
+  --color-grey-mid-bbc7b7:#bbc7b7;
+  --color-red-dark-664843:#664843;
+  --color-red-mid-a35e3e:#a35e3e;
+  --color-sand-dark-4a4a2c:#4a4a2c;
+  --color-sand-mid-beb990:#beb990;
+
+  /* roles */
+  --paper:var(--color-cream);
+  --ink:var(--color-ink);
+  --muted:var(--color-moss-grey);
+  --line:var(--color-sage-200);
+  --tint:var(--color-khaki);
+  --accent:var(--color-olive);
+  --terra:var(--color-terracotta);
+  --brown:var(--color-cocoa);
+  --blush:var(--color-blush);
+  --sage:var(--color-sage-150);
+  --err:var(--color-error);
+
+  /* categories of "Read with us" */
+  --cat-book:#f1ebe4;
+  --cat-film:#e9ecc6;
+  --cat-idea:#ddeff0;
+  --cat-podcast:var(--color-white);
+  --cat-music:#ebe6f5;
+  --cat-youtube:#fae5de;
+
+  /* fonts */
+  --display:'Josefin Sans','Manrope',Arial,sans-serif;
+  --sans:'Manrope',Arial,sans-serif;
+  --font-accent:'Cormorant Garamond',Georgia,serif;
+
+  /* animation curves */
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
+  --ease-soft:cubic-bezier(.2,.7,.2,1);
+  --ease-out-quint:cubic-bezier(.22,1,.36,1);
+  --ease-glide:cubic-bezier(.3,.7,.2,1);
+  --ease-fold:cubic-bezier(.25,.46,.45,.94);
+  --ease-lift:cubic-bezier(.25,.8,.35,1);
+
+  /* layout */
+  --gutter:clamp(1.375rem,5vw,5.5rem);
+  --head:5.5rem;                 /* header height on inner pages */
+  --section-space:5rem;          /* top and bottom of a section, desktop */
+  --section-space-phone:40px;
+  --page-side:5rem;              /* left and right of a section, desktop */
+  --page-side-phone:22px;
+}

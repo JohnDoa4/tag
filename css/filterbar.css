@@ -1,0 +1,111 @@
+/* Filter bar and chips */
+
+/* ===== filter bar and filter chip (Read with us; the chip is also the Groups one) ===== */
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 1px solid var(--color-sage-200);
+  border-radius: 999px;
+  background: var(--color-cream);
+  font: 400 .875rem/1 var(--sans);
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+
+.filter-chip[aria-pressed=true],
+.filter-chip[aria-current=true] {
+  background: var(--color-olive);
+  border-color: var(--color-olive);
+  color: var(--color-cream);
+}
+
+@media(hover:hover) {
+  .filter-chip:hover {
+    border-color: var(--ink);
+  }
+}
+
+.filterbar {
+  position: sticky;
+  top: var(--stick,0);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem var(--page-side);
+  border-block: 1px solid var(--color-sage-200);
+  background: var(--paper);
+  transition: top .32s var(--ease-glide);
+}
+
+.filterbar__label {
+  font: 600 .75rem/1 var(--sans);
+  letter-spacing: .125rem;
+  text-transform: uppercase;
+  color: var(--color-moss-grey);
+}
+
+.filterbar__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+@media(max-width:700px) {
+  .filter-chip {
+    min-height: 40px;
+  }
+  .filterbar {
+    padding: 12px var(--page-side-phone);
+    gap: 0;
+  }
+  .filterbar__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .filterbar__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -22px;
+    padding-inline: var(--page-side-phone);
+    scrollbar-width: none;
+  }
+  .filterbar__chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media(max-width:1100px) {
+  .filterbar {
+    padding-inline: var(--gutter);
+  }
+}
+
+@media(max-width:700px) {
+  .filterbar {
+    padding-inline: var(--page-side-phone);
+  }
+}
+
+@media(max-width:1100px) {
+  /* tablets and narrow desktops: the chips stay in one line and scroll sideways, so the sticky bar stays low */
+  .filterbar__chips {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filterbar__chips::-webkit-scrollbar {
+    display: none;
+  }
+}

@@ -1,0 +1,650 @@
+/* Header and menu */
+
+.header {
+  height: 6.25rem;
+  display: flex;
+  align-items: center;
+  padding-inline: var(--gutter);
+}
+
+.header__brand {
+  width: 11.875rem;
+  flex-shrink: 0;
+}
+
+.header__brand img {
+  width: 100%;
+  height: 4.875rem;
+  object-fit: contain;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(0.9375rem,2.4vw,2.375rem);
+  margin: auto;
+  font-size: 0.75rem;
+}
+
+.burger {
+  display: none;
+}
+
+@media(hover:hover) {
+  .header a:hover {
+    color: var(--color-terracotta);
+  }
+}
+
+@media(max-width:1050px) {
+  .header__brand {
+    width: 9.375rem;
+  }
+  .header nav {
+    gap: 1rem;
+    font-size: 0.625rem;
+  }
+}
+
+@media(max-width:700px) {
+  .header__brand {
+    width: 9.6875rem;
+  }
+  .header__brand img {
+    height: 4.125rem;
+  }
+  .burger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--line);
+    background: none;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    min-height: 2.75rem;
+  }
+}
+
+.header nav {
+  flex: 1;
+  justify-content: center;
+}
+
+.header__links,
+.header__more ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.header__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.875rem,1.8vw,1.75rem);
+}
+
+.header__links>li>a,
+.header__more summary {
+  display: block;
+  white-space: nowrap;
+  padding: 0.625rem 0;
+}
+
+.header__more {
+  position: relative;
+}
+
+.header__more summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.header__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.header__more summary::after {
+  content: ' ▾';
+  font-size: 0.625rem;
+}
+
+.header__more li a {
+  display: block;
+  padding: 0.5625rem 0;
+}
+
+.header__extra {
+  display: none;
+}
+
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  white-space: nowrap;
+}
+
+.header__tools a {
+  display: inline-block;
+  padding: 0.625rem 0;
+}
+
+.header__languages {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+}
+
+.header__languages [aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+@media(max-width:1120px) {
+  .header {
+    height: 5.5rem;
+    justify-content: space-between;
+  }
+  .header .burger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--line);
+    background: none;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    min-height: 2.75rem;
+    margin-left: auto;
+  }
+  .header nav.is-open {
+    display: block;
+  }
+  .header__links {
+    display: block;
+  }
+  .header__links>li>a {
+    padding: 0.5625rem 0;
+  }
+  .header__extra {
+    display: list-item;
+  }
+  .header__more-item {
+    display: none;
+  }
+}
+
+.header__links {
+  margin-inline: auto;
+}
+
+.header__tools {
+  margin-left: auto;
+}
+
+@media(max-width:1120px) {
+  .header nav {
+    display: none;
+    position: absolute;
+    top: 5.5rem;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 1.25rem var(--gutter) 4.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 0.9375rem 1.25rem var(--color-green-dark-213b2d12);
+    max-height: calc(100svh - 7.5rem);
+    overflow: auto;
+    padding-bottom: 1.25rem;
+  }
+  .header__tools {
+    display: none;
+    bottom: auto;
+    top: calc(5.5rem + 8 * 2.5rem + 1.625rem);
+    left: var(--gutter);
+    z-index: 31;
+    gap: 1.5rem;
+    position: static;
+    margin: 0.875rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* Language switch: underlined = can be chosen, plain = current. */
+.header__languages a {
+  text-decoration: underline;
+  text-underline-offset: .25rem;
+}
+
+.header__languages a[aria-current] {
+  text-decoration: none;
+}
+
+@media(hover:hover) {
+  .header a.header__login:hover {
+    background: var(--color-red-dark-664843);
+    border-color: var(--color-red-dark-664843);
+    color: var(--color-white);
+  }
+}
+
+.header.is-hidden {
+  transform: translateY(-100%);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .is-still .header {
+    transition: none;
+  }
+}
+
+/* v2 navigation content, with v3 branding. */
+/* ===== v4: smart header (Claude Code) =====
+   Sticky, 90% paper colour with a 20px blur of whatever scrolls beneath it. Hides while scrolling down, slides back on scroll up. */
+/* Header v4: no bottom rule; menu type a little larger (12px -> 13px, tools 11px -> 12px, button 12px -> 13px at 1440). */
+.header {
+  gap: 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(247,247,240,.9);
+  background: color-mix(in srgb,var(--paper) 90%,transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  transition: transform .32s var(--ease-glide);
+  border-bottom: 0;
+}
+
+.header__links>li>a,
+.header__more summary {
+  font-size: .8125rem;
+}
+
+.header__tools {
+  font-size: .75rem;
+}
+
+/* Log in: small filled button. */
+.header__tools a.header__login {
+  background: var(--color-cocoa);
+  color: var(--color-white);
+  padding: .45rem 1rem;
+  line-height: 1.2;
+  border: 1px solid var(--color-cocoa);
+  display: inline-block;
+  font-size: .8125rem;
+}
+
+@media(max-width:700px) {
+  .header :is(a,button,summary,span) {
+    line-height: 1.366 !important;
+  }
+  /* ===== mobile header and full-screen menu (design node 479:1391) ===== */
+  .header {
+    height: 5.5rem;
+    justify-content: space-between;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+  }
+  .header .burger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 82px;
+    height: 34px;
+    min-height: 0;
+    margin-left: auto;
+    padding: 8px 12px;
+    border: 1px solid var(--color-cocoa);
+    border-radius: 0;
+    background: none;
+    color: var(--color-cocoa);
+    font: 400 12px/1 var(--sans);
+    position: relative;
+  }
+  .header .burger::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
+  /* 44px tap area around the 34px button */
+  .burger .burger__label {
+    line-height: 1 !important;
+  }
+  .header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 0;
+    height: calc(100svh - 88px);
+    overflow: auto;
+    background: var(--paper);
+    border: 0;
+    box-shadow: none;
+    max-height: none;
+    font-size: inherit;
+  }
+  .header nav.is-open {
+    gap: 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+  body:has(.header nav.is-open) {
+    overflow: hidden;
+  }
+  .header .header__links>li.header__extra>a {
+    padding: 6px 0;
+  }
+  .header nav .header__tools {
+    display: flex;
+    position: static;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0;
+    height: 80px;
+    margin: auto 0 0;
+    padding: 0 22px;
+    border: 0;
+    flex: 0 0 auto;
+  }
+  .header .header__languages {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .header .header__languages a {
+    padding: 10px 0;
+    font-size: 12px;
+    line-height: 20px !important;
+  }
+  .header .header__tools a.header__login {
+    padding: 7px 16px;
+    font-size: 13px;
+    line-height: 16px !important;
+  }
+  .header nav.is-open .header__links>li,
+  .header nav.is-open .header__tools {
+    animation: menu-item-in .45s var(--ease-soft) both;
+    animation-delay: calc(var(--i,0)*55ms + 70ms);
+  }
+  .header__links>li:nth-child(1) {
+    --i: 0;
+  }
+  .header__links>li:nth-child(2) {
+    --i: 1;
+  }
+  .header__links>li:nth-child(3) {
+    --i: 2;
+  }
+  .header__links>li:nth-child(4) {
+    --i: 3;
+  }
+  .header__links>li:nth-child(5) {
+    --i: 4;
+  }
+  .header__links>li:nth-child(7) {
+    --i: 5;
+  }
+  .header__links>li:nth-child(8) {
+    --i: 6;
+  }
+  .header__links>li:nth-child(9) {
+    --i: 7;
+  }
+  .is-still .header nav.is-open .header__links>li,
+  .is-still .header nav.is-open .header__tools {
+    animation: none;
+  }
+}
+
+/* menu button label and icon states (all widths where the button is shown) */
+.burger .burger__label--close,
+.burger .burger__icon--close {
+  display: none;
+}
+
+.burger[aria-expanded="true"] .burger__label--open,
+.burger[aria-expanded="true"] .burger__icon--open {
+  display: none;
+}
+
+.burger[aria-expanded="true"] .burger__label--close {
+  display: inline;
+}
+
+.burger[aria-expanded="true"] .burger__icon--close {
+  display: block;
+}
+
+.burger .burger__icon {
+  flex: none;
+}
+
+@media(max-width:700px) {
+  .header .header__links>li>a {
+    display: block;
+    padding: 8px 0;
+    font: 400 32px/1 var(--display);
+    line-height: 1 !important;
+    color: var(--ink);
+    white-space: normal;
+    font-weight: 370;
+  }
+}
+
+.header__more ul {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 12.5rem;
+  border: 1px solid var(--line);
+  padding: 0.625rem 1.25rem;
+  box-shadow: 0 0.75rem 1.875rem var(--color-grey-dark-1f302612);
+  z-index: 30;
+  background: var(--color-white);
+}
+
+/* logo2.png (1480x512, wider than the old 2263x1024): keep the old visual height, let the width follow the proportions */
+.header .header__brand {
+  width: auto;
+  flex-shrink: 0;
+}
+
+.header .header__brand img {
+  width: auto;
+  height: 4.8125rem;
+  max-width: none;
+  object-fit: contain;
+}
+
+@media(max-width:700px) {
+  .header .header__brand {
+    width: auto;
+  }
+  .header .header__brand img {
+    height: 66px;
+  }
+}
+
+@media(max-width:1120px) {
+  /* mobile menu (Figma 479:1343): the free space is split in two equal springs above and below the list (auto margins),
+   so the list stays centred between the header and the bottom row; every link has the same 8px padding, so the pitch is constant */
+  .header nav.is-open {
+    gap: 0;
+  }
+  .header nav.is-open .header__links {
+    flex: 0 0 auto;
+    display: block;
+    margin: auto 0;
+  }
+  .header nav.is-open .header__tools {
+    display: flex;
+    margin: 0;
+  }
+  .header .header__links>li>a,
+  .header .header__links>li.header__extra>a {
+    padding: 8px 0;
+    line-height: 1.1 !important;
+  }
+}
+
+.page--photo .header {
+  height: var(--header-h);
+  background: rgba(244,243,225,.7);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+}
+
+/* ===== v3 home: load intro (class set in index.html, started by hero-v3.has-js once the photo is ready) =====
+   1) photo fades in while zooming out, 2) header fades in sliding down, 3) text block does the same.
+   Header and text move with `translate`, so the header's own hide/show transform stays independent. */
+html.is-intro .page--photo .header {
+  opacity: 0;
+}
+
+html.is-intro-running .page--photo .header {
+  animation: intro-drop .8s .5s var(--ease-soft) backwards;
+}
+
+@media(min-width:701px) {
+  /* ===== v3 header menu (Figma 1040:6576): About, Groups & workshops, Courses, Shop, Blog + "More"; logo 64px high at 1440 ===== */
+  .header .header__brand img {
+    height: 4rem;
+  }
+  .header__links>li>a,
+  .header__more summary {
+    font: 400 1rem/1 var(--display);
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: .75rem 0;
+  }
+  .header__more summary::after {
+    font-size: 1em;
+  }
+  .header__more li a {
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: 1.125rem;
+  }
+}
+
+@media(min-width:1121px) {
+  /* wide screens: the links sit in the middle of the page, whatever the widths of the logo and the tools */
+  .header__links {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    margin: 0;
+    gap: 1.5rem;
+  }
+}
+
+@media(min-width:1121px) and (max-width:1279px) {
+  .header__links {
+    gap: 1rem;
+  }
+  .header__links>li>a,
+  .header__more summary {
+    font-size: .875rem;
+  }
+}
+
+@media(min-width:1121px) and (max-width:1365px) {
+  /* Turkish labels are longer: compact a step earlier, and tighter still on narrow laptops */
+  html:lang(tr) .header__links {
+    gap: 1rem;
+  }
+  html:lang(tr) .header__links>li>a,
+  html:lang(tr) .header__more summary {
+    font-size: .875rem;
+  }
+}
+
+@media(min-width:1121px) and (max-width:1279px) {
+  html:lang(tr) .header__links {
+    gap: .75rem;
+  }
+  html:lang(tr) .header__links>li>a,
+  html:lang(tr) .header__more summary {
+    font-size: .8125rem;
+  }
+}
+
+@media(max-width:700px) {
+  .header__links>li:nth-child(10) {
+    --i: 8;
+  }
+  .header .header__links {
+    display: block;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 22px;
+    padding-block: 18px;
+  }
+  .header nav.is-open .header__tools {
+    --i: 9;
+  }
+}
+
+@media(min-width:701px) {
+  /* ===== header "More" dropdown: the same type as the main menu, at every width ===== */
+  .header .header__more li a {
+    font: 400 1rem/1 var(--display);
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: .75rem 0;
+  }
+}
+
+@media(min-width:1121px) and (max-width:1279px) {
+  .header .header__more li a {
+    font-size: .875rem;
+  }
+}
+
+@media(min-width:1121px) and (max-width:1365px) {
+  html:lang(tr) .header .header__more li a {
+    font-size: .875rem;
+  }
+}
+
+@media(min-width:1121px) and (max-width:1279px) {
+  html:lang(tr) .header .header__more li a {
+    font-size: .8125rem;
+  }
+}
+
+@media(hover:hover) {
+  .header .header__more li a:hover {
+    color: var(--color-terracotta);
+  }
+}
+
+@media(max-width:1120px) {
+  /* open burger menu: one solid light screen, the strip under the logo included */
+  .header:has(nav.is-open),
+  .page--photo .header:has(nav.is-open) {
+    background: var(--color-cream);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media(max-width:700px) {
+  .header nav.is-open {
+    height: calc(100dvh - 88px);
+  }
+  /* menu opening: items fade in with a small upward shift, one after another */
+  @keyframes menu-item-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+@keyframes intro-drop {
+  from { opacity: 0; translate: 0 -1.25rem; }
+}

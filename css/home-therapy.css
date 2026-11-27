@@ -1,0 +1,65 @@
+/* Home: psychotherapy */
+
+.therapy-section {
+  padding-block: 4.375rem;
+}
+
+.therapy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.375rem;
+  align-items: center;
+}
+
+.therapy h2 {
+  margin-top: 1.25rem;
+}
+
+@media(max-width:700px) {
+  .therapy-section {
+    padding-block: 40px;
+  }
+  .therapy {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Psychotherapy block: warm tint, room before the link */
+#psychotherapy {
+  background: var(--color-brown-light-eee3cd);
+}
+
+.therapy .text-link {
+  margin-top: 1.125rem;
+}
+
+@media(max-width:700px) {
+  .therapy .text-link {
+    margin-top: 16px;
+  }
+}
+
+@media(min-width:701px) {
+  #psychotherapy {
+    padding-block: 6.25rem;
+  }
+}
+
+/* Psychotherapy illustration (conversation.png 1494x626): show the whole picture, fit to its block width, no crop */
+.therapy img {
+  mix-blend-mode: normal;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1494/626;
+  object-fit: contain;
+  object-view-box: none;
+}
+
+@media(max-width:700px) {
+  .therapy img {
+    margin-left: auto;
+    aspect-ratio: 1494/626;
+  }
+}

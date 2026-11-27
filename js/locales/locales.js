@@ -1,5 +1,5 @@
 /*
-  Localization file for home-v3.html.
+  Translations. English text in the HTML is the source (see modules/i18n.js).
 
   How it works
   - The English text in the HTML is the source. Each key below is an English string exactly as it appears on the page
@@ -12,9 +12,9 @@
   DRAFT: the Turkish text is a machine-assisted draft and has not been reviewed by a native speaker or by the client.
   Terminology (okuma kulübü, atölye, eğitim, kurs) follows the client's own folder names where known. [OPEN]
 */
-window.TGA_LANGUAGES={en:{label:'EN',name:'English',htmlLang:'en'},tr:{label:'TR',name:'Türkçe',htmlLang:'tr'}};
+export const LANGUAGES = {en:{label:'EN',name:'English',htmlLang:'en'},tr:{label:'TR',name:'Türkçe',htmlLang:'tr'}};
 
-window.TGA_LOCALES={
+export const LOCALES = {
 tr:{
 /* Read with us: Music and YouTube demo cards */
 "Slow making at the table":"Masada ağır ağır üretmek",

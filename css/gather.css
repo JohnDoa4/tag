@@ -1,0 +1,97 @@
+/* Title row of a gatherings block */
+
+@media(min-width:701px) and (max-width:1050px) {
+  #calendar {
+    padding-top: 2.34375rem;
+  }
+}
+
+@media(max-width:700px) {
+  #calendar {
+    padding-top: 20px;
+  }
+}
+
+@media(min-width:701px) {
+  #calendar {
+    padding-top: 0;
+    padding-bottom: 6.25rem;
+  }
+  .page--home #calendar {
+    padding-top: 6.25rem;
+  }
+}
+
+@media(max-width:700px) {
+  .page--home #calendar {
+    padding-top: 40px;
+  }
+}
+
+/* ===== v3 home: Upcoming gatherings (Figma 1040:6220): three cards, 100px top and bottom, 80px sides, 40px between ===== */
+.page--home #calendar.gatherings {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 6.25rem var(--page-side);
+}
+
+.gatherings__top {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.gatherings__eyebrow {
+  margin: 0;
+  font: 600 1rem/1.1 var(--sans);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.gatherings__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 5rem;
+}
+
+.gatherings__head h2 {
+  margin: 0;
+  font-size: 4rem;
+  line-height: 1;
+  letter-spacing: -.02em !important;
+}
+
+@media(max-width:1320px) {
+  /* narrower laptops: the same three cards, tighter */
+  .page--home #calendar.gatherings {
+    padding: 6.25rem var(--gutter);
+  }
+}
+
+@media(max-width:700px) {
+  .gatherings__top {
+    gap: 12px;
+  }
+  .gatherings__eyebrow {
+    font-size: 12px;
+    letter-spacing: .16em;
+  }
+  .gatherings__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .gatherings__head h2 {
+    font-size: 32px;
+  }
+  /* phones (no mobile frame in Figma yet): one card per row */
+  /* the home block uses the same 22px side margins on phones as the rest of the site, so its cells match the other pages */
+  .page--home #calendar.gatherings {
+    padding: var(--section-space-phone) 20px;
+    gap: 24px;
+    padding-inline: var(--page-side-phone);
+  }
+}

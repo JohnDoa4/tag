@@ -1,0 +1,76 @@
+/* Small shared pieces */
+
+.section {
+  padding-block: 6.25rem;
+}
+
+.section>.eyebrow {
+  margin-bottom: 1.375rem;
+}
+
+@media(max-width:1050px) {
+  .section {
+    padding-block: 4.6875rem;
+  }
+}
+
+@media(max-width:700px) {
+  .section {
+    padding-block: 40px;
+  }
+  .section>.eyebrow,
+  .wrap>.eyebrow {
+    margin-bottom: 20px;
+  }
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .22em;
+  line-height: 1.6;
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+@media(max-width:700px) {
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+  }
+}
+
+/* arrow icon (replaces the ↗ glyph) */
+.arrow {
+  width: 1rem;
+  height: 1rem;
+  display: inline-block;
+  flex: none;
+  vertical-align: -.2em;
+  margin-left: .25rem;
+}
+
+/* arrow icon: keep it a 16px inline icon, whatever the image rules of its section say */
+img.arrow {
+  width: 1rem !important;
+  height: 1rem !important;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 1;
+  margin-bottom: 0 !important;
+  object-fit: contain;
+  object-view-box: none;
+  mix-blend-mode: normal;
+  filter: none;
+  display: inline-block !important;
+  vertical-align: -.2em;
+}
+
+/* Accent phrases inside h2: Cormorant Garamond Medium Italic (Figma 450:2); no own background for Letters from the Akademi */
+h2 em.accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-synthesis: none;
+  letter-spacing: -.02em;
+}

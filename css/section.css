@@ -1,0 +1,171 @@
+/* Sections and section titles */
+
+.text-large {
+  margin: 1.625rem 0 1.125rem;
+  max-width: 36em;
+}
+
+.section__heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.875rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+
+.section--tinted {
+  background: var(--tint);
+}
+
+@media(max-width:700px) {
+  .text-large {
+    margin: 16px 0 0;
+  }
+  .section__heading {
+    display: block;
+    margin-bottom: 40px;
+  }
+  .section__heading>.section__copy--short {
+    margin-top: 8px;
+  }
+}
+
+/* 16: list descriptions */
+.section__copy--short {
+  max-width: 26rem;
+}
+
+@media(max-width:700px) {
+  .section__copy--short {
+    max-width: none;
+  }
+}
+
+/* one style for all section lead texts: 16px, #1F3026 (web and mobile) */
+.section__heading>.section__copy--short,
+.section__copy--short,
+.text-large {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: var(--color-ink);
+}
+
+@media(max-width:700px) {
+  .section__heading>.section__copy--short,
+  .section__copy--short,
+  .text-large {
+    font-size: 16px !important;
+  }
+}
+
+/* Section lead texts: 18px semibold */
+.section__copy--short {
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+/* shared: section title (small label above a large heading), section block, columns with a line on top */
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--ink);
+}
+
+.block-head .eyebrow {
+  margin: 0;
+  font: 600 1rem/1.1 var(--sans);
+  letter-spacing: .1rem;
+  text-transform: uppercase;
+}
+
+.page .block-head h2 {
+  margin: 0;
+  font: 350 4rem/1 var(--display);
+  letter-spacing: -.02em !important;
+  color: var(--ink);
+}
+
+.sec-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 112.5rem;
+  margin-inline: auto;
+  padding: var(--section-space) var(--page-side);
+}
+
+.sec-block--team {
+  padding: 5rem 4.5rem;
+}
+
+@media(max-width:1100px) {
+  .sec-block,
+  .sec-block--team {
+    padding-inline: var(--gutter);
+  }
+  .page .block-head h2 {
+    font-size: 3rem;
+  }
+}
+
+@media(max-width:700px) {
+  .sec-block {
+    gap: 24px;
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+  .sec-block--team {
+    padding: 0 22px;
+  }
+  .block-head {
+    gap: 8px;
+  }
+  .block-head .eyebrow {
+    font-size: 12px;
+  }
+  .page .block-head h2 {
+    font-size: 32px;
+    line-height: 1.1;
+  }
+}
+
+/* centred opening block: large green title and one lead paragraph */
+.lead-block {
+  max-width: 112.5rem;
+  margin-inline: auto;
+  padding: var(--section-space) 10rem;
+}
+
+.block-head--center {
+  align-items: center;
+  text-align: center;
+}
+
+.page .block-head--center h2 {
+  color: var(--color-olive);
+}
+
+.block-head--center>p {
+  margin: 0;
+  font: 400 1.25rem/1.5 var(--sans);
+  color: var(--color-moss-grey);
+  text-wrap: pretty;
+}
+
+@media(max-width:1100px) {
+  .lead-block {
+    padding-inline: var(--gutter);
+  }
+  .block-head--center>p {
+    font-size: 1.0625rem;
+  }
+}
+
+@media(max-width:700px) {
+  .lead-block {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+  .block-head--center>p {
+    font-size: 14px;
+  }
+}

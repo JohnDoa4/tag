@@ -1,0 +1,22 @@
+/* Label / value facts */
+
+/* facts, label above value: <dl class="keyfacts"> (event page row, course card) */
+.keyfacts dt {
+  font: 600 .75rem/1 var(--sans);
+  letter-spacing: .125rem;
+  text-transform: uppercase;
+  color: var(--color-moss-grey);
+}
+
+.keyfacts dd {
+  margin: 0;
+  font: 350 1.25rem/1.1 var(--display);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+@media(max-width:700px) {
+  .keyfacts dd {
+    font-size: 18px;
+  }
+}

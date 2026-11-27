@@ -1,0 +1,142 @@
+/*
+  Photo hero of every page (styles: css/hero.css).
+  - load intro: photo (fade and zoom out), header, texts, once the pictures and fonts are ready;
+  - parallax and a turning flare (CSS where the browser can, this script otherwise);
+  - .hero-fold: full screen first, then it folds so the content below shows.
+  Markup: [data-hero] with .home-hero-bg and an optional .home-hero-flare; [data-back] is the "back" link.
+*/
+import eventManager from '../utils/eventManager.js';
+import { isStill, prefersReducedMotion } from '../utils/motion.js';
+
+const LAG = 0.7; // keep in step with the home-hero keyframes in css/hero.css
+const TURN = 90;
+
+const initBackLink = (hero) => {
+  const link = hero.querySelector('[data-back]');
+
+  if (!link) return;
+
+  // return to the page the visitor came from; the link itself is the fallback
+  link.addEventListener('click', (e) => {
+    if (document.referrer.startsWith(`${window.location.origin}/`) && window.history.length > 1) {
+      e.preventDefault();
+      window.history.back();
+    }
+  });
+};
+
+// the pictures are CSS backgrounds, so load the same files here to know when they are ready
+const loadBackground = (element) => {
+  const url = (window.getComputedStyle(element).backgroundImage.match(/url\("(.+)"\)/) || [])[1];
+
+  if (!url) return Promise.resolve();
+
+  const image = new Image();
+
+  image.src = url;
+
+  return image.decode().catch(() => {});
+};
+
+const initIntro = (hero, layers) => {
+  const root = document.documentElement;
+  let folded = false;
+  let timer = 0;
+
+  const fold = () => {
+    if (folded) return;
+
+    folded = true;
+    window.clearTimeout(timer);
+    if (hero.classList.contains('hero--fold')) hero.classList.add('is-compact');
+  };
+
+  const foldIn = (delay) => {
+    window.clearTimeout(timer);
+    if (!folded) timer = window.setTimeout(fold, delay);
+  };
+
+  eventManager.register('scroll', () => {
+    if (window.scrollY > 40) fold();
+  }, 'hero-fold');
+
+  if (!root.classList.contains('is-intro')) {
+    fold();
+    return;
+  }
+
+  foldIn(4800); // safety net
+
+  const ready = Promise.all(layers.map(loadBackground).concat(document.fonts ? document.fonts.ready : []));
+
+  Promise.race([ready, new Promise((done) => window.setTimeout(done, 2500))]).then(() => {
+    // a reload that restores a scrolled position shows the page at once
+    if (!root.classList.contains('is-intro') || window.scrollY > 50) {
+      root.classList.remove('is-intro');
+      fold();
+      return;
+    }
+
+    root.classList.replace('is-intro', 'is-intro-running');
+    foldIn(1850); // the texts have arrived at 1.7 s
+    window.setTimeout(() => root.classList.remove('is-intro-running'), 2000);
+  });
+};
+
+const initParallax = (hero, background, flare) => {
+  let queued = false;
+
+  const draw = () => {
+    queued = false;
+
+    if (isStill()) {
+      background.style.removeProperty('transform');
+      flare?.style.removeProperty('transform');
+      return;
+    }
+
+    const height = hero.offsetHeight;
+    const position = Math.max(0, Math.min(height, window.scrollY - hero.offsetTop));
+
+    background.style.transform = `translate3d(0,${position * LAG}px,0)`;
+
+    if (flare) {
+      flare.style.transform = `translate(-50%,-50%) rotate(${height ? (TURN * position) / height : 0}deg)`;
+    }
+  };
+
+  const request = () => {
+    if (queued) return;
+
+    queued = true;
+    window.requestAnimationFrame(draw);
+  };
+
+  eventManager.register('scroll', request, 'hero-parallax');
+  eventManager.register('resize', request, 'hero-parallax', { debounce: false });
+  prefersReducedMotion.addEventListener('change', request);
+  draw();
+};
+
+export default (root = document) => {
+  const hero = root.querySelector('[data-hero]');
+
+  if (!hero) return;
+
+  const background = hero.querySelector('.hero__bg');
+  const flare = hero.querySelector('.hero__flare');
+  const markStill = () => document.documentElement.classList.toggle('is-still', isStill());
+
+  initBackLink(hero);
+  markStill();
+  prefersReducedMotion.addEventListener('change', markStill);
+  initIntro(hero, [background, flare].filter(Boolean));
+
+  // where the browser can link animations to scrolling, CSS moves the layers
+  const cssParallax = CSS.supports('view-timeline-name', '--hero')
+    && CSS.supports('animation-range', 'exit-crossing 0% exit-crossing 100%');
+
+  if (!cssParallax) {
+    initParallax(hero, background, flare);
+  }
+};

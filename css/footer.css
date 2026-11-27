@@ -1,0 +1,242 @@
+/* Footer */
+
+footer {
+  background: var(--color-olive);
+  color: var(--color-grey-light-eef1e6);
+  padding: 4rem 0 1.375rem;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr 1fr;
+  gap: 2.8125rem;
+}
+
+.footer__top>div>a {
+  display: block;
+  font-size: 0.6875rem;
+  margin-top: 0.625rem;
+}
+
+.footer__top .eyebrow {
+  color: var(--color-grey-light-b9c8b7);
+}
+
+.footer__wordmark {
+  font: clamp(2.5rem,7.5vw,7.5rem)/1.15 var(--display);
+  margin: 4.375rem 0 2rem;
+}
+
+.footer__bottom {
+  display: flex;
+  gap: 1.25rem;
+  border-top: 1px solid var(--color-green-mid-526b57);
+  padding-top: 1.25rem;
+  font-size: 0.5625rem;
+  color: var(--color-grey-light-c7d3c3);
+}
+
+@media(max-width:1050px) {
+  .footer__top {
+    gap: 1.5625rem;
+  }
+}
+
+@media(min-width:701px) {
+  .footer__wordmark {
+    font-size: clamp(2.375rem,5.3vw,5.625rem);
+  }
+}
+
+@media(max-width:700px) {
+  footer :is(p,a,span,label,button,li) {
+    line-height: 1.366 !important;
+  }
+  /* footer */
+  footer {
+    padding: 40px 0;
+  }
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 40px;
+  }
+}
+
+.footer__wordmark {
+  font-synthesis: none;
+  font-style: normal;
+  font-weight: 350;
+  letter-spacing: -.045em;
+}
+
+@media(max-width:700px) {
+  .footer__wordmark {
+    font-size: 32px;
+    margin: 24px 0 0;
+    line-height: 1.2 !important;
+    font-weight: 370;
+  }
+}
+
+.footer__bottom {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.footer__bottom a {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* Original transparent PNG, rendered white without changing the approved artwork. */
+.footer__brand img {
+  background: transparent;
+  padding: 0;
+  filter: brightness(0) invert(1);
+  width: auto;
+  max-width: none;
+  height: 5.375rem;
+}
+
+/* footer legal links */
+.footer__bottom .footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  margin-inline: auto;
+}
+
+.footer__bottom .footer__legal a {
+  margin: 0;
+  text-align: start;
+}
+
+@media(max-width:700px) {
+  .footer__bottom {
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 20px;
+    flex-wrap: wrap;
+  }
+  .footer__bottom .footer__legal {
+    margin-inline: 0;
+    width: 100%;
+    order: 3;
+  }
+}
+
+@media(min-width:701px) {
+  /* Footer (Figma 778:1989): no slogan, background #5D6939; menus stay in columns 3 and 4 */
+  .footer__top>div:nth-of-type(1) {
+    grid-column: 3;
+  }
+  .footer__top>div:nth-of-type(2) {
+    grid-column: 4;
+  }
+}
+
+@media(max-width:700px) {
+  /* footer: logo centred 150x68, columns with 16px gaps, 9px captions, centred slogan, thin rule above the bottom row */
+  .footer__brand {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: center;
+  }
+  .footer__brand img {
+    max-width: none;
+    width: 150px;
+    height: 68px;
+    object-fit: contain;
+  }
+  footer .footer__top>div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  footer .footer__top>div>* {
+    margin: 0;
+    line-height: normal !important;
+  }
+  footer .footer__top .eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.98px;
+  }
+  footer .footer__wordmark {
+    margin: 0;
+    padding-top: 24px;
+    text-align: center;
+    letter-spacing: -1.125px;
+  }
+  footer .footer__bottom a[href="#top"]::after {
+    content: " \2191";
+  }
+}
+
+/* footer bottom line: the legal links sit in the middle of the page, whatever the widths of the copyright and "Back to top" */
+footer .footer__bottom {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: baseline;
+}
+
+footer .footer__bottom .footer__legal {
+  grid-column: 2;
+  width: auto;
+  margin: 0;
+  justify-content: center;
+}
+
+footer .footer__bottom>:last-child {
+  grid-column: 3;
+  justify-self: end;
+  margin: 0;
+}
+
+@media(max-width:700px) {
+  /* phones: the links come first, centred; copyright and "Back to top" on the line below, with more air between the two */
+  footer .footer__bottom {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-green-mid-526b57);
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    row-gap: 20px;
+  }
+  footer .footer__bottom .footer__legal {
+    grid-column: 1/-1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  footer .footer__bottom>:first-child {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  footer .footer__bottom>:last-child {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.footer__bottom .footer__legal:where(body.page *) {
+  display: flex;
+  gap: 1.25rem;
+  margin-inline: auto;
+}
+
+.footer__bottom .footer__legal a:where(body.page *) {
+  margin: 0;
+  text-align: start;
+}
+
+@media(max-width:43.75rem) {
+  .footer__bottom:where(body.page *) {
+    flex-wrap: wrap;
+  }
+  .footer__bottom .footer__legal:where(body.page *) {
+    margin-inline: 0;
+    width: 100%;
+    order: 3;
+  }
+}

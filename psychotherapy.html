@@ -7,77 +7,77 @@
   <link rel="preload" as="image" href="assets/hero-psychotherapy.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,700&family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles-v4.css?v=read3"><link rel="stylesheet" href="pages-v1.css?v=14"><link rel="stylesheet" href="steps-v1.css?v=2">
-  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
-  <script src="locales-v3.js?v=read2" defer></script><script src="i18n-v3.js?v=crs1" defer></script><script src="pages-v1.js?v=7" defer></script><script src="hero-v3.js?v=6" defer></script><script src="steps-v1.js?v=1" defer></script><script src="auth-v1.js?v=3" defer></script>
-  <script>/* hide the first screen until hero-v3.js starts the intro; the timer shows it anyway if that script never runs */
-  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},4000)})(document.documentElement)</script>
+  <link rel="stylesheet" href="css/main.css?v=4">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="js/main.js?v=2"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
 </head>
-<body class="pg hero-pg hero-v3" id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="header">
-  <a class="brand" href="index.html" aria-label="Terapi Gibi Akademi home"><img src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi"></a>
-  <button class="menu-button" aria-expanded="false" aria-controls="navigation"><span class="mb-label mb-menu">Menu</span><span class="mb-label mb-close">Close</span><svg class="mb-icon mb-burger" width="12" height="9" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M0 .5h12M0 4.5h12M0 8.5h12" stroke="currentColor" stroke-width="1"/></svg><svg class="mb-icon mb-x" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1"/></svg></button>
-  <nav id="navigation" aria-label="Main navigation"><ul class="header-links">
+<body class="page page--inner page--photo" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header" data-header>
+  <a class="header__brand" href="index.html" aria-label="Terapi Gibi Akademi home"><img src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi"></a>
+  <button class="burger" aria-expanded="false" aria-controls="navigation" data-burger><span class="burger__label burger__label--open">Menu</span><span class="burger__label burger__label--close">Close</span><svg class="burger__icon burger__icon--open" width="12" height="9" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M0 .5h12M0 4.5h12M0 8.5h12" stroke="currentColor" stroke-width="1" /></svg><svg class="burger__icon burger__icon--close" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1" /></svg></button>
+  <nav id="navigation" aria-label="Main navigation" data-burger-menu><ul class="header__links">
     <li><a href="about.html">About</a></li>
     <li><a href="groups.html">Groups &amp; workshops</a></li>
     <li><a href="courses.html">Courses</a></li>
     <li><a href="shop.html">Shop</a></li>
     <li><a href="#">Blog</a></li>
-    <li class="header-more-item"><details class="header-more"><summary>More</summary><ul><li><a href="calendar.html">Calendar</a></li><li><a href="psychotherapy.html" aria-current="page">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
-    <li class="header-extra"><a href="calendar.html">Calendar</a></li>
-    <li class="header-extra"><a href="psychotherapy.html" aria-current="page">Psychotherapy</a></li>
-    <li class="header-extra"><a href="read.html">Read with us</a></li>
-    <li class="header-extra"><a href="contact.html">Contact</a></li>
+    <li class="header__more-item"><details class="header__more" data-more><summary>More</summary><ul><li><a href="calendar.html">Calendar</a></li><li><a href="psychotherapy.html" aria-current="page">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
+    <li class="header__extra"><a href="calendar.html">Calendar</a></li>
+    <li class="header__extra"><a href="psychotherapy.html" aria-current="page">Psychotherapy</a></li>
+    <li class="header__extra"><a href="read.html">Read with us</a></li>
+    <li class="header__extra"><a href="contact.html">Contact</a></li>
   </ul>
-  <div class="header-tools"><span class="header-languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr">TR</a></span><a class="login-btn" href="login.html">Log in</a></div></nav>
+  <div class="header__tools"><span class="header__languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr" data-lang="tr">TR</a></span><a class="header__login" href="login.html" data-account-link>Log in</a></div></nav>
 </header>
 <main id="main">
-<section class="home-hero hero-inner hero-psy hero-fold" aria-labelledby="psy-title">
-  <div class="home-hero-art">
-    <div class="home-hero-bg" role="img" aria-label="An open notebook with a pressed leaf and a pencil on a mossy tree stump"></div>
-    <div class="home-hero-flare" aria-hidden="true"></div>
+<section class="hero hero--inner hero--psychotherapy hero--fold" aria-labelledby="psy-title" data-hero>
+  <div class="hero__art">
+    <div class="hero__bg" role="img" aria-label="An open notebook with a pressed leaf and a pencil on a mossy tree stump"></div>
+    <div class="hero__flare" aria-hidden="true"></div>
   </div>
-  <ol class="crumbs hero-crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Psychotherapy</li></ol>
-  <div class="home-hero-copy"><p class="eyebrow">Psychotherapy</p><h1 id="psy-title" data-i18n-ctx="psy-hero">Make space <em>to listen</em> <br><em>to yourself.</em></h1></div>
+  <ol class="crumbs hero__crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Psychotherapy</li></ol>
+  <div class="hero__copy"><p class="eyebrow">Psychotherapy</p><h1 id="psy-title" data-i18n-ctx="psy-hero">Make space <em>to listen</em> <br><em>to yourself.</em></h1></div>
 </section>
 
 <section class="lead-block" aria-labelledby="expect-title">
-  <div class="block-head block-head--center rv"><h2 id="expect-title" data-i18n-ctx="psy-expect">What <em class="alt">to expect</em></h2><p>Psychotherapy is a conversation with a trained professional, at a pace that is yours. It is not advice and it is not a quick fix. It is a place to say things out loud and to be heard.</p></div>
+  <div class="block-head block-head--center reveal" data-reveal><h2 id="expect-title" data-i18n-ctx="psy-expect">What <em class="accent">to expect</em></h2><p>Psychotherapy is a conversation with a trained professional, at a pace that is yours. It is not advice and it is not a quick fix. It is a place to say things out loud and to be heard.</p></div>
 </section>
 
 <section class="sec-block" aria-labelledby="ways-title">
-  <div class="block-head"><p class="eyebrow">Ways to work</p><h2 id="ways-title" data-i18n-ctx="psy-ways">Two ways <em class="alt">to begin.</em></h2></div>
-  <ul class="info-list info-list--2">
-    <li class="info-item rv" style="--d:0"><h3>Individual</h3><p>One to one, with someone who listens closely. The length and the rhythm are agreed together.</p></li>
-    <li class="info-item rv" style="--d:1"><h3>Group</h3><p>A small circle of people with a shared theme, guided by a professional. Often a gentler way to start.</p></li>
+  <div class="block-head"><p class="eyebrow">Ways to work</p><h2 id="ways-title" data-i18n-ctx="psy-ways">Two ways <em class="accent">to begin.</em></h2></div>
+  <ul class="info-list info-list--two">
+    <li class="info-list__item reveal" style="--d:0" data-reveal><h3>Individual</h3><p>One to one, with someone who listens closely. The length and the rhythm are agreed together.</p></li>
+    <li class="info-list__item reveal" style="--d:1" data-reveal><h3>Group</h3><p>A small circle of people with a shared theme, guided by a professional. Often a gentler way to start.</p></li>
   </ul>
 </section>
 
-<section class="how-steps" aria-labelledby="how-title">
-<img class="how-steps-edge how-steps-edge--top" src="assets/paper-1.png" alt="" width="1440" height="70" aria-hidden="true">
-<div class="how-steps-in"><div class="how-steps-text"><h2 id="how-title">Three quiet steps.</h2>
-<ol class="how-steps-list">
-<li><span class="roman" aria-hidden="true">I</span><div><h3>Read about the process</h3><p>Take your time. There is no deadline for deciding.</p></div></li>
-<li><span class="roman" aria-hidden="true">II</span><div><h3>Write to us</h3><p>Ask anything: what to expect, what it might cost, whether it is right for you.</p></div></li>
-<li><span class="roman" aria-hidden="true">III</span><div><h3>We point you to a specialist</h3><p>We help you find the right person to talk to.</p></div></li>
+<section class="steps" aria-labelledby="how-title" data-steps>
+<img class="steps__edge steps__edge--top" src="assets/paper-1.png" alt="" width="1440" height="70" aria-hidden="true">
+<div class="steps__inner"><div class="steps__text"><h2 id="how-title">Three quiet steps.</h2>
+<ol class="steps__list">
+<li><span class="steps__number" aria-hidden="true">I</span><div><h3>Read about the process</h3><p>Take your time. There is no deadline for deciding.</p></div></li>
+<li><span class="steps__number" aria-hidden="true">II</span><div><h3>Write to us</h3><p>Ask anything: what to expect, what it might cost, whether it is right for you.</p></div></li>
+<li><span class="steps__number" aria-hidden="true">III</span><div><h3>We point you to a specialist</h3><p>We help you find the right person to talk to.</p></div></li>
 </ol></div>
-<div class="how-steps-arches" aria-hidden="true"><img class="how-arch how-arch--1" data-speed="-0.10" src="assets/steps-arch-psy-window.png" alt="" width="360" height="640" loading="lazy"><img class="how-arch how-arch--2" data-speed="0.07" src="assets/steps-arch-psy-teapot.png" alt="" width="360" height="640" loading="lazy"><img class="how-arch how-arch--3" data-speed="-0.04" src="assets/steps-arch-psy-chairs.png" alt="" width="360" height="600" loading="lazy"></div></div>
-<img class="how-steps-edge how-steps-edge--bottom" src="assets/paper-2.png" alt="" width="1440" height="70" aria-hidden="true">
+<div class="steps__arches" aria-hidden="true"><img class="steps__arch steps__arch--1" data-speed="-0.10" src="assets/steps-arch-psy-window.png" alt="" width="360" height="640" loading="lazy"><img class="steps__arch steps__arch--2" data-speed="0.07" src="assets/steps-arch-psy-teapot.png" alt="" width="360" height="640" loading="lazy"><img class="steps__arch steps__arch--3" data-speed="-0.04" src="assets/steps-arch-psy-chairs.png" alt="" width="360" height="600" loading="lazy"></div></div>
+<img class="steps__edge steps__edge--bottom" src="assets/paper-2.png" alt="" width="1440" height="70" aria-hidden="true">
 </section>
 
 <section class="faq" aria-labelledby="faq-title">
-<h2 id="faq-title">Questions, <em class="alt">answered.</em></h2>
+<h2 id="faq-title">Questions, <em class="accent">answered.</em></h2>
 <div>
-<details class="acc" open><summary>Is it confidential?</summary><div><p>Yes. What is said in a session stays in the session. Your specialist will explain the details at the start.</p></div></details>
-<details class="acc"><summary>How long does a session last?</summary><div><p>Most sessions last about fifty minutes. Your specialist will tell you what to expect for your own situation.</p></div></details>
-<details class="acc"><summary>What does it cost?</summary><div><p>Fees are set by each specialist and shared before you begin. Nothing is paid through this website.</p></div></details>
+<details class="faq__item" open data-accordion><summary>Is it confidential?</summary><div><p>Yes. What is said in a session stays in the session. Your specialist will explain the details at the start.</p></div></details>
+<details class="faq__item" data-accordion><summary>How long does a session last?</summary><div><p>Most sessions last about fifty minutes. Your specialist will tell you what to expect for your own situation.</p></div></details>
+<details class="faq__item" data-accordion><summary>What does it cost?</summary><div><p>Fees are set by each specialist and shared before you begin. Nothing is paid through this website.</p></div></details>
 </div>
 </section>
 
-<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2>A note before<br>our <em class="alt">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="email-row"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="form-status" role="status"></p></form></div></section>
+<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2>A note before<br>our <em class="accent">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form class="newsletter__form" data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="newsletter__email"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="newsletter__status" role="status" data-form-status></p></form></div></section>
 </main>
 
-<footer><div class="wrap"><div class="footer-top"><a class="footer-brand" href="index.html"><img class="footer-logo-white" src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi" loading="lazy"></a><div><p class="eyebrow">Explore</p><a href="calendar.html">Gatherings</a><a href="courses.html">Courses</a><a href="psychotherapy.html">Psychotherapy</a></div><div><p class="eyebrow">Contact &amp; follow</p><a href="https://linktr.ee/terapigibiakademi" target="_blank" rel="noopener noreferrer">All contact channels</a><a href="https://www.instagram.com/terapigibiakademi/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="contact.html#newsletter">Newsletter</a></div></div><p class="footer-wordmark" aria-hidden="true">Together, around the same table.</p><div class="footer-bottom"><span>© 2026 Terapi Gibi Akademi</span><span class="legal-links"><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terms">Terms</a><a href="sitemap.html">Site map</a></span><a href="#top">Back to top</a></div></div></footer>
+<footer id="contact"><div class="wrap"><div class="footer__top"><a class="footer__brand" href="index.html"><img class="footer__logo" src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi" loading="lazy"></a><div><p class="eyebrow">Explore</p><a href="calendar.html">Gatherings</a><a href="courses.html">Courses</a><a href="psychotherapy.html">Psychotherapy</a></div><div><p class="eyebrow">Contact &amp; follow</p><a href="https://linktr.ee/terapigibiakademi" target="_blank" rel="noopener noreferrer">All contact channels</a><a href="https://www.instagram.com/terapigibiakademi/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#newsletter">Newsletter</a></div></div><p class="footer__wordmark" aria-hidden="true">Together, around the same table.</p><div class="footer__bottom"><span>© 2026 Terapi Gibi Akademi</span><span class="footer__legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terms">Terms</a><a href="sitemap.html">Site map</a></span><a href="#top">Back to top</a></div></div></footer>
 </body>
 </html>
