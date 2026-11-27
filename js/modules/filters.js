@@ -3,11 +3,30 @@
   Markup: [data-filter-for="#list"] holds buttons[data-k][data-v] and/or select[data-k].
   Items of the list carry data-type or data-cat (and any other data-<key> a filter names).
   data-note="#id" receives the result count; data-noun / data-nouns name the items.
+  The address can choose filters in advance: page.html?<key>=<value>, for example calendar.html?type=reading.
   Days of the month grid (.mgrid .ev) are dimmed by the type and price filters.
 */
 import { LANGUAGE_EVENT, t } from '../utils/translate.js';
 
 const MONTH_KEYS = ['type', 'price'];
+
+// a filter named in the address starts chosen; unknown values are ignored
+const chooseFromAddress = (group) => {
+  const wanted = new URLSearchParams(window.location.search);
+
+  group.querySelectorAll('select[data-k]').forEach((select) => {
+    const value = wanted.get(select.dataset.k);
+
+    if (Array.from(select.options).some((option) => option.value === value)) select.value = value;
+  });
+
+  wanted.forEach((value, key) => {
+    const buttons = Array.from(group.querySelectorAll('button[data-k]')).filter((item) => item.dataset.k === key);
+    const chosen = buttons.find((item) => item.dataset.v === value);
+
+    if (chosen) buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === chosen)));
+  });
+};
 
 const initGroup = (group) => {
   const selector = group.dataset.filterFor;
@@ -69,6 +88,7 @@ const initGroup = (group) => {
     apply();
   });
 
+  chooseFromAddress(group);
   group.querySelectorAll('select[data-k]').forEach((select) => {
     state[select.dataset.k] = select.value;
   });

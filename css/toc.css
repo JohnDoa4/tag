@@ -1,0 +1,51 @@
+/* Contents of a long page; the part in view is marked (js/modules/toc.js).
+   <nav class="toc" data-toc><a class="toc__link" href="#id" aria-current="true">Name</a></nav> */
+.toc {
+  position: sticky;
+  top: calc(var(--stick,0px) + 1.25rem);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--line);
+  transition: top .32s var(--ease-glide);
+}
+
+.toc__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: .75rem 0 .75rem 1.25rem;
+  font: 400 1rem/1.25 var(--sans);
+  color: var(--ink);
+}
+
+/* the bar of the part in view */
+.toc__link::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: var(--color-olive);
+  opacity: 0;
+  transition: opacity .3s var(--ease-soft);
+}
+
+.toc__link[aria-current] {
+  font-weight: 600;
+}
+
+.toc__link[aria-current]::before {
+  opacity: 1;
+}
+
+@media(hover:hover) {
+  .toc__link:hover {
+    color: var(--color-terracotta);
+  }
+}
+
+@media(max-width:900px) {
+  .toc {
+    position: static;
+  }
+}

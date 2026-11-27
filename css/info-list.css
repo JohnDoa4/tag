@@ -19,8 +19,6 @@
 
 .page .info-list__item h3 {
   margin: 0;
-  font: 350 2rem/1.1 var(--display);
-  letter-spacing: -.02em !important;
   color: var(--ink);
 }
 
@@ -35,18 +33,12 @@
   .info-list {
     gap: 2.5rem;
   }
-  .page .info-list__item h3 {
-    font-size: 1.5rem;
-  }
 }
 
 @media(max-width:700px) {
   .info-list {
     grid-template-columns: minmax(0,1fr);
     gap: 24px;
-  }
-  .page .info-list__item h3 {
-    font-size: 24px;
   }
   .info-list__item p {
     font-size: 14px;

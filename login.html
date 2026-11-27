@@ -5,87 +5,89 @@
   <title>Log in — Terapi Gibi Akademi</title>
   <meta name="description" content="Log in or create an account to see your bookings and courses.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="styles-v4.css?v=mk2"><link rel="stylesheet" href="pages-v1.css?v=mk2">
-  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
-  <script src="pages-v1.js?v=7" defer></script><script src="auth-v1.js?v=3" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=49">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="js/main.js?v=26"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if((/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
 </head>
-<body class="pg" id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="header">
-  <a class="brand" href="index.html" aria-label="Terapi Gibi Akademi home"><img src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi"></a>
-  <button class="menu-button" aria-expanded="false" aria-controls="navigation"><span class="mb-label mb-menu">Menu</span><span class="mb-label mb-close">Close</span><svg class="mb-icon mb-burger" width="12" height="9" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M0 .5h12M0 4.5h12M0 8.5h12" stroke="currentColor" stroke-width="1"/></svg><svg class="mb-icon mb-x" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1"/></svg></button>
-  <nav id="navigation" aria-label="Main navigation"><ul class="header-links">
+<body class="page page--photo page--auth" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header" data-header>
+  <a class="header__brand" href="index.html" aria-label="Terapi Gibi Akademi home"><img src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi"></a>
+  <button class="burger" aria-expanded="false" aria-controls="navigation" data-burger><span class="burger__label burger__label--open">Menu</span><span class="burger__label burger__label--close">Close</span><svg class="burger__icon burger__icon--open" width="12" height="9" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M0 .5h12M0 4.5h12M0 8.5h12" stroke="currentColor" stroke-width="1" /></svg><svg class="burger__icon burger__icon--close" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1" /></svg></button>
+  <a class="burger burger--exit" href="index.html" data-back><span class="burger__label">Close</span><svg class="burger__icon" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1" /></svg></a>
+  <nav id="navigation" aria-label="Main navigation" data-burger-menu><ul class="header__links">
     <li><a href="about.html">About</a></li>
     <li><a href="groups.html">Groups &amp; workshops</a></li>
     <li><a href="courses.html">Courses</a></li>
     <li><a href="shop.html">Shop</a></li>
     <li><a href="#">Blog</a></li>
-    <li class="header-more-item"><details class="header-more"><summary>More</summary><ul><li><a href="calendar.html">Calendar</a></li><li><a href="psychotherapy.html">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
-    <li class="header-extra"><a href="calendar.html">Calendar</a></li>
-    <li class="header-extra"><a href="psychotherapy.html">Psychotherapy</a></li>
-    <li class="header-extra"><a href="read.html">Read with us</a></li>
-    <li class="header-extra"><a href="contact.html">Contact</a></li>
+    <li class="header__more-item"><details class="header__more" data-more><summary>More</summary><ul><li><a href="calendar.html">Calendar</a></li><li><a href="psychotherapy.html">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
+    <li class="header__extra"><a href="calendar.html">Calendar</a></li>
+    <li class="header__extra"><a href="psychotherapy.html">Psychotherapy</a></li>
+    <li class="header__extra"><a href="read.html">Read with us</a></li>
+    <li class="header__extra"><a href="contact.html">Contact</a></li>
   </ul>
-  <div class="header-tools"><span class="header-languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr">TR</a></span><a class="login-btn" href="login.html">Log in</a></div></nav>
+  <div class="header__tools"><span class="header__languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr" data-lang="tr">TR</a></span><a class="arrow-link header__logout" href="index.html" data-logout hidden>Log out</a><a class="header__login" href="login.html" aria-current="page" data-account-link>Log in</a></div></nav>
 </header>
-<main id="main">
-<section class="auth">
-<div class="auth-form" data-tabs>
-<p class="eyebrow">Your account</p>
-<div class="tabs" role="tablist" aria-label="Log in or sign up"><button role="tab" type="button" id="tab-login" aria-controls="login" aria-selected="true">Log in</button><button role="tab" type="button" id="tab-signup" aria-controls="signup" aria-selected="false">Sign up</button><button role="tab" type="button" id="tab-reset" aria-controls="reset" aria-selected="false" hidden>Reset</button></div>
+<main class="page__main" id="main">
+<div class="auth" data-auth data-intro data-i18n-ctx="auth">
+  <div class="auth__main">
+    <div class="auth__body" data-auth-body>
+      <nav class="tabs" aria-label="Log in or sign up" data-auth-part="login signup signup-done reset"><a class="tabs__tab" href="#login" data-auth-go data-auth-tab="login" aria-current="true">Log in</a><a class="tabs__tab" href="#signup" data-auth-go data-auth-tab="signup">Sign up</a></nav>
 
-<div class="tab-panel" id="login" role="tabpanel" aria-labelledby="tab-login">
-<h1>Welcome back.</h1>
-<p class="muted" style="margin:0 0 2rem">Sign in to see your bookings, upcoming gatherings and recommendations.</p>
-<form data-auth="login" novalidate>
-<div class="alert" role="alert" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.25v.25"/></svg><p></p></div>
-<label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
-<div class="fld pw"><label for="pw1"><span>Password</span></label><input id="pw1" type="password" name="password" autocomplete="current-password"><button type="button" aria-pressed="false">Show</button></div>
-<div style="display:flex;justify-content:flex-end;margin:-.5rem 0 1.5rem"><a class="text-link" href="#reset" data-go="reset">Forgot your password?</a></div>
-<button class="button" type="submit" style="width:100%">Log in</button>
-</form>
-<p class="small" style="margin-top:1.5rem">New here? <a href="#signup" data-go="signup" style="border-bottom:1px solid var(--muted);color:var(--ink)">Create an account</a></p>
-<p class="demo-note"><strong>Demo account.</strong> Email <b>name@example.com</b>, password <b>akademi2026</b>. Any other combination shows the error message.</p>
-</div>
+      <!-- log in; after signing up the same form follows the welcome text -->
+      <div class="auth__head" data-auth-part="login"><h1 class="auth__title title title--small" tabindex="-1">Welcome <em class="title__accent">back.</em></h1></div>
+      <div class="auth__head" data-auth-part="signup-done" hidden>
+        <h1 class="auth__title title title--small" tabindex="-1">Welcome to the table, <em class="title__accent"><span data-auth-name data-no-i18n>Ada</span>.</em></h1>
+        <p class="auth__text" data-auth-sent="ada@example.com" data-no-i18n>We sent a confirmation link to ada@example.com. You have received a password for login. Please check your inbox.</p>
+      </div>
+      <form class="auth__form" data-auth-form="login" data-auth-part="login signup-done" novalidate>
+        <p class="notice" data-auth-notice data-no-i18n hidden></p>
+        <div class="field"><label class="field__label" for="login-email">Email</label><div class="field__control"><input class="field__input" id="login-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
+        <div class="field"><label class="field__label" for="login-password">Password</label><div class="field__control"><input class="field__input" id="login-password" name="password" type="password" autocomplete="current-password"><button class="field__toggle" type="button" aria-pressed="false" data-password-toggle>Show</button></div></div>
+        <p class="auth__aside" data-auth-part="login"><a class="arrow-link" href="#reset" data-auth-go>Forgot your password?</a></p>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Log in</span></button>
+      </form>
+      <p class="auth__switch" data-auth-part="login"><span>New here?</span><a class="arrow-link" href="#signup" data-auth-go>Create an account</a></p>
 
-<div class="tab-panel" id="signup" role="tabpanel" aria-labelledby="tab-signup" hidden>
-<form data-auth="signup" novalidate>
-<h1>Join the table.</h1>
-<p class="muted" style="margin:0 0 2rem">An account keeps your bookings, courses and orders in one place.</p>
-<div class="alert" role="alert" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.25v.25"/></svg><p></p></div>
-<label class="fld"><span>Name</span><input name="name" autocomplete="name"></label>
-<label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
-<div class="fld-row"><div class="fld pw"><label for="pw2"><span>Password</span></label><input id="pw2" type="password" name="password" autocomplete="new-password"><button type="button" aria-pressed="false">Show</button><small class="hint">At least 8 characters.</small></div>
-<label class="fld"><span>Date of birth</span><input type="date" name="dob" autocomplete="bday"></label></div>
-<label class="check"><input type="checkbox" name="consent"><span>I agree to the <a href="legal.html#privacy">Privacy notice (KVKK)</a>.</span></label>
-<label class="check"><input type="checkbox" name="news"><span>I would like to receive news and event announcements from the Akademi.</span></label>
-<button class="button" type="submit" style="width:100%;margin-top:.75rem">Create account</button>
-</form>
-<div id="signup-done" hidden>
-<h1 tabindex="-1">Welcome to the table, <span data-fill="first">friend</span>.</h1>
-<p class="muted" style="margin:0 0 2rem">We sent a confirmation link to <b data-fill="email"></b>. You can already look around your account.</p>
-<a class="button" href="account.html" style="width:100%">Open my account</a>
-</div>
-<p class="small" style="margin-top:1.5rem">Already have an account? <a href="#login" data-go="login" style="border-bottom:1px solid var(--muted);color:var(--ink)">Log in</a></p>
-</div>
+      <!-- sign up -->
+      <div class="auth__head" data-auth-part="signup" hidden><h1 class="auth__title title title--small" tabindex="-1">Join <em class="title__accent">the table.</em></h1></div>
+      <form class="auth__form" data-auth-form="signup" data-auth-part="signup" novalidate hidden>
+        <p class="notice" data-auth-notice data-no-i18n hidden></p>
+        <div class="field"><label class="field__label" for="signup-name">Name</label><div class="field__control"><input class="field__input" id="signup-name" name="name" type="text" autocomplete="name"></div></div>
+        <div class="field"><label class="field__label" for="signup-email">Email</label><div class="field__control"><input class="field__input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
+        <label class="check"><input class="check__box" type="checkbox" name="consent"><span class="check__text">I agree to the <a class="check__link" href="legal.html#privacy">Privacy notice (KVKK)</a></span></label>
+        <label class="check"><input class="check__box" type="checkbox" name="news"><span class="check__text">I would like to receive news and event announcements from the Akademi.</span></label>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Create account</span></button>
+      </form>
+      <p class="auth__switch" data-auth-part="signup" hidden><span>Already have an account?</span><a class="arrow-link" href="#login" data-auth-go>Log in</a></p>
 
-<div class="tab-panel" id="reset" role="tabpanel" aria-labelledby="tab-reset" hidden>
-<h1>Reset your password.</h1>
-<p class="muted" style="margin:0 0 2rem">Enter the email you signed up with and we will send you a link to choose a new password.</p>
-<form data-auth="reset" novalidate>
-<div class="alert" role="alert" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.25v.25"/></svg><p></p></div>
-<label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
-<button class="button" type="submit" style="width:100%">Send reset link</button>
-</form>
-<p class="small" style="margin-top:1.5rem"><a href="#login" data-go="login" style="border-bottom:1px solid var(--muted);color:var(--ink)">Back to log in</a></p>
+      <!-- reset the password -->
+      <div class="auth__head" data-auth-part="reset" hidden><h1 class="auth__title title title--small" tabindex="-1">Reset <em class="title__accent">your password.</em></h1></div>
+      <form class="auth__form" data-auth-form="reset" data-auth-part="reset" novalidate hidden>
+        <p class="notice" data-auth-notice data-no-i18n hidden></p>
+        <div class="field"><label class="field__label" for="reset-email">Email</label><div class="field__control"><input class="field__input" id="reset-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Send reset link</span></button>
+      </form>
+      <p class="auth__switch" data-auth-part="reset" hidden><a class="arrow-link" href="#login" data-auth-go>Back to log in</a></p>
+
+      <!-- shown instead of a page that needs an account -->
+      <div class="auth__head" data-auth-part="required" hidden>
+        <h1 class="auth__title title title--small" tabindex="-1">Please <em class="title__accent">log in.</em></h1>
+        <p class="auth__text auth__text--muted">Sign in to see your bookings, courses and orders.</p>
+        <div class="action-row"><a class="btn-solid btn-solid--compact" href="#login" data-auth-go><span>Log in</span></a><a class="arrow-link" href="#signup" data-auth-go>Create an account <img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></a></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth__art">
+    <img class="auth__photo" src="assets/hero-login.jpg" alt="A garden path under an arch of climbing roses" width="1600" height="1080" fetchpriority="high" data-intro-photo>
+    <p class="auth__quote title title--photo">Space to think together. <em class="auth__quote-accent title__accent">Room to hear each other.</em></p>
+  </div>
 </div>
-</div>
-<div class="auth-art"><img src="assets/hero-tree.jpg" alt="An engraved tree with armchairs beneath it"><blockquote>Space to think together. Room to hear each other.</blockquote></div>
-</section>
 </main>
-
 
 </body>
 </html>

@@ -1,0 +1,91 @@
+/* Page not found (404.html): a short message in the middle of a drawing that fills the screen. */
+.not-found {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: calc(var(--header-h)*-1);
+  padding: calc(var(--header-h) + 1.5rem) var(--gutter);
+  overflow: hidden;
+  text-align: center;
+}
+
+.not-found__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.not-found__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.not-found__code {
+  margin: 0;
+  font: 350 2.5rem/1.1 var(--display);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.not-found .not-found__title {
+  margin: 0;
+  color: var(--color-olive);
+  text-wrap: balance;
+}
+
+.not-found__text {
+  margin: 0;
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--ink);
+}
+
+/* a little more air above the buttons (mix on .action-row) */
+.not-found__actions {
+  padding-top: 1rem;
+}
+
+/* load intro, the same timings as on the other pages (js/modules/hero.js) */
+html.is-intro .not-found__art,
+html.is-intro .not-found__body {
+  opacity: 0;
+}
+
+html.is-intro-running .not-found__art {
+  animation: intro-zoom .8s var(--ease-out-quint) backwards;
+}
+
+html.is-intro-running .not-found__body {
+  animation: intro-drop .8s .9s var(--ease-soft) backwards;
+}
+
+@media(max-width:700px) {
+  .not-found {
+    padding: calc(var(--header-h) + 24px) var(--page-side-phone) var(--section-space-phone);
+  }
+
+  .not-found__body {
+    gap: 16px;
+  }
+
+  .not-found__code {
+    font-size: 32px;
+  }
+
+  .not-found__text {
+    font-size: 14px;
+  }
+
+  .not-found__actions {
+    padding-top: 8px;
+  }
+}

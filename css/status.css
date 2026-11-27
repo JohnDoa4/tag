@@ -1,0 +1,33 @@
+/* State of a booking or an order: <span class="status status--paid">Paid</span> */
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: 400 .75rem/1 var(--sans);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.status[hidden] {
+  display: none;
+}
+
+.status--confirmed {
+  border-color: var(--color-confirmed-line);
+  background: var(--color-confirmed-soft);
+  color: var(--color-confirmed-dark);
+}
+
+.status--paid {
+  border-color: var(--color-paid-line);
+  background: var(--color-paid-soft);
+  color: var(--color-paid-dark);
+}
+
+.status--waiting {
+  border-color: var(--color-waiting-line);
+  background: var(--color-waiting-soft);
+  color: var(--color-waiting-dark);
+}

@@ -52,9 +52,6 @@
 
 .page .event__article h2 {
   margin: 0;
-  font-size: 2.5rem;
-  line-height: 1.1;
-  letter-spacing: -.02em !important;
   color: var(--ink);
 }
 
@@ -106,9 +103,6 @@
 
 .page .programme h3 {
   margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.1;
-  letter-spacing: -.02em !important;
   color: var(--ink);
 }
 
@@ -137,9 +131,6 @@
 
 .page .event-host h3 {
   margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.1;
-  letter-spacing: -.02em !important;
   color: var(--ink);
 }
 
@@ -309,9 +300,6 @@
 
 .page .event-more h2 {
   margin: 0;
-  font-size: 4rem;
-  line-height: 1.1;
-  letter-spacing: -.02em !important;
 }
 
 .event-more__cards {
@@ -348,17 +336,10 @@
   justify-content: space-between;
   gap: 1rem;
   margin: 0;
-  font: 600 .875rem/1 var(--sans);
-  letter-spacing: .125rem;
-  text-transform: uppercase;
-  color: var(--color-moss-grey);
 }
 
 .page .event-card h3 {
   margin: 0;
-  font-size: 2rem;
-  line-height: 1.1;
-  letter-spacing: -.02em !important;
 }
 
 .event-card:focus-visible .event-card__photo img {
@@ -427,15 +408,8 @@
   .event__article p {
     font-size: 14px;
   }
-  .page .event__article h2 {
-    font-size: 32px;
-  }
   .programme time {
     font-size: 18px;
-  }
-  .page .programme h3,
-  .page .event-host h3 {
-    font-size: 20px;
   }
   .event-host {
     flex-direction: column;
@@ -458,15 +432,6 @@
   .event-more {
     padding: var(--section-space-phone) var(--page-side-phone);
     gap: 24px;
-  }
-  .page .event-more h2 {
-    font-size: 32px;
-  }
-  .page .event-card h3 {
-    font-size: 24px;
-  }
-  .event-card__meta {
-    font-size: 12px;
   }
   /* event page, phones: "More ways to join" is a swipe carousel, the same as the card rows on the home page (300px cards, 40px apart) */
   .event-more__cards {

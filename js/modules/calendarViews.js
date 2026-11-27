@@ -2,6 +2,7 @@
   Calendar: the List / Month switch, moving between months, and a soft entrance of whatever becomes visible.
   Markup: [data-views] with buttons[data-view="list|month"], #cal-list, #cal-month,
   .mgrid[data-title], #month-title, #month-prev, #month-next.
+  [data-view-only="list|month"] marks anything else that belongs to one of the views.
 */
 import { prefersReducedMotion } from '../utils/motion.js';
 import { LANGUAGE_EVENT, t } from '../utils/translate.js';
@@ -45,6 +46,9 @@ export default (root = document) => {
       buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
       list.hidden = showMonth;
       month.hidden = !showMonth;
+      root.querySelectorAll('[data-view-only]').forEach((item) => {
+        item.hidden = item.dataset.viewOnly !== button.dataset.view;
+      });
     });
   });
 

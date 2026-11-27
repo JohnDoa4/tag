@@ -75,8 +75,6 @@
 
 .page .course-card h2 {
   margin: 0;
-  font: 350 2.5rem/1.1 var(--display);
-  letter-spacing: -.02em !important;
   text-wrap: balance;
 }
 
@@ -142,9 +140,6 @@
   .course-card__body {
     padding: 1.5rem;
   }
-  .page .course-card h2 {
-    font-size: 2rem;
-  }
 }
 
 @media(max-width:700px) {
@@ -174,9 +169,6 @@
   }
   .course-card__count p {
     font-size: 12px;
-  }
-  .page .course-card h2 {
-    font-size: 24px;
   }
   .course-card .course-card__text {
     font-size: 14px;

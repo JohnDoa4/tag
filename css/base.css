@@ -63,19 +63,6 @@ figure {
   margin: 0;
 }
 
-h1 {
-  font-size: clamp(3rem,5.7vw,5.625rem);
-}
-
-h2 {
-  font-size: clamp(2.625rem,4.4vw,4.375rem);
-}
-
-h3 {
-  font-size: clamp(1.6875rem,2.6vw,2.5625rem);
-  line-height: 1.1;
-}
-
 .wrap {
   padding-inline: var(--gutter);
   max-width: 112.5rem;
@@ -158,54 +145,15 @@ img[src$="/books.jpg"] {
 @media(max-width:700px) {
   /* ===== v4 mobile: aligned with the Figma mobile layout (node 460:2) =====
    Sizes, spacing, hidden descriptions, horizontal scrollers, hero scene and the staggered gallery follow the design. */
-  /* type scale */
-  h1 {
-    font-size: 36px;
-    line-height: 1.1;
-  }
-  h2 {
-    font-size: 32px;
-    line-height: 1;
-  }
-  h3 {
-    font-size: 24px;
-    line-height: 1.1;
-  }
-  main :is(p,a,span,label,button,summary,li) {
+  /* body text; titles keep their own line height (css/title.css) */
+  main :is(p,a,span,label,button,summary,li):where(:not(.title,.title *,.eyebrow)) {
     line-height: 1.366 !important;
   }
 }
 
-/* Josefin Sans display type: variable weight: 350 on web, 370 on mobile (max-width 700px) (between Light 300 and Regular 400) for all headings and display text */
-h1,
-h2,
-h3 {
-  font-weight: 350 !important;
-}
-
-/* Josefin Sans tracking: about .02em tighter than before */
-h1 {
-  letter-spacing: -.04em;
-}
-
-h2 {
-  letter-spacing: -.035em !important;
-}
-
-h3 {
-  letter-spacing: -.02em !important;
-}
-
 @media(max-width:700px) {
-  h1,
-  h2,
-  h3 {
-    font-weight: 370 !important;
-  }
-  /* phones: page titles in the hero of every inner page are 48px */
+  /* a long word in a page title may break rather than leave the screen */
   .page h1 {
-    font-size: 48px;
-    line-height: 1.1;
     overflow-wrap: break-word;
   }
 }
@@ -297,12 +245,12 @@ body.page {
   }
 }
 
-.page--calendar .is-entering {
+:is(.page--calendar,.has-month) .is-entering {
   animation: calView .45s var(--ease-out-quint) backwards;
 }
 
 @media(prefers-reduced-motion:reduce) {
-  .page--calendar .is-entering {
+  :is(.page--calendar,.has-month) .is-entering {
     animation: none;
   }
 }

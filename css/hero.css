@@ -69,25 +69,11 @@
 .hero__copy .eyebrow {
   margin: 0;
   color: var(--color-white);
-  font: 600 1rem/1 var(--sans);
-  letter-spacing: .125rem;
-  text-transform: uppercase;
 }
 
 .hero__copy h1 {
   margin: 1rem 0 0;
-  font: 400 4.5rem/1 var(--display) !important;
-  font-weight: 400 !important;
-  letter-spacing: -.04em;
   white-space: nowrap;
-}
-
-.hero__copy h1 em {
-  font-family: var(--font-accent);
-  font-weight: 700;
-  font-style: italic;
-  font-size: 5rem;
-  line-height: 1;
 }
 
 .hero__intro {
@@ -136,15 +122,6 @@
   }
 }
 
-@media(max-width:1050px) {
-  .hero__copy h1 {
-    font-size: min(4.5rem,7vw) !important;
-  }
-  .hero__copy h1 em {
-    font-size: 1.11em;
-  }
-}
-
 @media(max-width:700px) {
   .hero {
     --hero-h: max(560px,100svh);
@@ -155,23 +132,12 @@
   .hero__copy {
     padding: 24px 20px 40px;
   }
-  .hero__copy .eyebrow {
-    font-size: 12px;
-    letter-spacing: .16em;
-    line-height: 1.366 !important;
-  }
   .hero__copy h1 {
-    font-size: 48px !important;
-    line-height: 1.05 !important;
     white-space: normal;
     text-wrap: balance;
   }
   .hero__copy h1 br {
     display: none;
-  }
-  .hero__copy h1 em {
-    font-size: 54px;
-    line-height: 1;
   }
   .hero__intro {
     font-size: 20px;
@@ -293,12 +259,6 @@ html:not(.is-intro):not(.is-intro-running) .hero {
   .hero--inner .hero__copy {
     padding: 24px 20px 40px;
   }
-  .hero--inner .hero__copy h1 {
-    font-size: 48px !important;
-  }
-  .hero--inner .hero__copy h1 em {
-    font-size: 54px;
-  }
 }
 
 /* ===== v3 Groups & workshops (Figma 654:330): pottery hero, three filter chips, three blocks of events ===== */
@@ -334,33 +294,6 @@ html:not(.is-intro):not(.is-intro-running) .hero {
   color: var(--color-white);
 }
 
-.hero__back {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--color-cream);
-  transition: background-color .5s ease,border-color .5s ease;
-}
-
-.hero__back img.arrow {
-  margin: 0 !important;
-  transform: scaleX(-1);
-  transition: filter .5s ease;
-}
-
-@media(hover:hover) {
-  .hero__back:hover {
-    background: var(--color-olive);
-    border-color: var(--color-olive);
-  }
-  .hero__back:hover img.arrow {
-    filter: brightness(0) invert(1) !important;
-  }
-}
-
 @media(max-width:700px) {
   .page--photo .hero .hero__back-row {
     left: 22px;
@@ -385,13 +318,11 @@ html:not(.is-intro):not(.is-intro-running) .hero {
 
 .hero .hero__copy--plate .eyebrow {
   color: var(--color-moss-grey);
-  font-size: .875rem;
 }
 
 .page--photo .hero .hero__copy.hero__copy--plate h1 {
   margin: 0;
   color: var(--color-olive);
-  font-size: 4rem !important;
   white-space: normal;
   text-wrap: balance;
 }
@@ -401,12 +332,6 @@ html:not(.is-intro):not(.is-intro-running) .hero {
     gap: 8px;
     width: calc(100% - 24px);
     padding: 24px 10px;
-  }
-  .hero .hero__copy--plate .eyebrow {
-    font-size: 12px;
-  }
-  .page--photo .hero .hero__copy.hero__copy--plate h1 {
-    font-size: 40px !important;
   }
 }
 
@@ -443,9 +368,6 @@ html.is-intro-running .hero__copy.hero__copy--plate {
   .page--photo .hero .hero__copy.hero__copy--plate {
     padding: 2rem 2.5rem;
   }
-  .page--photo .hero .hero__copy.hero__copy--plate h1 {
-    font-size: 3rem !important;
-  }
 }
 
 @media(max-width:700px) {
@@ -461,6 +383,13 @@ html.is-intro-running .hero__copy.hero__copy--plate {
 .hero--about .hero__bg {
   inset: 0 -5.5556%;
   background-image: url("../assets/hero-about.jpg");
+}
+
+/* ===== Contact (Figma 1321:27012) ===== */
+.hero--contact .hero__bg {
+  inset: 0 -7.1181%;
+  background-image: url("../assets/hero-contact.jpg");
+  background-position: 50% 40%;
 }
 
 /* ===== Psychotherapy (Figma 747:330) ===== */
@@ -496,7 +425,7 @@ html.is-intro-running .hero__copy.hero__copy--plate {
 .crumbs li+li::before {
   content: '/';
   margin-inline-end: .5rem;
-  color: var(--line);
+  color: var(--crumbs-mark,var(--line));
 }
 
 .crumbs a {

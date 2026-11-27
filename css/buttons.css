@@ -62,10 +62,17 @@
   align-items: center;
   gap: .5rem;
   flex-shrink: 0;
-  padding-bottom: .1875rem;
+  /* also fits a button that opens a window */
+  padding: 0 0 .1875rem;
+  border: 0;
   border-bottom: 1px solid var(--color-moss-grey);
+  background: none;
   font: 400 .875rem/1.125rem var(--sans);
   color: var(--ink);
+}
+
+.arrow-link[hidden] {
+  display: none;
 }
 
 .arrow-link img.arrow {
@@ -111,4 +118,94 @@
     background: var(--color-pine);
     color: var(--color-white);
   }
+}
+
+/* round "back" button, on photo pages and on plain ones */
+.back-button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--color-cream);
+  transition: background-color .5s ease,border-color .5s ease;
+}
+
+.back-button img.arrow {
+  margin: 0 !important;
+  transform: scaleX(-1);
+  transition: filter .5s ease;
+}
+
+@media(hover:hover) {
+  .back-button:hover {
+    background: var(--color-olive);
+    border-color: var(--color-olive);
+  }
+}
+
+@media(hover:hover) {
+  .back-button:hover img.arrow {
+    filter: brightness(0) invert(1) !important;
+  }
+}
+
+.btn-solid[hidden] {
+  display: none;
+}
+
+/* 40px high: forms and the order buttons */
+.btn-solid--compact {
+  min-height: 2.5rem;
+}
+
+.btn-solid--wide {
+  width: 100%;
+}
+
+/* outlined: the second choice beside a solid button, or a quiet action on a card */
+.btn-solid--outline {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+/* the choice that removes something */
+.btn-solid--outline.btn-solid--danger {
+  border-color: var(--color-cocoa);
+  color: var(--color-cocoa);
+}
+
+@media(hover:hover) {
+  .btn-solid--outline:hover {
+    border-color: var(--color-olive);
+    background: var(--color-olive);
+    color: var(--color-white);
+  }
+
+  .btn-solid--outline.btn-solid--danger:hover {
+    border-color: var(--color-cocoa);
+    background: var(--color-cocoa);
+    color: var(--color-white);
+  }
+}
+
+/* full width on phones only */
+@media(max-width:700px) {
+  .btn-solid--wide-phone {
+    width: 100%;
+  }
+}
+
+/* a button with a link beside it */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.action-row--center {
+  justify-content: center;
 }

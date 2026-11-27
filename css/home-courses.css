@@ -31,10 +31,6 @@
   display: flex;
   justify-content: space-between;
   gap: 0.9375rem;
-  font-size: 0.5625rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
   margin: 1.25rem 0 0.8125rem;
 }
 
@@ -82,7 +78,6 @@
     max-height: none;
   }
   .home-course__meta {
-    font-size: 0.5rem;
     margin: 12px 0 8px;
   }
   .home-course__bottom {
@@ -91,33 +86,11 @@
   }
 }
 
-.home-course h3 {
-  font-weight: 350 !important;
-  letter-spacing: -.02em !important;
-}
-
 .home-course__bottom>span {
   font-size: .875rem;
 }
 
 /* 17, #1F3026: section lead texts */
-.home-course__meta span {
-  font-size: .75rem;
-  font-weight: 600;
-}
-
-@media(max-width:700px) {
-  .home-course__meta span {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .16em;
-  }
-  .home-course h3 {
-    font-size: 24px;
-    line-height: 1.1;
-    font-weight: 370 !important;
-  }
-}
 
 @media(min-width:701px) {
   #courses {

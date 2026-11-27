@@ -1,0 +1,65 @@
+/* Shop list: three products in a row; an incomplete last row stretches to the full width.
+   A single product is never left alone in a row (four items go 2 + 2, seven go 3 + 2 + 2). */
+.catalog {
+  max-width: 112.5rem;
+  margin-inline: auto;
+  padding: var(--section-space) var(--page-side);
+}
+
+.catalog__list {
+  --catalog-gap: 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--catalog-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalog__item {
+  display: flex;
+  flex: 1 1 calc((100% - var(--catalog-gap) * 2 - .01rem) / 3);
+  min-width: 0;
+}
+
+.catalog__item:nth-last-child(4):nth-child(3n+1),
+.catalog__item:nth-last-child(4):nth-child(3n+1)~.catalog__item {
+  flex-basis: calc((100% - var(--catalog-gap) - .01rem) / 2);
+}
+
+.catalog__item:only-child {
+  flex: 0 1 calc((100% - var(--catalog-gap) - .01rem) / 2);
+  margin-inline: auto;
+}
+
+@media(max-width:1320px) {
+  .catalog__list {
+    --catalog-gap: 1.5rem;
+  }
+}
+
+@media(max-width:1100px) {
+  .catalog {
+    padding-inline: var(--gutter);
+  }
+}
+
+@media(max-width:700px) {
+  .catalog {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
+  .catalog__list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+
+  .catalog__item,
+  .catalog__item:nth-last-child(4):nth-child(3n+1),
+  .catalog__item:nth-last-child(4):nth-child(3n+1)~.catalog__item,
+  .catalog__item:only-child {
+    flex: 0 0 auto;
+    margin-inline: 0;
+  }
+}

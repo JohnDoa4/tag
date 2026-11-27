@@ -44,9 +44,6 @@
 
 .gatherings__eyebrow {
   margin: 0;
-  font: 600 1rem/1.1 var(--sans);
-  letter-spacing: .1em;
-  text-transform: uppercase;
   color: var(--ink);
 }
 
@@ -59,9 +56,6 @@
 
 .gatherings__head h2 {
   margin: 0;
-  font-size: 4rem;
-  line-height: 1;
-  letter-spacing: -.02em !important;
 }
 
 @media(max-width:1320px) {
@@ -75,17 +69,10 @@
   .gatherings__top {
     gap: 12px;
   }
-  .gatherings__eyebrow {
-    font-size: 12px;
-    letter-spacing: .16em;
-  }
   .gatherings__head {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-  }
-  .gatherings__head h2 {
-    font-size: 32px;
   }
   /* phones (no mobile frame in Figma yet): one card per row */
   /* the home block uses the same 22px side margins on phones as the rest of the site, so its cells match the other pages */

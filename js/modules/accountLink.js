@@ -1,25 +1,12 @@
 /*
-  "Log in" in the header becomes "My account" for a signed-in visitor.
-  Demo accounts only: the sign-in pages keep them in sessionStorage, there is no server.
-  Markup: [data-account-link].
+  "Log in" in the header becomes "My account" for a signed-in visitor, who also gets "Log out"
+  (shown in the phone menu, css/header.css).
+  Markup: [data-account-link]; [data-logout] is a hidden link to the page to land on after signing out.
 */
-const DEMO_EMAIL = 'name@example.com';
-
-const read = (key, fallback) => {
-  try {
-    const value = window.sessionStorage.getItem(key);
-
-    return value === null ? fallback : JSON.parse(value);
-  } catch {
-    return fallback;
-  }
-};
+import { currentUser, signOut } from '../utils/accountStore.js';
 
 export default (root = document) => {
-  const email = read('tga-user', null);
-  const known = email && (email === DEMO_EMAIL || Boolean(read('tga-users', {})[email]));
-
-  if (!known) {
+  if (!currentUser()) {
     document.documentElement.classList.remove('is-auth');
     return;
   }
@@ -27,5 +14,11 @@ export default (root = document) => {
   root.querySelectorAll('[data-account-link]').forEach((link) => {
     link.textContent = 'My account';
     link.setAttribute('href', 'account.html');
+  });
+
+  root.querySelectorAll('[data-logout]').forEach((link) => {
+    link.hidden = false;
+    // the link itself then takes the visitor to its page
+    link.addEventListener('click', signOut);
   });
 };

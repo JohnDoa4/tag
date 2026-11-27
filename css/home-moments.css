@@ -28,7 +28,6 @@
 }
 
 .moments figcaption {
-  font: 400 1.3125rem var(--display);
   margin-top: 0.75rem;
 }
 
@@ -48,9 +47,6 @@
   }
   .moments__item--three {
     margin-top: 2.8125rem;
-  }
-  .moments figcaption {
-    font-size: 1.0625rem;
   }
 }
 
@@ -113,11 +109,6 @@
 
 .moments__mosaic .moments__item--five img {
   aspect-ratio: 16/10;
-}
-
-.moments__item--four img,
-.moments__item--five img {
-  filter: saturate(.72) brightness(1.08) contrast(.93);
 }
 
 @media(max-width:700px) {
@@ -187,7 +178,6 @@
   margin: 0;
   padding: 1.5rem;
   text-align: center;
-  font: 400 1.75rem/1.15 var(--display);
   color: var(--ink);
   opacity: 0;
   transform: translateY(.75rem);
@@ -215,7 +205,6 @@
     place-items: end start;
     text-align: left;
     padding: .75rem;
-    font-size: 1.125rem;
   }
 }
 
@@ -282,24 +271,6 @@
   }
   .moments__open::after {
     display: none;
-  }
-}
-
-.moments figcaption,
-.moments figure figcaption.moments__caption {
-  font-weight: 350 !important;
-}
-
-.moments figcaption {
-  font-synthesis: none;
-  font-style: normal;
-  letter-spacing: -.02em;
-}
-
-@media(max-width:700px) {
-  .moments figcaption,
-  .moments figure figcaption.moments__caption {
-    font-weight: 370 !important;
   }
 }
 

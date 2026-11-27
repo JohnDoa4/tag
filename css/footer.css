@@ -18,12 +18,17 @@ footer {
   margin-top: 0.625rem;
 }
 
-.footer__top .eyebrow {
+/* the name of a column of links */
+.footer__label {
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .22em;
+  text-transform: uppercase;
   color: var(--color-grey-light-b9c8b7);
 }
 
 .footer__wordmark {
-  font: clamp(2.5rem,7.5vw,7.5rem)/1.15 var(--display);
   margin: 4.375rem 0 2rem;
 }
 
@@ -42,14 +47,8 @@ footer {
   }
 }
 
-@media(min-width:701px) {
-  .footer__wordmark {
-    font-size: clamp(2.375rem,5.3vw,5.625rem);
-  }
-}
-
 @media(max-width:700px) {
-  footer :is(p,a,span,label,button,li) {
+  footer :is(p,a,span,label,button,li):where(:not(.title)) {
     line-height: 1.366 !important;
   }
   /* footer */
@@ -62,19 +61,9 @@ footer {
   }
 }
 
-.footer__wordmark {
-  font-synthesis: none;
-  font-style: normal;
-  font-weight: 350;
-  letter-spacing: -.045em;
-}
-
 @media(max-width:700px) {
   .footer__wordmark {
-    font-size: 32px;
     margin: 24px 0 0;
-    line-height: 1.2 !important;
-    font-weight: 370;
   }
 }
 
@@ -159,7 +148,7 @@ footer {
     margin: 0;
     line-height: normal !important;
   }
-  footer .footer__top .eyebrow {
+  footer .footer__label {
     font-size: 9px;
     letter-spacing: 1.98px;
   }
@@ -167,7 +156,6 @@ footer {
     margin: 0;
     padding-top: 24px;
     text-align: center;
-    letter-spacing: -1.125px;
   }
   footer .footer__bottom a[href="#top"]::after {
     content: " \2191";
@@ -238,5 +226,22 @@ footer .footer__bottom>:last-child {
     margin-inline: 0;
     width: 100%;
     order: 3;
+  }
+}
+
+/* the closing phrase: page title size, never wider than one line allows; the section size on phones */
+.footer__wordmark {
+  font-size: var(--title-page);
+}
+
+@media(min-width:701px) {
+  .footer__wordmark {
+    font-size: min(var(--title-page),5.3vw);
+  }
+}
+
+@media(max-width:700px) {
+  .footer__wordmark {
+    font-size: var(--title-large);
   }
 }

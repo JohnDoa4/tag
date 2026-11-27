@@ -4,10 +4,6 @@
   border-bottom: 1px solid var(--color-grey-mid-bbc7b7);
 }
 
-.ways h3 {
-  font-size: 2.625rem;
-}
-
 .ways>a>span:last-child {
   font-size: 1.5rem;
 }
@@ -15,12 +11,6 @@
 @media(hover:hover) {
   .ways>a:hover h3 {
     color: var(--color-terracotta);
-  }
-}
-
-@media(max-width:1050px) {
-  .ways h3 {
-    font-size: 2.125rem;
   }
 }
 
@@ -47,13 +37,6 @@
   }
 }
 
-.ways h3 {
-  font-synthesis: none;
-  font-style: normal;
-  font-weight: 350 !important;
-  letter-spacing: -.02em !important;
-}
-
 /* ===== text pass: sizes and colours of descriptive texts ===== */
 .ways p {
   color: var(--muted);
@@ -66,11 +49,6 @@
   .ways p {
     grid-column: 1;
     font-size: 16px;
-  }
-  .ways h3 {
-    font-size: 24px;
-    line-height: 1.1;
-    font-weight: 370 !important;
   }
 }
 

@@ -1,0 +1,399 @@
+/* My account (account.html, js/modules/account.js): the list of sections on the left, the chosen one on the right.
+   Cards of gatherings and courses: booking.css; orders: orders.css; windows: modal.css. */
+.page-head--bare {
+  min-height: 0;
+}
+
+.account {
+  display: grid;
+  grid-template-columns: 17.5rem minmax(0,1fr);
+  align-items: start;
+  gap: var(--section-space);
+  padding: var(--section-space) var(--page-side);
+}
+
+.account-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.account-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0 1rem 0 1.25rem;
+  border-bottom: 1px solid var(--line);
+  font: 400 1rem/1 var(--sans);
+  color: var(--ink);
+  transition: background-color .3s var(--ease-soft);
+}
+
+/* the bar of the current section */
+.account-nav__link::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--color-olive);
+  opacity: 0;
+  transition: opacity .3s var(--ease-soft);
+}
+
+.account-nav__link[aria-current] {
+  background: var(--color-sand);
+  font-weight: 600;
+}
+
+.account-nav__link[aria-current]::before {
+  opacity: 1;
+}
+
+.account-nav__count {
+  font: 400 .75rem/1 var(--sans);
+  color: var(--muted);
+}
+
+@media(hover:hover) {
+  .account-nav__link:hover {
+    background: var(--color-sand);
+  }
+}
+
+.account__panels {
+  min-width: 0;
+}
+
+.account__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.account__panel[hidden],
+.account__list[hidden],
+.empty-note[hidden] {
+  display: none;
+}
+
+.account__block,
+.account__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.account__block .eyebrow {
+  margin: 0;
+  color: var(--ink);
+}
+
+.account__title {
+  margin: 0;
+  color: var(--color-olive);
+}
+
+.account__hint {
+  margin: 0;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+/* three numbers at the top of the overview, a branch behind each */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat__number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  background: url("../assets/branch-mark.png") 50% 50%/contain no-repeat;
+  font: var(--title-weight) 6rem/1 var(--display);
+  letter-spacing: var(--title-tracking);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-pine);
+}
+
+.stat__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.stat .stat__label {
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* the overview as a list or as the month of all gatherings (the grid and the switch: calendar.css) */
+.account__views {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* the title stands on the bottom line of the switch, as close to its content as every other block title */
+.account__views-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.account__views-head .eyebrow {
+  margin: 0;
+  color: var(--ink);
+}
+
+.account__views-head .eyebrow[hidden] {
+  display: none;
+}
+
+.account__views-switch {
+  margin-left: auto;
+}
+
+.account__list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.account__list-view[hidden] {
+  display: none;
+}
+
+/* nothing to show: a tinted note with the way out */
+.empty-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: var(--color-sand);
+}
+
+.empty-note__title {
+  margin: 0 0 .5rem;
+  color: var(--ink);
+}
+
+.empty-note__text {
+  margin: 0;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+/* profile: three parts divided by lines */
+.account__panel--profile {
+  gap: 0;
+}
+
+.profile__section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.profile__section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.profile__section:last-child {
+  padding-bottom: 0;
+}
+
+.profile__section .title {
+  margin: 0;
+  color: var(--ink);
+}
+
+.profile__section .account__title {
+  color: var(--color-olive);
+}
+
+.profile__form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.profile__text {
+  max-width: 37.5rem;
+  margin: 0;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+.profile__delete {
+  padding: 0 0 .1875rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  font: 400 .875rem/1.125rem var(--sans);
+  color: var(--color-cocoa);
+}
+
+@media(hover:hover) {
+  .profile__delete:hover {
+    color: var(--color-error-dark);
+  }
+}
+
+/* change of section: the block resizes (js/utils/switchBlock.js) and the new one comes through */
+.account__panels.is-switching {
+  overflow: hidden;
+}
+
+.account__panels.is-switching .account__panel {
+  animation: auth-part-in .5s .1s var(--ease-soft) backwards;
+}
+
+@media(max-width:1100px) {
+  .account {
+    grid-template-columns: 14rem minmax(0,1fr);
+    gap: 2.5rem;
+    padding-inline: var(--gutter);
+  }
+
+  .stats {
+    gap: 1.5rem;
+  }
+
+  .stat {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(max-width:900px) {
+  /* one column; flex, so the row of sections can stay at the top all the way down (a grid cell would hold it) */
+  .account {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    scroll-margin-top: var(--header-h);
+  }
+
+  /* the sections become a row to swipe; it stays under the header, or at the top while the header is hidden */
+  .account-nav {
+    position: sticky;
+    top: var(--stick,0px);
+    z-index: 30;
+    flex: none;
+    background: var(--paper);
+    transition: top .32s var(--ease-glide);
+    flex-direction: row;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .account-nav__link {
+    flex: none;
+    gap: .5rem;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-bottom: 0;
+  }
+
+  .account-nav__link::before {
+    inset: auto 0 0 0;
+    width: auto;
+    height: 3px;
+  }
+}
+
+@media(max-width:700px) {
+  .account {
+    /* a full section space between the row of sections and the content */
+    gap: var(--section-space-phone);
+    padding: 24px var(--page-side-phone) var(--section-space-phone);
+  }
+
+  .account-nav {
+    margin-inline: calc(var(--page-side-phone)*-1);
+    padding-inline: var(--page-side-phone);
+  }
+
+  .account-nav__link {
+    font-size: 14px;
+  }
+
+  .account__panel {
+    gap: 32px;
+  }
+
+  .account__panel--profile {
+    gap: 0;
+  }
+
+  .account__block,
+  .account__list,
+  .account__views {
+    gap: 16px;
+  }
+
+  .account__list-view {
+    gap: 32px;
+  }
+
+  .stats {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+
+  .stat {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .stat__number {
+    width: 64px;
+    height: 64px;
+    font-size: 64px;
+  }
+
+  .stat__body {
+    gap: 8px;
+  }
+
+  .empty-note {
+    padding: 24px 16px;
+  }
+
+  .profile__section {
+    gap: 16px;
+    padding-block: 32px;
+  }
+
+  .profile__form {
+    gap: 16px;
+  }
+}

@@ -1,0 +1,30 @@
+/* Quantity stepper: minus, number, plus. */
+.quantity {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--ink);
+}
+
+.quantity__step {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 400 1.25rem/1 var(--sans);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.quantity__value {
+  min-width: 2.5rem;
+  font: 400 1rem/1 var(--sans);
+  color: var(--ink);
+  text-align: center;
+}
+
+@media(hover:hover) {
+  .quantity__step:hover {
+    color: var(--color-terracotta);
+  }
+}

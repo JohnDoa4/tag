@@ -24,22 +24,6 @@
   }
 }
 
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: .22em;
-  line-height: 1.6;
-  font-size: .75rem;
-  font-weight: 600;
-}
-
-@media(max-width:700px) {
-  .eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .16em;
-  }
-}
-
 /* arrow icon (replaces the ↗ glyph) */
 .arrow {
   width: 1rem;
@@ -67,10 +51,3 @@ img.arrow {
 }
 
 /* Accent phrases inside h2: Cormorant Garamond Medium Italic (Figma 450:2); no own background for Letters from the Akademi */
-h2 em.accent {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 500;
-  font-synthesis: none;
-  letter-spacing: -.02em;
-}

@@ -3,7 +3,9 @@
   - load intro: photo (fade and zoom out), header, texts, once the pictures and fonts are ready;
   - parallax and a turning flare (CSS where the browser can, this script otherwise);
   - .hero-fold: full screen first, then it folds so the content below shows.
-  Markup: [data-hero] with .home-hero-bg and an optional .home-hero-flare; [data-back] is the "back" link.
+  Markup: [data-hero] with .hero__bg and an optional .hero__flare; [data-back] is a "back" or "close" link.
+  A page without a hero marks the block that arrives with [data-intro]; pictures to wait for are
+  [data-intro-photo] inside it.
 */
 import eventManager from '../utils/eventManager.js';
 import { isStill, prefersReducedMotion } from '../utils/motion.js';
@@ -11,11 +13,7 @@ import { isStill, prefersReducedMotion } from '../utils/motion.js';
 const LAG = 0.7; // keep in step with the home-hero keyframes in css/hero.css
 const TURN = 90;
 
-const initBackLink = (hero) => {
-  const link = hero.querySelector('[data-back]');
-
-  if (!link) return;
-
+const initBackLink = (link) => {
   // return to the page the visitor came from; the link itself is the fallback
   link.addEventListener('click', (e) => {
     if (document.referrer.startsWith(`${window.location.origin}/`) && window.history.length > 1) {
@@ -25,8 +23,10 @@ const initBackLink = (hero) => {
   });
 };
 
-// the pictures are CSS backgrounds, so load the same files here to know when they are ready
-const loadBackground = (element) => {
+// waits for a picture: an <img>, or a CSS background (the same file is loaded here to know when it is ready)
+const loadPicture = (element) => {
+  if (element.tagName === 'IMG') return element.decode().catch(() => {});
+
   const url = (window.getComputedStyle(element).backgroundImage.match(/url\("(.+)"\)/) || [])[1];
 
   if (!url) return Promise.resolve();
@@ -67,7 +67,7 @@ const initIntro = (hero, layers) => {
 
   foldIn(4800); // safety net
 
-  const ready = Promise.all(layers.map(loadBackground).concat(document.fonts ? document.fonts.ready : []));
+  const ready = Promise.all(layers.map(loadPicture).concat(document.fonts ? document.fonts.ready : []));
 
   Promise.race([ready, new Promise((done) => window.setTimeout(done, 2500))]).then(() => {
     // a reload that restores a scrolled position shows the page at once
@@ -120,16 +120,24 @@ const initParallax = (hero, background, flare) => {
 
 export default (root = document) => {
   const hero = root.querySelector('[data-hero]');
+  const markStill = () => document.documentElement.classList.toggle('is-still', isStill());
 
-  if (!hero) return;
+  markStill();
+  prefersReducedMotion.addEventListener('change', markStill);
+  root.querySelectorAll('[data-back]').forEach(initBackLink);
+
+  if (!hero) {
+    // a page without a hero: the header and the marked block arrive
+    const intro = root.querySelector('[data-intro]');
+
+    if (intro) initIntro(intro, Array.from(intro.querySelectorAll('[data-intro-photo]')));
+
+    return;
+  }
 
   const background = hero.querySelector('.hero__bg');
   const flare = hero.querySelector('.hero__flare');
-  const markStill = () => document.documentElement.classList.toggle('is-still', isStill());
 
-  initBackLink(hero);
-  markStill();
-  prefersReducedMotion.addEventListener('change', markStill);
   initIntro(hero, [background, flare].filter(Boolean));
 
   // where the browser can link animations to scrolling, CSS moves the layers

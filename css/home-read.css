@@ -4,7 +4,7 @@
   display: grid;
 }
 
-.recommendations article>p:not(.eyebrow) {
+.recommendations article>p:not(.recommendations__kind) {
   font-size: 0.75rem;
   color: var(--muted);
   margin: 0.875rem 0 1.25rem;
@@ -33,7 +33,7 @@
     scroll-snap-align: start;
     flex: 0 0 300px;
   }
-  .recommendations article>p:not(.eyebrow) {
+  .recommendations article>p:not(.recommendations__kind) {
     display: none;
   }
   .recommendations .text-link {
@@ -41,18 +41,8 @@
   }
 }
 
-/* 12 semibold: section labels and course meta */
-.recommendations .eyebrow {
+.recommendations__kind {
   margin-bottom: 0.625rem;
-  color: var(--muted);
-  font-size: .625rem;
-}
-
-@media(max-width:700px) {
-  .recommendations .eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.98px;
-  }
 }
 
 @media(min-width:701px) {
@@ -72,12 +62,6 @@
   max-height: none;
 }
 
-.recommendations h3 {
-  font-weight: 350 !important;
-  letter-spacing: -.02em !important;
-  font-size: 1.75rem;
-}
-
 @media(min-width:701px) and (max-width:1050px) {
   .recommendations {
     grid-template-columns: repeat(2,1fr);
@@ -92,10 +76,7 @@
     aspect-ratio: 4/5;
   }
   .recommendations h3 {
-    line-height: 1.1;
     margin-top: 4px;
-    font-weight: 370 !important;
-    font-size: 24px;
   }
 }
 

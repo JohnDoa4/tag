@@ -1,0 +1,131 @@
+/* Title block of a page without a photo: breadcrumbs (with an optional back button), small label, title, lead.
+   <div class="page-head" data-intro>: the header and this block arrive with the same timings as on photo pages. */
+.page--plain {
+  --header-h: 6.25rem;
+}
+
+.page--plain .header {
+  height: var(--header-h);
+}
+
+.page-head__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 2.875rem;
+  padding: 1rem var(--page-side) 0;
+}
+
+/* mix on .crumbs */
+.page-head__crumbs {
+  --crumbs-mark: var(--ink);
+  margin: 0;
+  font-size: .875rem;
+  color: var(--ink);
+}
+
+.page-head__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 var(--page-side) var(--section-space-phone);
+  text-align: center;
+}
+
+.page-head .page-head__eyebrow {
+  margin: 0;
+  color: var(--muted);
+}
+
+.page-head .page-head__heading {
+  margin: 0;
+  color: var(--color-olive);
+  text-wrap: balance;
+}
+
+.page-head__lead {
+  margin: 0;
+  font: 400 1.125rem/1.5 var(--sans);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.page-head--back .page-head__nav {
+  min-height: 5rem;
+  padding-block: 1rem;
+}
+
+/* the same air above and below the title (a section space), for a page whose text starts right under it */
+.page-head--spaced .page-head__nav {
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.page-head--spaced .page-head__title {
+  padding-block: var(--section-space);
+}
+
+@media(max-width:700px) {
+  .page-head--spaced .page-head__title {
+    padding-block: var(--section-space-phone);
+  }
+
+  /* the breadcrumbs are hidden on phones, so without a back button their row takes no room */
+  .page-head--spaced:not(.page-head--back) .page-head__nav {
+    padding-top: 0;
+  }
+}
+
+html.is-intro .page--plain .header,
+html.is-intro .page--plain .page__main {
+  opacity: 0;
+}
+
+html.is-intro-running .page--plain .header {
+  animation: intro-drop .8s .5s var(--ease-soft) backwards;
+}
+
+html.is-intro-running .page--plain .page-head {
+  animation: intro-drop .8s .9s var(--ease-soft) backwards;
+}
+
+html.is-intro-running .page--plain .page__main>:not(.page-head) {
+  animation: page-head-fade .8s 1.2s var(--ease-soft) backwards;
+}
+
+@keyframes page-head-fade {
+  from { opacity: 0; }
+}
+
+@media(max-width:1100px) {
+  .page-head__nav,
+  .page-head__title {
+    padding-inline: var(--gutter);
+  }
+}
+
+@media(max-width:700px) {
+  .page--plain {
+    --header-h: 88px;
+  }
+
+  .page-head__nav {
+    min-height: 0;
+    padding: 16px var(--page-side-phone) 0;
+  }
+
+  .page-head--back .page-head__nav {
+    min-height: 0;
+    padding-block: 16px 0;
+  }
+
+  .page-head__title {
+    gap: 8px;
+    padding: 8px var(--page-side-phone) 0;
+  }
+
+  .page-head__lead {
+    font-size: 14px;
+  }
+}

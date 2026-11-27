@@ -1,0 +1,95 @@
+/* "Also in the shop": other products on sand paper with torn edges; a swipe row on phones. */
+.more-products {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: calc(var(--section-space) + var(--section-space-phone)) var(--page-side);
+  background: var(--color-sand);
+}
+
+.more-products__edge {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440/70;
+  pointer-events: none;
+}
+
+.more-products__edge--top {
+  top: 0;
+}
+
+.more-products__edge--bottom {
+  bottom: 0;
+}
+
+.more-products__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 5rem;
+}
+
+.more-products__list {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 2.5rem 5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media(max-width:1100px) {
+  .more-products {
+    padding-inline: var(--gutter);
+  }
+
+  .more-products__list {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 2.5rem;
+  }
+}
+
+@media(max-width:700px) {
+  .more-products {
+    gap: 24px;
+    padding: calc(var(--section-space-phone) + 20px) var(--page-side-phone);
+  }
+
+  .more-products__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .more-products__list {
+    display: flex;
+    gap: 40px;
+    margin-inline: calc(var(--page-side-phone) * -1);
+    padding-inline: var(--page-side-phone);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-side-phone);
+    scrollbar-width: none;
+  }
+
+  .more-products__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .more-products__item {
+    flex: 0 0 260px;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* no scroll-in fade here, so the next card peeks from the edge */
+  .has-js .more-products__item.reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

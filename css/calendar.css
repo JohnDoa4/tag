@@ -77,9 +77,7 @@
 }
 
 .month-nav h2 {
-  font-size: 2rem;
   margin: 0;
-  letter-spacing: -.03em;
 }
 
 .month-grid {
@@ -230,18 +228,18 @@
   letter-spacing: .1667em;
 }
 
-.page--calendar .segmented {
+:is(.page--calendar,.has-month) .segmented {
   border: 1px solid var(--color-sage-200);
 }
 
-.page--calendar .segmented button {
+:is(.page--calendar,.has-month) .segmented button {
   font-size: .875rem;
   background: var(--color-cream);
   color: var(--ink);
   padding: 1rem;
 }
 
-.page--calendar .segmented button[aria-pressed=true] {
+:is(.page--calendar,.has-month) .segmented button[aria-pressed=true] {
   background: var(--color-olive);
   color: var(--color-cream);
 }
@@ -278,12 +276,12 @@
 }
 
 /* month view: top space above the "November 2026" row doubled (about 50px -> 100px between the filter bar and the month row) */
-.page--calendar #cal-month {
+:is(.page--calendar,.has-month) #cal-month {
   padding-top: .75rem;
 }
 
 /* month view: the colour legend (Reading group / Workshop / Training / Course) is not in the design */
-.page--calendar .legend {
+:is(.page--calendar,.has-month) .legend {
   display: none;
 }
 
@@ -350,8 +348,6 @@
 .filter-panel__head h2 {
   flex: 1;
   margin: 0;
-  font: 350 2rem/1.1 var(--display);
-  letter-spacing: -.02em;
   color: var(--ink);
 }
 
@@ -454,7 +450,7 @@ html.is-locked {
     width: auto;
     flex: none;
   }
-  .page--calendar .segmented {
+  :is(.page--calendar,.has-month) .segmented {
     padding: 3px;
   }
   .calendar>div[style] {
@@ -527,7 +523,7 @@ html.is-locked {
   .page--calendar .toolbar__filters .toolbar__filters-text {
     line-height: 1 !important;
   }
-  .page--calendar .segmented button {
+  :is(.page--calendar,.has-month) .segmented button {
     font-size: .875rem;
     min-height: 2.5rem;
     height: 2.5rem;
@@ -550,12 +546,9 @@ html.is-locked {
     padding: .75rem 0;
   }
   /* mobile: month title 24px (was 32px) */
-  .page--calendar .month-nav h2 {
-    font-size: 1.5rem;
-  }
   /* ===== Mobile month view: event dots + bottom sheet ===== */
   /* day number top-left; dots 8x8, 4px apart, packed into the bottom-right corner and wrapping upwards */
-  .page--calendar .month-grid>div:not(.month-grid__weekday) {
+  :is(.page--calendar,.has-month) .month-grid>div:not(.month-grid__weekday) {
     display: flex;
     flex-wrap: wrap-reverse;
     justify-content: flex-end;
@@ -563,12 +556,12 @@ html.is-locked {
     gap: 4px;
     padding: .375rem;
   }
-  .page--calendar .month-grid .month-grid__date {
+  :is(.page--calendar,.has-month) .month-grid .month-grid__date {
     position: absolute;
     top: .375rem;
     left: .375rem;
   }
-  .page--calendar .month-grid .month-grid__event {
+  :is(.page--calendar,.has-month) .month-grid .month-grid__event {
     box-sizing: border-box;
     flex: none;
     width: 12px;
@@ -580,26 +573,26 @@ html.is-locked {
     background: var(--tint) !important;
     font-size: 0;
   }
-  .page--calendar .month-grid .month-grid__event[data-type=workshop] {
+  :is(.page--calendar,.has-month) .month-grid .month-grid__event[data-type=workshop] {
     border-color: var(--terra) !important;
     background: var(--color-peach) !important;
   }
-  .page--calendar .month-grid .month-grid__event[data-type=training] {
+  :is(.page--calendar,.has-month) .month-grid .month-grid__event[data-type=training] {
     border-color: var(--brown) !important;
     background: var(--color-rose-mist) !important;
   }
-  .page--calendar .month-grid .month-grid__event[data-type=course] {
+  :is(.page--calendar,.has-month) .month-grid .month-grid__event[data-type=course] {
     border-color: var(--ink) !important;
     background: var(--color-sage-100) !important;
   }
-  .page--calendar .month-grid>div.has-events {
+  :is(.page--calendar,.has-month) .month-grid>div.has-events {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .page--calendar .month-grid>div.has-events:active {
+  :is(.page--calendar,.has-month) .month-grid>div.has-events:active {
     background: var(--color-sand);
   }
-  .page--calendar .month-grid>div.has-events:focus-visible {
+  :is(.page--calendar,.has-month) .month-grid>div.has-events:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: -2px;
   }
@@ -656,8 +649,6 @@ html.is-locked {
 
 .day-sheet__title {
   margin: 0;
-  font: 350 1.5rem/1.1 var(--display);
-  letter-spacing: -.02em;
   color: var(--ink);
 }
 
@@ -700,11 +691,6 @@ html.is-locked {
   display: flex;
   align-items: center;
   gap: .5rem;
-  font-size: .75rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 2px;
-  text-transform: uppercase;
 }
 
 .day-sheet__dot {

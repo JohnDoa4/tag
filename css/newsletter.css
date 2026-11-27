@@ -8,7 +8,6 @@
 }
 
 .newsletter h2 {
-  font-size: 3.3125rem;
   margin: 1.25rem 0;
 }
 
@@ -75,11 +74,6 @@
   }
 }
 
-.newsletter h2 {
-  font-weight: 350 !important;
-  letter-spacing: -.035em !important;
-}
-
 .newsletter__email button .arrow {
   margin: 0;
   vertical-align: middle;
@@ -127,16 +121,8 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
-  .newsletter .eyebrow {
-    font-size: 12px;
-    letter-spacing: 2px;
-    line-height: 1 !important;
-  }
   .newsletter h2 {
-    font-size: 32px;
-    font-weight: 370 !important;
     margin: 16px 0;
-    letter-spacing: -.02em !important;
   }
   .newsletter>div>p:not(.eyebrow) {
     font-size: 16px;
@@ -209,4 +195,20 @@
   .page--calendar .newsletter-section {
     padding-block: 6.25rem;
   }
+}
+
+/* the same as .field: white while typing, no frame, the line stays */
+.newsletter__email {
+  transition: background-color .2s var(--ease-soft);
+}
+
+.newsletter .newsletter__email:focus-within {
+  margin-inline: -.75rem;
+  padding-inline: .75rem;
+  background: var(--color-white);
+}
+
+.newsletter__email .newsletter__input:focus,
+.newsletter__email .newsletter__input:focus-visible {
+  outline: none;
 }

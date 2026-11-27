@@ -7,9 +7,9 @@
   <link rel="preload" as="image" href="assets/hero-mosaic.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,700&family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=4">
+  <link rel="stylesheet" href="css/main.css?v=49">
   <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
-  <script type="module" src="js/main.js?v=2"></script>
+  <script type="module" src="js/main.js?v=26"></script>
   <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
   (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
 </head>
@@ -30,31 +30,31 @@
     <li class="header__extra"><a href="read.html">Read with us</a></li>
     <li class="header__extra"><a href="contact.html">Contact</a></li>
   </ul>
-  <div class="header__tools"><span class="header__languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr" data-lang="tr">TR</a></span><a class="header__login" href="login.html" data-account-link>Log in</a></div></nav>
+  <div class="header__tools"><span class="header__languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr" data-lang="tr">TR</a></span><a class="arrow-link header__logout" href="index.html" data-logout hidden>Log out</a><a class="header__login" href="login.html" data-account-link>Log in</a></div></nav>
 </header>
 <main id="main">
 <section class="hero hero--inner hero--event hero--fold" aria-labelledby="ev-title" data-hero>
   <div class="hero__art">
     <div class="hero__bg" role="img" aria-label="Hands setting glass pieces into a mosaic lamp at a workshop table"></div>
   </div>
-  <div class="hero__crumbs hero__back-row"><a class="hero__back" href="groups.html" data-back aria-label="Back"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></a>
+  <div class="hero__crumbs hero__back-row"><a class="back-button" href="groups.html" data-back aria-label="Back"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></a>
     <ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li><a href="groups.html">Groups &amp; workshops</a></li></ol></div>
-  <div class="hero__copy hero__copy--plate"><p class="eyebrow">Groups &amp; workshops</p><h1 id="ev-title">Glass and light</h1></div>
+  <div class="hero__copy hero__copy--plate"><p class="eyebrow">Groups &amp; workshops</p><h1 class="title title--large" id="ev-title">Glass and light</h1></div>
 </section>
 
 <div class="event">
   <dl class="keyfacts event__facts"><div><dt>When</dt><dd>Sat 5 Dec, 15.00</dd></div><div><dt>Length</dt><dd>3 hours</dd></div><div><dt>Where</dt><dd>Partner café, Istanbul</dd></div><div><dt>Places</dt><dd>5 left of 12</dd></div></dl>
   <div class="event__columns">
     <article class="event__article">
-      <section><h2>About this evening</h2>
+      <section><h2 class="title title--block">About this evening</h2>
         <p>We begin with a short conversation about colour: what it does to a room, and what it does to us. Then we paint a fabric lampshade, each at our own pace, with the table to share and no one watching over your shoulder.</p>
         <p>It is a slow evening on purpose. You leave with something of your own, and probably with a few new faces to say hello to next time.</p></section>
-      <section><h2>Programme</h2><ol class="programme"><li><time>15.00</time><div><h3>Arrive and settle</h3><p>Tea, a seat at the table, a first look at the colours.</p></div></li><li><time>15.20</time><div><h3>A short conversation about colour</h3><p>Ten minutes to warm up the room.</p></div></li><li><time>15.45</time><div><h3>Painting, at your own pace</h3><p>Your host is around to help, never to hurry you.</p></div></li><li><time>17.30</time><div><h3>Around the table</h3><p>We look at what everyone made and talk about it.</p></div></li><li><time>18.00</time><div><h3>Closing</h3><p>The lampshade goes home with you once it is dry.</p></div></li></ol></section>
-      <section><h2>What to bring</h2><ul><li>Nothing at all. Materials, aprons and tea are included.</li><li>Comfortable clothes that can handle a little paint.</li></ul></section>
-      <section><h2>Where we meet</h2><ul><li>Partner café, Istanbul</li></ul></section>
-      <section><h2>Your host</h2>
+      <section><h2 class="title title--block">Programme</h2><ol class="programme"><li><time>15.00</time><div><h3 class="title title--minor">Arrive and settle</h3><p>Tea, a seat at the table, a first look at the colours.</p></div></li><li><time>15.20</time><div><h3 class="title title--minor">A short conversation about colour</h3><p>Ten minutes to warm up the room.</p></div></li><li><time>15.45</time><div><h3 class="title title--minor">Painting, at your own pace</h3><p>Your host is around to help, never to hurry you.</p></div></li><li><time>17.30</time><div><h3 class="title title--minor">Around the table</h3><p>We look at what everyone made and talk about it.</p></div></li><li><time>18.00</time><div><h3 class="title title--minor">Closing</h3><p>The lampshade goes home with you once it is dry.</p></div></li></ol></section>
+      <section><h2 class="title title--block">What to bring</h2><ul><li>Nothing at all. Materials, aprons and tea are included.</li><li>Comfortable clothes that can handle a little paint.</li></ul></section>
+      <section><h2 class="title title--block">Where we meet</h2><ul><li>Partner café, Istanbul</li></ul></section>
+      <section><h2 class="title title--block">Your host</h2>
         <div class="event-host"><img class="event-host__photo" src="assets/host-mamedov.jpg" alt="Rəşad Məmmədov" loading="lazy">
-          <div><h3>Rəşad Məmmədov</h3><p>A clinical psychologist with over 15 years of experience, specializing in cognitive therapy and mindfulness. A published author and frequent speaker at international mental health conferences.</p></div></div></section>
+          <div><h3 class="title title--minor">Rəşad Məmmədov</h3><p>A clinical psychologist with over 15 years of experience, specializing in cognitive therapy and mindfulness. A published author and frequent speaker at international mental health conferences.</p></div></div></section>
     </article>
     <aside class="event__side" aria-label="Reserve a place">
       <div class="ticket">
@@ -65,7 +65,7 @@
         <div class="ticket__perforation" aria-hidden="true"></div>
         <div class="ticket__bottom">
           <div class="ticket__places"><p>5 places left</p><span aria-hidden="true"><i class="is-taken"></i><i class="is-taken"></i><i class="is-taken"></i><i class="is-taken"></i><i class="is-taken"></i><i class="is-taken"></i><i class="is-taken"></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <a class="btn-solid ticket__reserve" href="confirmation.html"><span>Reserve a place</span></a>
+          <a class="btn-solid ticket__reserve" href="confirmation.html#event"><span>Reserve a place</span></a>
           <p class="ticket__note">You can cancel up to 24 hours before the start.</p>
         </div>
       </div>
@@ -74,32 +74,32 @@
 </div>
 
 <section class="event-more" aria-labelledby="more-title">
-  <div class="gatherings__head"><h2 id="more-title">More ways to join.</h2><a class="arrow-link" href="calendar.html">All gatherings <img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></a></div>
+  <div class="gatherings__head"><h2 class="title title--large" id="more-title">More ways to join.</h2><a class="arrow-link" href="calendar.html">All gatherings <img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></a></div>
   <ul class="event-more__cards">
     <li class="reveal" data-reveal><a class="event-card" href="event.html">
       <div class="event-card__photo"><img src="assets/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy"></div>
-      <p class="event-card__meta"><span>Workshop</span><span>18 November</span></p>
-      <h3>Clay, slowly</h3>
+      <p class="card-kind event-card__meta"><span>Workshop</span><span>18 November</span></p>
+      <h3 class="title title--card">Clay, slowly</h3>
       <div class="group-row__chips tag-row"><span class="tag">2.5 hours</span><span class="tag">₺600</span></div>
     </a></li>
     <li class="reveal" data-reveal><a class="event-card" href="event.html">
       <div class="event-card__photo"><img src="assets/reading.jpg" alt="Open books and tea glasses on a wooden table" loading="lazy"></div>
-      <p class="event-card__meta"><span>Reading group</span><span>28 November</span></p>
-      <h3>Short stories, long evenings</h3>
+      <p class="card-kind event-card__meta"><span>Reading group</span><span>28 November</span></p>
+      <h3 class="title title--card">Short stories, long evenings</h3>
       <div class="group-row__chips tag-row"><span class="tag">2 hours</span><span class="tag">Free</span></div>
     </a></li>
     <li class="reveal" data-reveal><a class="event-card" href="event.html">
       <div class="event-card__photo"><img src="assets/workshop.jpg" alt="Hands assembling a mosaic lamp" loading="lazy"></div>
-      <p class="event-card__meta"><span>Workshop</span><span>5 December</span></p>
-      <h3>Glass and light</h3>
+      <p class="card-kind event-card__meta"><span>Workshop</span><span>5 December</span></p>
+      <h3 class="title title--card">Glass and light</h3>
       <div class="group-row__chips tag-row"><span class="tag">3 hours</span><span class="tag">₺500</span></div>
     </a></li>
   </ul>
 </section>
 
-<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2>A note before<br>our <em class="accent">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form class="newsletter__form" data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="newsletter__email"><input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="newsletter__status" role="status" data-form-status></p></form></div></section>
+<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2 class="title title--medium">A note before<br>our <em class="title__accent">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form class="newsletter__form" data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="newsletter__email"><input class="newsletter__input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="newsletter__status" role="status" data-form-status></p></form></div></section>
 </main>
 
-<footer id="contact"><div class="wrap"><div class="footer__top"><a class="footer__brand" href="index.html"><img class="footer__logo" src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi" loading="lazy"></a><div><p class="eyebrow">Explore</p><a href="calendar.html">Gatherings</a><a href="courses.html">Courses</a><a href="psychotherapy.html">Psychotherapy</a></div><div><p class="eyebrow">Contact &amp; follow</p><a href="https://linktr.ee/terapigibiakademi" target="_blank" rel="noopener noreferrer">All contact channels</a><a href="https://www.instagram.com/terapigibiakademi/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="#newsletter">Newsletter</a></div></div><p class="footer__wordmark" aria-hidden="true">Together, around the same table.</p><div class="footer__bottom"><span>© 2026 Terapi Gibi Akademi</span><span class="footer__legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terms">Terms</a><a href="sitemap.html">Site map</a></span><a href="#top">Back to top</a></div></div></footer>
+<footer id="contact"><div class="wrap"><div class="footer__top"><a class="footer__brand" href="index.html"><img class="footer__logo" src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi" loading="lazy"></a><div><p class="footer__label">Explore</p><a href="calendar.html">Gatherings</a><a href="courses.html">Courses</a><a href="psychotherapy.html">Psychotherapy</a></div><div><p class="footer__label">Contact &amp; follow</p><a href="https://linktr.ee/terapigibiakademi" target="_blank" rel="noopener noreferrer">All contact channels</a><a href="https://www.instagram.com/terapigibiakademi/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="contact.html">Contact</a></div></div><p class="footer__wordmark title" aria-hidden="true">Together, around the same table.</p><div class="footer__bottom"><span>© 2026 Terapi Gibi Akademi</span><span class="footer__legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terms">Terms</a><a href="sitemap.html">Site map</a></span><a href="#top">Back to top</a></div></div></footer>
 </body>
 </html>

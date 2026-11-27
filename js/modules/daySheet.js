@@ -16,7 +16,7 @@ const SHEET = [
   '<div class="day-sheet__backdrop"></div>',
   '<div class="day-sheet__panel">',
   '<span class="day-sheet__handle" aria-hidden="true"></span>',
-  '<div class="day-sheet__head"><p class="day-sheet__title" id="ds-title"></p>',
+  '<div class="day-sheet__head"><p class="day-sheet__title title title--card" id="ds-title"></p>',
   '<button type="button" class="day-sheet__close">×</button></div>',
   '<ul class="day-sheet__list"></ul>',
   '</div>',
@@ -41,7 +41,7 @@ const buildRow = (event) => {
     .trim();
   const row = document.createElement('li');
   const link = document.createElement('a');
-  const category = element('span', 'day-sheet__category');
+  const category = element('span', 'card-kind day-sheet__category');
   const dot = element('i', 'day-sheet__dot');
   const arrow = element('span', 'day-sheet__arrow');
   const image = document.createElement('img');

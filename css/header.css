@@ -648,3 +648,17 @@ html.is-intro-running .page--photo .header {
 @keyframes intro-drop {
   from { opacity: 0; translate: 0 -1.25rem; }
 }
+
+/* "Log out" beside "My account": in the phone menu only (mix on .arrow-link) */
+.header__tools a.header__logout {
+  display: none;
+}
+
+@media(max-width:700px) {
+  .header .header__tools a.header__logout:not([hidden]) {
+    display: inline-flex;
+    margin-left: auto;
+    margin-right: 16px;
+    padding: 4px 0 3px;
+  }
+}

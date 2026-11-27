@@ -30,6 +30,19 @@
   --color-terracotta:#9b5e42;
   --color-cocoa:#7a5852;
   --color-error:#a63a2b;
+  --color-error-soft:#fbeeea; /* background of an error message */
+  --color-error-line:#e0b4a8;
+  --color-error-dark:#7e2a1f; /* its text */
+  /* states of a booking or an order: background, line, text */
+  --color-confirmed-soft:#e8effc;
+  --color-confirmed-line:#cedbf2;
+  --color-confirmed-dark:#385780;
+  --color-paid-soft:#e5f3eb;
+  --color-paid-line:#c6e1d1;
+  --color-paid-dark:#35644b;
+  --color-waiting-soft:#fff2dc;
+  --color-waiting-line:#edd9b6;
+  --color-waiting-dark:#805e28;
 
   /* colours used in one or two places */
   --color-brown-light-eee3cd:#eee3cd;
@@ -86,6 +99,9 @@
   --ease-fold:cubic-bezier(.25,.46,.45,.94);
   --ease-lift:cubic-bezier(.25,.8,.35,1);
 
+  /* shadows */
+  --shadow-float:0 .75rem 1.75rem rgba(31,48,38,.12); /* chips and marks floating over the page */
+
   /* layout */
   --gutter:clamp(1.375rem,5vw,5.5rem);
   --head:5.5rem;                 /* header height on inner pages */
@@ -93,4 +109,53 @@
   --section-space-phone:40px;
   --page-side:5rem;              /* left and right of a section, desktop */
   --page-side-phone:22px;
+
+  /* titles (css/title.css): one format, a few sizes */
+  --title-weight:350;
+  --title-weight-photo:400;      /* a white title on a photo */
+  --title-leading:1.1;
+  --title-tracking:-.02em;
+  --title-accent-weight:500;
+  --title-accent-weight-photo:700;
+  --title-accent-size-photo:1.1em;
+  --title-page:4.5rem;           /* 72: page title on a photo, 404, closing phrase */
+  --title-large:4rem;            /* 64: section, page title without a photo, event and course names */
+  --title-medium:3.5rem;         /* 56: steps, questions, groups, newsletter */
+  --title-small:3rem;            /* 48: sign-in and confirmation */
+  --title-block:2.5rem;          /* 40: block inside a section */
+  --title-card:2rem;             /* 32: card, question, channel */
+  --title-minor:1.5rem;          /* 24: programme, host */
+
+  /* the caps line above a title (.eyebrow): the type of the header menu */
+  --eyebrow-size:1rem;
+  --eyebrow-weight:400;
+  --eyebrow-leading:1.1;
+
+  /* the caps line of a card (.card-kind) */
+  --card-kind-size:.875rem;
+}
+
+@media(max-width:1100px) {
+  :root{
+    --title-page:min(4.5rem,7vw);
+    --title-large:3rem;
+    --title-medium:3rem;
+    --title-small:2.5rem;
+    --title-block:2rem;
+    --title-card:1.5rem;
+    --title-minor:1.25rem;
+  }
+}
+
+@media(max-width:700px) {
+  :root{
+    --title-page:48px;
+    --title-large:32px;
+    --title-medium:32px;
+    --title-small:32px;
+    --title-block:28px;
+    --title-card:24px;
+    --title-minor:20px;
+    --card-kind-size:12px;
+  }
 }

@@ -1,0 +1,39 @@
+/* Tabs: switch between views of one block. The current one has a dark line under it.
+   <nav class="tabs"><a class="tabs__tab" href="#view" aria-current="true">Name</a></nav> */
+.tabs {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--color-sage-300);
+}
+
+.tabs[hidden] {
+  display: none;
+}
+
+.tabs__tab {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  border-bottom: 1px solid transparent;
+  font: 400 1rem/1 var(--display);
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: border-color .3s var(--ease-soft),color .3s var(--ease-soft);
+}
+
+.tabs__tab[aria-current] {
+  border-bottom-color: var(--ink);
+}
+
+@media(hover:hover) {
+  .tabs__tab:hover {
+    color: var(--color-terracotta);
+  }
+}
+
+@media(max-width:700px) {
+  .tabs__tab {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,195 @@
+/* Basket page (checkout.html, js/modules/checkout.js): details and payment on the left, the order on the right.
+   Fields, checkbox, message and button are the shared ones; the choices are choice.css. */
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 27.5rem;
+  align-items: start;
+  gap: var(--section-space);
+  padding: 0 var(--page-side) var(--section-space);
+}
+
+.checkout__form,
+.checkout__section,
+.checkout__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.checkout__fields[hidden] {
+  display: none;
+}
+
+.checkout__section--ruled {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.checkout .title {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* the order: stays in view while the form scrolls */
+.summary {
+  position: sticky;
+  top: calc(var(--stick,0px) + 1.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  transition: top .32s var(--ease-glide);
+}
+
+.summary__items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.summary__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.summary__image {
+  flex: none;
+  width: 4.5rem;
+  height: 5.625rem;
+  object-fit: cover;
+}
+
+.summary__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .375rem;
+  min-width: 0;
+}
+
+.summary__meta {
+  margin: 0;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+.summary__promo {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.summary__apply {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0 0 .75rem;
+  border: 0;
+  background: none;
+  font: 600 .875rem/1 var(--sans);
+  color: var(--ink);
+}
+
+@media(hover:hover) {
+  .summary__apply:hover {
+    color: var(--color-terracotta);
+  }
+}
+
+.summary__totals {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin: 0;
+}
+
+.summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--ink);
+}
+
+.summary__value {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.summary__row--total {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+
+@media(max-width:1100px) {
+  .checkout {
+    grid-template-columns: minmax(0,1fr) 20rem;
+    gap: 2.5rem;
+    padding-inline: var(--gutter);
+  }
+
+  .summary {
+    padding: 1.5rem;
+  }
+}
+
+/* one column: the order first, so the "Pay" button stays at the end */
+@media(max-width:900px) {
+  .checkout {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .summary {
+    position: static;
+    order: -1;
+  }
+}
+
+@media(max-width:700px) {
+  .checkout {
+    gap: 32px;
+    padding: 0 var(--page-side-phone) var(--section-space-phone);
+  }
+
+  .checkout__form,
+  .checkout__section,
+  .checkout__fields {
+    gap: 24px;
+  }
+
+  .checkout__section--ruled {
+    padding-top: 32px;
+  }
+
+  .summary {
+    gap: 16px;
+    padding: 24px 16px;
+  }
+
+  /* the price goes under the name, so the name has room */
+  .summary__item {
+    display: grid;
+    grid-template-columns: auto minmax(0,1fr);
+    grid-template-areas: "image body" "image price";
+    align-content: center;
+    gap: 8px 16px;
+  }
+
+  .summary__image {
+    grid-area: image;
+    width: 56px;
+    height: 70px;
+  }
+
+  .summary__body {
+    grid-area: body;
+  }
+
+  .summary__price {
+    grid-area: price;
+  }
+}

@@ -3,75 +3,100 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Basket — Terapi Gibi Akademi</title>
-  <meta name="description" content="Review your order and pay.">
+  <meta name="description" content="Your basket: details, delivery and payment.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=1">
-  <link rel="stylesheet" href="styles-v4.css?v=mk2"><link rel="stylesheet" href="pages-v1.css?v=mk2">
-  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
-  <script src="pages-v1.js?v=7" defer></script><script src="auth-v1.js?v=3" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,700&family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=49">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="js/main.js?v=26"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
 </head>
-<body class="pg" id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="header">
-  <a class="brand" href="index.html" aria-label="Terapi Gibi Akademi home"><img src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi"></a>
-  <button class="menu-button" aria-expanded="false" aria-controls="navigation"><span class="mb-label mb-menu">Menu</span><span class="mb-label mb-close">Close</span><svg class="mb-icon mb-burger" width="12" height="9" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M0 .5h12M0 4.5h12M0 8.5h12" stroke="currentColor" stroke-width="1"/></svg><svg class="mb-icon mb-x" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1"/></svg></button>
-  <nav id="navigation" aria-label="Main navigation"><ul class="header-links">
+<body class="page page--plain" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header" data-header>
+  <a class="header__brand" href="index.html" aria-label="Terapi Gibi Akademi home"><img src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi"></a>
+  <button class="burger" aria-expanded="false" aria-controls="navigation" data-burger><span class="burger__label burger__label--open">Menu</span><span class="burger__label burger__label--close">Close</span><svg class="burger__icon burger__icon--open" width="12" height="9" viewBox="0 0 12 9" fill="none" aria-hidden="true"><path d="M0 .5h12M0 4.5h12M0 8.5h12" stroke="currentColor" stroke-width="1" /></svg><svg class="burger__icon burger__icon--close" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M.5 .5l11 11M11.5 .5l-11 11" stroke="currentColor" stroke-width="1" /></svg></button>
+  <nav id="navigation" aria-label="Main navigation" data-burger-menu><ul class="header__links">
     <li><a href="about.html">About</a></li>
     <li><a href="groups.html">Groups &amp; workshops</a></li>
     <li><a href="courses.html">Courses</a></li>
-    <li><a href="shop.html">Shop</a></li>
+    <li><a href="shop.html" aria-current="page">Shop</a></li>
     <li><a href="#">Blog</a></li>
-    <li class="header-more-item"><details class="header-more"><summary>More</summary><ul><li><a href="calendar.html">Calendar</a></li><li><a href="psychotherapy.html">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
-    <li class="header-extra"><a href="calendar.html">Calendar</a></li>
-    <li class="header-extra"><a href="psychotherapy.html">Psychotherapy</a></li>
-    <li class="header-extra"><a href="read.html">Read with us</a></li>
-    <li class="header-extra"><a href="contact.html">Contact</a></li>
+    <li class="header__more-item"><details class="header__more" data-more><summary>More</summary><ul><li><a href="calendar.html">Calendar</a></li><li><a href="psychotherapy.html">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
+    <li class="header__extra"><a href="calendar.html">Calendar</a></li>
+    <li class="header__extra"><a href="psychotherapy.html">Psychotherapy</a></li>
+    <li class="header__extra"><a href="read.html">Read with us</a></li>
+    <li class="header__extra"><a href="contact.html">Contact</a></li>
   </ul>
-  <div class="header-tools"><span class="header-languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr">TR</a></span><a class="login-btn" href="login.html">Log in</a></div></nav>
+  <div class="header__tools"><span class="header__languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr" data-lang="tr">TR</a></span><a class="arrow-link header__logout" href="index.html" data-logout hidden>Log out</a><a class="header__login" href="login.html" data-account-link>Log in</a></div></nav>
 </header>
-<main id="main">
-<section class="pg-head wrap" style="padding-bottom:1.5rem">
-<ol class="crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li aria-current="page">Basket</li></ol>
-<h1 class="rv" style="font-size:clamp(2.5rem,5.5vw,5rem)">Your basket</h1>
-</section>
-<section class="pg-sec pg-sec--tight" style="padding-top:1rem"><div class="wrap two-col" style="--aside:26rem">
-<form data-demo="Paying…" data-next="confirmation.html">
-<ol class="stepper" aria-label="Checkout steps"><li data-n="1" aria-current="step">Details</li><li data-n="2">Payment</li><li data-n="3">Confirmation</li></ol>
+<main class="page__main" id="main">
+<div class="page-head page-head--back page-head--spaced" data-intro>
+  <nav class="page-head__nav" aria-label="Breadcrumb"><a class="back-button" href="shop.html" data-back aria-label="Back"><img class="arrow" src="assets/arrow.png" alt="" width="16" height="16"></a><ol class="crumbs page-head__crumbs"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li aria-current="page">Basket</li></ol></nav>
+  <div class="page-head__title"><h1 class="page-head__heading title title--large" id="basket-title">Basket</h1></div>
+</div>
 
-<h2 class="small" style="font:350 1.75rem/1.1 var(--display);color:var(--ink);margin:0 0 1.5rem">Your details</h2>
-<div class="fld-row"><label class="fld"><span>Name</span><input name="name" autocomplete="name" value="Name Surname"></label><label class="fld"><span>Email</span><input type="email" name="email" autocomplete="email" value="name@example.com"></label></div>
+<div class="checkout" data-checkout data-subtotal="2780">
+  <form class="checkout__form" aria-labelledby="basket-title" data-check data-next="confirmation.html#order" novalidate>
+    <p class="notice" data-form-notice data-no-i18n hidden></p>
+    <section class="checkout__section" aria-labelledby="details-title">
+      <h2 class="title title--card" id="details-title">Your details</h2>
+      <div class="field-grid" data-notice-anchor>
+        <div class="field"><label class="field__label" for="order-name">Name</label><div class="field__control"><input class="field__input" id="order-name" name="name" type="text" autocomplete="name" value="Name Surname" required data-error="Please tell us your name."></div></div>
+        <div class="field"><label class="field__label" for="order-email">Email</label><div class="field__control"><input class="field__input" id="order-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="name@example.com" required data-error="Please enter your email." data-error-format="That doesn’t look like an email address. Check it for typos."></div></div>
+      </div>
+      <fieldset class="choice-group">
+        <legend class="choice-group__legend field__label">For the mug</legend>
+          <label class="choice"><input class="choice__radio" type="radio" name="delivery" value="home" data-price="60" checked><span class="choice__body"><span class="choice__title">Deliver to me</span><span class="choice__note">A few working days across Türkiye</span></span><span class="event-cost">₺60</span></label>
+          <label class="choice"><input class="choice__radio" type="radio" name="delivery" value="pickup" data-price="0"><span class="choice__body"><span class="choice__title">Pick up at a gathering</span><span class="choice__note">We bring it to the table</span></span><span class="event-cost is-free">Free</span></label>
+      </fieldset>
+      <div class="checkout__fields" data-checkout-part="home">
+        <div class="field" data-notice-anchor><label class="field__label" for="order-address">Address</label><div class="field__control"><input class="field__input" id="order-address" name="address" type="text" autocomplete="street-address" required data-error="Please enter your address."></div></div>
+        <div class="field-grid" data-notice-anchor>
+          <div class="field"><label class="field__label" for="order-city">City</label><div class="field__control"><input class="field__input" id="order-city" name="city" type="text" autocomplete="address-level2" required data-error="Please enter your city."></div></div>
+          <div class="field"><label class="field__label" for="order-postcode">Postcode</label><div class="field__control"><input class="field__input" id="order-postcode" name="postcode" type="text" autocomplete="postal-code" inputmode="numeric" required data-error="Please enter your postcode."></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="checkout__section checkout__section--ruled" aria-labelledby="payment-title">
+      <h2 class="title title--card" id="payment-title">Payment</h2>
+      <fieldset class="choice-group">
+        <legend class="sr-only">Payment method</legend>
+          <label class="choice"><input class="choice__radio" type="radio" name="payment" value="card" checked><span class="choice__body"><span class="choice__title">Card</span><span class="choice__note">Credit or debit</span></span></label>
+          <label class="choice"><input class="choice__radio" type="radio" name="payment" value="transfer"><span class="choice__body"><span class="choice__title">Bank transfer</span><span class="choice__note">We confirm once it arrives</span></span></label>
+      </fieldset>
+      <div class="checkout__fields" data-checkout-part="card">
+        <div class="field" data-notice-anchor><label class="field__label" for="order-cc-number">Card number</label><div class="field__control"><input class="field__input" id="order-cc-number" name="cc-number" type="text" autocomplete="cc-number" inputmode="numeric" maxlength="23" placeholder="0000 0000 0000 0000" required data-error="Please enter the card number."></div></div>
+        <div class="field-grid" data-notice-anchor>
+          <div class="field"><label class="field__label" for="order-cc-exp">Expiry</label><div class="field__control"><input class="field__input" id="order-cc-exp" name="cc-exp" type="text" autocomplete="cc-exp" inputmode="numeric" maxlength="7" placeholder="MM / YY" required data-error="Please enter the expiry date."></div></div>
+          <div class="field"><label class="field__label" for="order-cc-csc">CVC</label><div class="field__control"><input class="field__input" id="order-cc-csc" name="cc-csc" type="text" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123" required data-error="Please enter the CVC."></div></div>
+        </div>
+      </div>
+      <label class="check" data-notice-anchor><input class="check__box" type="checkbox" name="terms" required data-error="Please accept the Terms and the refund policy to pay."><span class="check__text">I agree to the <a class="check__link" href="legal.html#terms">Terms and the refund policy</a>.</span></label>
+      <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span data-checkout-pay data-no-i18n>Pay ₺2,840</span></button>
+    </section>
+  </form>
 
-<fieldset class="choice"><legend>For the mug</legend>
-<label><input type="radio" name="ship" checked><span>Deliver to me<br><small>A few working days across Türkiye</small></span><span class="num">₺60</span></label>
-<label><input type="radio" name="ship"><span>Pick up at a gathering<br><small>We bring it to the table</small></span><span class="num">Free</span></label>
-</fieldset>
-<label class="fld"><span>Address</span><input name="address" autocomplete="street-address"></label>
-<div class="fld-row"><label class="fld"><span>City</span><input name="city" autocomplete="address-level2"></label><label class="fld"><span>Postcode</span><input name="zip" autocomplete="postal-code" inputmode="numeric"></label></div>
-
-<h2 style="font:350 1.75rem/1.1 var(--display);margin:1rem 0 1.5rem">Payment</h2>
-<fieldset class="choice"><legend class="sr-only">Payment method</legend>
-<label><input type="radio" name="pay" checked><span>Card<br><small>Credit or debit</small></span><span></span></label>
-<label><input type="radio" name="pay"><span>Bank transfer<br><small>We confirm once it arrives</small></span><span></span></label>
-</fieldset>
-<label class="fld"><span>Card number</span><input name="cc" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000"></label>
-<div class="fld-row"><label class="fld"><span>Expiry</span><input name="exp" autocomplete="cc-exp" placeholder="MM / YY"></label><label class="fld"><span>CVC</span><input name="cvc" autocomplete="cc-csc" inputmode="numeric" placeholder="123"></label></div>
-<label class="check"><input type="checkbox" required><span>I agree to the <a href="legal.html#terms">Terms and the refund policy</a>.</span></label>
-<button class="button" type="submit" style="width:100%">Pay ₺2,840</button>
-<p class="small" style="margin-top:1rem">Payments are handled by our payment provider. We never see your card details.</p>
-</form>
-
-<aside><div class="summary rv"><h2>Order summary</h2>
-<div class="line-item"><figure class="frame" style="--ar:4/5"><img src="assets/product-mug-v1.jpg" alt="An ivory ceramic mug with the Akademi logo"></figure><div><h3>Akademi mug</h3><p>Ivory · Qty 1</p></div><span class="price num">₺380</span></div>
-<div class="line-item"><figure class="frame frame--art" style="--ar:4/5"><img src="assets/books.jpg" alt="An engraved open book with a leafy branch"></figure><div><h3>Reading slowly</h3><p>Course · 6 meetings from 3 Dec</p></div><span class="price num">₺2,400</span></div>
-<div class="promo"><input aria-label="Promo code" placeholder="Promo code"><button type="button">Apply</button></div>
-<div class="sum-row"><span>Subtotal</span><span>₺2,780</span></div>
-<div class="sum-row"><span>Delivery</span><span>₺60</span></div>
-<div class="sum-row sum-row--total"><span>Total</span><span class="num">₺2,840</span></div>
-</div></aside>
-</div></section>
+  <aside class="summary" aria-labelledby="summary-title">
+    <h2 class="title title--card" id="summary-title">Order summary</h2>
+    <ul class="summary__items">
+      <li class="summary__item"><img class="summary__image" src="assets/product-mug-v1.jpg" alt="An ivory ceramic mug with the Akademi logo" loading="lazy"><div class="summary__body"><h3 class="title title--minor">Akademi mug</h3><p class="summary__meta">Ivory · Qty 1</p></div><span class="event-cost summary__price">₺380</span></li>
+      <li class="summary__item"><img class="summary__image" src="assets/books.jpg" alt="An engraved open book with a leafy branch" loading="lazy"><div class="summary__body"><h3 class="title title--minor">Reading slowly</h3><p class="summary__meta">Course · 6 meetings · 3 Dec, 19.00</p></div><span class="event-cost summary__price">₺2,400</span></li>
+    </ul>
+    <form class="summary__promo" data-checkout-promo novalidate>
+      <div class="field"><div class="field__control"><input class="field__input" name="promo" type="text" aria-label="Promo code" placeholder="Promo code" autocomplete="off"><button class="summary__apply" type="submit">Apply</button></div></div>
+      <p class="notice" data-form-notice data-no-i18n hidden></p>
+    </form>
+    <dl class="summary__totals">
+      <div class="summary__row"><dt class="summary__label">Subtotal</dt><dd class="summary__value">₺2,780</dd></div>
+      <div class="summary__row"><dt class="summary__label">Delivery</dt><dd class="summary__value" data-checkout-delivery data-no-i18n>₺60</dd></div>
+      <div class="summary__row summary__row--total"><dt class="title title--card">Total</dt><dd class="summary__value title title--block" data-checkout-total data-no-i18n>₺2,840</dd></div>
+    </dl>
+  </aside>
+</div>
 </main>
 
-<footer><div class="wrap"><div class="footer-top"><a class="footer-brand" href="index.html"><img class="footer-logo-white" src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi" loading="lazy"></a><div><p class="eyebrow">Explore</p><a href="calendar.html">Gatherings</a><a href="courses.html">Courses</a><a href="psychotherapy.html">Psychotherapy</a></div><div><p class="eyebrow">Contact &amp; follow</p><a href="https://linktr.ee/terapigibiakademi" target="_blank" rel="noopener noreferrer">All contact channels</a><a href="https://www.instagram.com/terapigibiakademi/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="contact.html#newsletter">Newsletter</a></div></div><p class="footer-wordmark" aria-hidden="true">Together, around the same table.</p><div class="footer-bottom"><span>© 2026 Terapi Gibi Akademi</span><span class="legal-links"><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terms">Terms</a><a href="sitemap.html">Site map</a></span><a href="#top">Back to top</a></div></div></footer>
+<footer id="contact"><div class="wrap"><div class="footer__top"><a class="footer__brand" href="index.html"><img class="footer__logo" src="assets/logo2.png" width="1480" height="512" alt="Terapi Gibi Akademi" loading="lazy"></a><div><p class="footer__label">Explore</p><a href="calendar.html">Gatherings</a><a href="courses.html">Courses</a><a href="psychotherapy.html">Psychotherapy</a></div><div><p class="footer__label">Contact &amp; follow</p><a href="https://linktr.ee/terapigibiakademi" target="_blank" rel="noopener noreferrer">All contact channels</a><a href="https://www.instagram.com/terapigibiakademi/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="contact.html">Contact</a></div></div><p class="footer__wordmark title" aria-hidden="true">Together, around the same table.</p><div class="footer__bottom"><span>© 2026 Terapi Gibi Akademi</span><span class="footer__legal"><a href="legal.html#privacy">Privacy</a><a href="legal.html#cookies">Cookies</a><a href="legal.html#terms">Terms</a><a href="sitemap.html">Site map</a></span><a href="#top">Back to top</a></div></div></footer>
 </body>
 </html>

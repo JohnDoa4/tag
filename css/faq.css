@@ -10,8 +10,6 @@
 
 .page .faq h2 {
   margin: 0;
-  font: 300 3.75rem/1.1 var(--display);
-  letter-spacing: -.02em !important;
   color: var(--ink);
 }
 
@@ -29,8 +27,6 @@
   display: block;
   min-height: 0;
   padding: 1.9rem 0;
-  font: 350 2rem/1.1 var(--display);
-  letter-spacing: -.02em;
   color: var(--ink);
   text-wrap: balance;
   cursor: pointer;
@@ -111,15 +107,11 @@
     gap: 16px;
     padding: var(--section-space-phone) var(--page-side-phone);
   }
-  .page .faq h2 {
-    font-size: 32px;
-  }
   .faq .faq__item {
     padding-right: 56px;
   }
   .faq .faq__item summary {
     padding: 22px 0;
-    font-size: 20px;
   }
   .faq .faq__item[open]:not(.is-closing) summary {
     padding: 16px 0 8px;
@@ -188,8 +180,6 @@
   align-items: center;
   gap: 1.5rem;
   padding: 1.375rem 0;
-  font: 350 1.5rem/1.2 var(--display);
-  letter-spacing: -.02em;
   min-height: 3.5rem;
 }
 
