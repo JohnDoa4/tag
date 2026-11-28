@@ -1,0 +1,504 @@
+@use "abstracts" as *;
+
+/* Hero and breadcrumbs */
+
+/* Three scroll phases: tree passes behind copy, chairs settle, whole stage releases. */
+
+/* Hero parallax v3.1 (Claude Code, 25.10): no pinning. Scene sizes follow page width (vw) so the tree and seats scale proportionally.
+   Final state: tree tucked --shift under the hero copy, seats at its foot. JS moves the tree by exactly that shift and lifts the seats into place. */
+
+/* Hero slogan: line-height 100%. */
+@include media("<=site-700") {
+  /* mobile: breadcrumbs are hidden on every page */
+  .crumbs,
+  .page--calendar .crumbs {
+    display: none !important;
+  }
+}
+
+.hero {
+  --hero-h: max(35rem,min(100svh,66.6667vw));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: var(--hero-h);
+  margin-top: calc(var(--header-h) * -1);
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* photo and flare are CSS backgrounds: they cannot be selected or dragged */
+.hero__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("../../images/hero-garden.jpg") 50% 50%/cover no-repeat;
+  will-change: transform;
+}
+
+.hero__flare {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: max(100%,90rem);
+  aspect-ratio: 1;
+  background: url("../../images/hero-flare.png") 50% 50% / 100% 100% no-repeat;
+  transform: translate(-50%,-50%);
+  will-change: transform;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 47.5rem;
+  padding: 2.5rem;
+  color: var(--color-white);
+  text-align: center;
+}
+
+.hero__copy .eyebrow {
+  margin: 0;
+  color: var(--color-white);
+}
+
+.hero__copy h1 {
+  margin: 1rem 0 0;
+  white-space: nowrap;
+}
+
+.hero__intro {
+  margin: 1rem 0 0;
+  font: 400 1.6875rem/1 var(--display);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.5625rem;
+  padding-top: 1.375rem;
+}
+
+.hero__button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: .25rem 1.5rem 0;
+  font: 400 .75rem/1 var(--display);
+  color: var(--color-olive);
+  text-transform: uppercase;
+  background: var(--color-white);
+}
+
+.hero__link {
+  padding: .5rem 0 .5625rem;
+  font: 400 .875rem/1 var(--sans);
+  border-bottom: 1px solid var(--color-white);
+}
+
+.hero :focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+@media(hover:hover) {
+  .hero__button:hover {
+    background: var(--color-cream);
+  }
+
+  .hero__link:hover {
+    border-bottom-width: 2px;
+  }
+}
+
+@include media("<=site-700") {
+  .hero {
+    --hero-h: max(560px,100svh);
+  }
+
+  .hero__flare {
+    width: max(100vw,100svh);
+  }
+
+  .hero__copy {
+    padding: 24px 20px 40px;
+  }
+
+  .hero__copy h1 {
+    text-wrap: balance;
+    white-space: normal;
+  }
+
+  .hero__copy h1 br {
+    display: none;
+  }
+
+  .hero__intro {
+    font-size: 20px;
+    line-height: 1.2 !important;
+    text-wrap: balance;
+  }
+
+  .hero__link {
+    font-size: 14px;
+  }
+
+  .hero__button {
+    font-size: 12px;
+  }
+}
+
+@supports (view-timeline-name:--hero) and (animation-range:exit-crossing 0% exit-crossing 100%) {
+  /* Smooth parallax: the browser ties both layers to the scroll position itself (same frame as the page, no script lag).
+   0 -> 100% = the hero leaving the top of the screen. 70% is the share the photo holds back, 90deg the flare turn;
+   hero-v3.has-js repeats both numbers for browsers without scroll-driven animations. */
+  .hero {
+    view-timeline-inset: 0;
+    view-timeline-name: --hero;
+  }
+
+  /* the name stays inside the shorthand: the build's minifier turns a nameless "animation: linear both" into "none" */
+  .hero__bg {
+    animation: home-hero-lag linear both;
+  }
+
+  .hero__flare {
+    animation: home-hero-turn linear both;
+  }
+
+  /* after the shorthands, which would reset the timeline */
+  .hero__bg,
+  .hero__flare {
+    animation-timeline: --hero;
+    animation-range: exit-crossing 0% exit-crossing 100%;
+  }
+}
+
+.is-still .hero__bg,
+.is-still .hero__flare {
+  animation: none;
+  will-change: auto;
+}
+
+html.is-intro .hero__art,
+html.is-intro .hero__copy,
+html.is-intro .hero__crumbs {
+  opacity: 0;
+}
+
+html.is-intro-running .hero__art {
+  animation: intro-zoom .8s var(--ease-out-quint) backwards;
+}
+
+html.is-intro-running .hero__copy,
+html.is-intro-running .hero__crumbs {
+  animation: intro-drop .8s .9s var(--ease-soft) backwards;
+}
+
+/* dark backing behind the photo only after the intro, so the photo appears out of the page colour */
+/* stylelint-disable-next-line selector-not-notation -- two :not() keep the higher specificity */
+html:not(.is-intro):not(.is-intro-running) .hero {
+  background: var(--color-sand-dark-4a4a2c);
+}
+
+/* ===== v3 calendar hero (Figma 1024:3890): the home photo hero with breadcrumbs; full screen, then it folds ===== */
+.hero--calendar .hero__bg {
+  background-image: url("../../images/hero-arches.jpg");
+}
+
+.page--photo .hero .hero__crumbs {
+  position: absolute;
+  top: 10rem;
+  left: var(--gutter);
+  gap: .5rem;
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1;
+  color: var(--color-white);
+}
+
+.page--photo .hero .hero__crumbs li+li::before {
+  color: var(--color-white);
+}
+
+.hero--inner .hero__copy {
+  padding: 5rem 2.5rem;
+}
+
+.hero--inner .hero__copy h1 {
+  max-width: none;
+  color: var(--color-white);
+}
+
+.hero.hero--fold {
+  --hero-h: max(30rem,100svh);
+
+  transition: height 1s var(--ease-fold);
+}
+
+.hero.hero--fold.is-compact {
+  --hero-h: max(30rem,min(58.3333vw,calc(100svh - 7.5rem)));
+}
+
+.is-still .hero.hero--fold {
+  transition: none;
+}
+
+@include media("<=site-700") {
+  .page--photo .hero .hero__crumbs {
+    top: 112px;
+    font-size: 13px;
+  }
+
+  .hero.hero--fold {
+    --hero-h: max(480px,100svh);
+  }
+
+  /* phones: after the fold the same strip of content (161px, as on a 667px screen) stays under the hero;
+     whatever a taller screen adds goes to the picture */
+  .hero.hero--fold.is-compact {
+    --hero-h: max(480px,calc(100svh - 161px));
+  }
+
+  .hero--inner .hero__copy {
+    padding: 24px 20px 40px;
+  }
+}
+
+/* ===== v3 Groups & workshops (Figma 654:330): pottery hero, three filter chips, three blocks of events ===== */
+.hero--groups .hero__bg {
+  background-image: url("../../images/hero-pottery.jpg");
+}
+
+/* ===== v3 event page (Figma 653:330): photo hero with a back button, facts, article + sticky ticket, more events ===== */
+.hero--event .hero__bg {
+  background-image: url("../../images/hero-mosaic.jpg");
+}
+
+.page--photo .hero .hero__back-row {
+  top: calc(10rem + .4375rem - 1.5rem);
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.hero__back-row .crumbs {
+  display: flex;
+  gap: .5rem;
+  padding: 0;
+  margin: 0;
+  font-size: inherit;
+  color: inherit;
+  list-style: none;
+}
+
+.page--photo .hero__back-row .crumbs li+li::before {
+  margin-inline-end: .5rem;
+  color: var(--color-white);
+  content: '/';
+}
+
+@include media("<=site-700") {
+  .page--photo .hero .hero__back-row {
+    top: 104px;
+    gap: 12px;
+  }
+
+  body main .hero__copy :is(h1,p) {
+    text-wrap: balance !important;
+  }
+}
+
+/* ===== event hero: the title stands on a gradient plate at the bottom of the photo (Figma 1275:26696) ===== */
+.page--photo .hero .hero__copy.hero__copy--plate {
+  gap: 1rem;
+  width: calc(100% - 5rem);
+  max-width: none;
+  padding: 2.5rem 5rem;
+  color: var(--color-moss-grey);
+  background: linear-gradient(var(--color-grey-light-f7f7ef),var(--color-cream));
+  border-radius: 0;
+}
+
+.hero .hero__copy--plate .eyebrow {
+  color: var(--color-moss-grey);
+}
+
+.page--photo .hero .hero__copy.hero__copy--plate h1 {
+  margin: 0;
+  color: var(--color-olive);
+  text-wrap: balance;
+  white-space: normal;
+}
+
+@include media("<=site-700") {
+  .page--photo .hero .hero__copy.hero__copy--plate {
+    gap: 8px;
+    width: calc(100% - 24px);
+    padding: 24px 10px;
+  }
+}
+
+/* ===== Courses (Figma 745:330) ===== */
+.hero--courses .hero__bg {
+  inset: 0 -5.5556%;
+  background-image: url("../../images/hero-watercolor.jpg");
+}
+
+/* the plate reaches 1px past the hero edge (cut off there), so no hairline of the photo can show under it */
+.page--photo .hero .hero__copy.hero__copy--plate {
+  margin-bottom: -1px;
+}
+
+/* event hero: intro and fold are the same as on every photo hero (same times and curves);
+   the one difference is that the title plate comes from below, 40px, so no gap opens under it */
+html.is-intro-running .hero__copy.hero__copy--plate {
+  animation-name: intro-rise;
+}
+
+/* ===== course page (Figma 1090:3681): the event page with a numbered, dated programme and a photo ===== */
+.hero--course .hero__bg {
+  inset: 0 -5.5556%;
+  background-image: url("../../images/course-reading.jpg");
+}
+
+.page--photo .hero.hero--course .hero__copy.hero__copy--plate h1 {
+  max-width: 70rem;
+  text-wrap: wrap;
+}
+
+@include media(">=site-701", "<=site-1100") {
+  /* narrower desktops and tablets: a long title on the plate takes less height */
+  .page--photo .hero .hero__copy.hero__copy--plate {
+    padding: 2rem 2.5rem;
+  }
+}
+
+@include media("<=site-700") {
+  /* home, phones: with the larger title the hero grows on very small screens, so nothing hides under the header */
+  .page--home .hero {
+    height: auto;
+    min-height: var(--hero-h);
+    padding-top: var(--header-h);
+  }
+}
+
+/* ===== About (Figma 659:330) ===== */
+.hero--about .hero__bg {
+  inset: 0 -5.5556%;
+  background-image: url("../../images/hero-about.jpg");
+}
+
+/* ===== Contact (Figma 1321:27012) ===== */
+.hero--contact .hero__bg {
+  inset: 0 -7.1181%;
+  background-image: url("../../images/hero-contact.jpg");
+  background-position: 50% 40%;
+}
+
+/* ===== Psychotherapy (Figma 747:330) ===== */
+
+/* the book on the stump sits a little higher than centre, as in the mockup */
+.hero--psychotherapy .hero__bg {
+  inset: 0 -.625%;
+  background-image: url("../../images/hero-psychotherapy.jpg");
+  background-position: 50% 8%;
+}
+
+/* ===== Read with us (Figma 661:330) ===== */
+.hero--read .hero__bg {
+  inset: 0 -5.5556%;
+  background-image: url("../../images/hero-read.jpg");
+}
+
+.page h1 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  font-size: .75rem;
+  color: var(--muted);
+  list-style: none;
+}
+
+.crumbs li+li::before {
+  margin-inline-end: .5rem;
+  color: var(--crumbs-mark,var(--line));
+  content: '/';
+}
+
+.crumbs a {
+  border-bottom: 1px solid transparent;
+  transition: border-color .18s ease;
+}
+
+@media(hover:hover) {
+  .crumbs a:hover {
+    border-color: var(--muted);
+  }
+}
+
+.page--calendar .crumbs,
+.page--inner:where(.has-calendar) .crumbs {
+  gap: .5rem;
+  margin: 0;
+  font-size: .875rem;
+  color: var(--ink);
+}
+
+.page--calendar .crumbs li+li::before,
+.page--inner:where(.has-calendar) .crumbs li+li::before {
+  color: var(--ink);
+}
+
+@keyframes home-hero-lag {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(0,70%,0); }
+}
+
+@keyframes home-hero-turn {
+  from { transform: translate(-50%,-50%) rotate(0deg); }
+  to { transform: translate(-50%,-50%) rotate(90deg); }
+}
+
+@keyframes intro-zoom {
+  from {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+
+/* ===== blog article (Figma 1374:9909): the event hero with the back button and the title plate ===== */
+.hero--article .hero__bg {
+  inset: 0 -5.5556%;
+  background-image: url("../../images/hero-vases.jpg");
+}

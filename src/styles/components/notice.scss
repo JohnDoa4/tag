@@ -1,0 +1,32 @@
+/* Message about a form: <p class="notice notice--error" role="alert"> or <p class="notice notice--ok" role="status">. */
+.notice {
+  width: 100%;
+  padding: .5rem 1rem;
+  margin: 0;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line);
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+.notice--error {
+  color: var(--color-error-dark);
+  background: var(--color-error-soft);
+  border-color: var(--color-error-line);
+}
+
+.notice--ok {
+  background: var(--color-sand);
+}
+
+.notice.is-shaking {
+  animation: shake .4s;
+}
+
+.is-still .notice.is-shaking {
+  animation: none;
+}

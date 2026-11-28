@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shop — Terapi Gibi Akademi</title>
+  <meta name="description" content="Objects to read with, write in and take along. A first look at our branded collection.">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--plain" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header current="shop.html" -->
+<a class="basket-chip" href="checkout.html" data-basket-chip hidden>
+  <img class="basket-chip__icon" src="src/images/icon-basket.png" alt="" width="16" height="16">
+  <span class="basket-chip__label">Basket</span>
+  <b class="basket-chip__count" data-basket-count>0</b>
+</a>
+<main class="page__main" id="main">
+<div class="page-head" data-intro>
+  <nav class="page-head__nav" aria-label="Breadcrumb"><ol class="crumbs page-head__crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Shop</li></ol></nav>
+  <div class="page-head__title"><p class="eyebrow page-head__eyebrow">Shop</p><h1 class="page-head__heading title title--large" id="shop-title">A little Akademi. <em class="title__accent">Every day.</em></h1><p class="page-head__lead">Objects to read with, write in and take along. A first look at our branded collection.</p></div>
+</div>
+
+<section class="catalog" aria-labelledby="shop-title">
+  <ul class="catalog__list">
+    <li class="reveal catalog__item" data-reveal><article class="product-card product-card--framed cell">
+      <a class="product-card__photo" href="product.html" tabindex="-1" data-photo-fit><img class="product-card__image cell__image" src="src/images/product-mug-v1.jpg" alt="An ivory ceramic mug with the Akademi mark" width="1122" height="1402" decoding="async"></a>
+      <a class="product-card__flag" href="checkout.html" data-basket-flag="mug" aria-label="In your basket" hidden><img class="product-card__flag-icon" src="src/images/icon-basket.png" alt="" width="16" height="16"></a>
+      <div class="product-card__body"><h2 class="product-card__title title title--card">Mug</h2><a class="arrow-link" href="product.html">View product <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+    </article></li>
+    <li class="reveal catalog__item" data-reveal><article class="product-card product-card--framed cell">
+      <a class="product-card__photo" href="product.html" tabindex="-1" data-photo-fit><img class="product-card__image cell__image" src="src/images/product-tshirt-v1.jpg" alt="An ivory cotton T-shirt with the Akademi mark" width="1122" height="1402" decoding="async"></a>
+      <a class="product-card__flag" href="checkout.html" data-basket-flag="tshirt" aria-label="In your basket" hidden><img class="product-card__flag-icon" src="src/images/icon-basket.png" alt="" width="16" height="16"></a>
+      <div class="product-card__body"><h2 class="product-card__title title title--card">T-shirt</h2><a class="arrow-link" href="product.html">View product <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+    </article></li>
+    <li class="reveal catalog__item" data-reveal><article class="product-card product-card--framed cell">
+      <a class="product-card__photo" href="product.html" tabindex="-1" data-photo-fit><img class="product-card__image cell__image" src="src/images/calendar.jpg" alt="An illustrated calendar created for the Akademi" width="1122" height="1402" decoding="async"></a>
+      <a class="product-card__flag" href="checkout.html" data-basket-flag="calendar" aria-label="In your basket" hidden><img class="product-card__flag-icon" src="src/images/icon-basket.png" alt="" width="16" height="16"></a>
+      <div class="product-card__body"><h2 class="product-card__title title title--card">Calendar</h2><a class="arrow-link" href="product.html">View product <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+    </article></li>
+    <li class="reveal catalog__item" data-reveal><article class="product-card product-card--framed cell">
+      <a class="product-card__photo" href="product.html" tabindex="-1" data-photo-fit><img class="product-card__image cell__image" src="src/images/product-notebook-v1.jpg" alt="A sage notebook with the Akademi mark" width="1122" height="1402" loading="lazy" decoding="async"></a>
+      <a class="product-card__flag" href="checkout.html" data-basket-flag="notebook" aria-label="In your basket" hidden><img class="product-card__flag-icon" src="src/images/icon-basket.png" alt="" width="16" height="16"></a>
+      <div class="product-card__body"><h2 class="product-card__title title title--card">Notebook</h2><a class="arrow-link" href="product.html">View product <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+    </article></li>
+    <li class="reveal catalog__item" data-reveal><article class="product-card product-card--framed cell">
+      <a class="product-card__photo" href="product.html" tabindex="-1" data-photo-fit><img class="product-card__image cell__image" src="src/images/product-tote-v1.jpg" alt="A natural cotton tote with the Akademi mark" width="1122" height="1402" loading="lazy" decoding="async"></a>
+      <a class="product-card__flag" href="checkout.html" data-basket-flag="tote" aria-label="In your basket" hidden><img class="product-card__flag-icon" src="src/images/icon-basket.png" alt="" width="16" height="16"></a>
+      <div class="product-card__body"><h2 class="product-card__title title title--card">Tote bag</h2><a class="arrow-link" href="product.html">View product <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+    </article></li>
+  </ul>
+</section>
+
+<section class="steps" aria-labelledby="used-title" data-steps>
+<img class="steps__edge steps__edge--top" src="src/images/paper-1.png" alt="" width="1440" height="70" aria-hidden="true">
+<div class="steps__inner"><div class="steps__text"><h2 class="title title--medium" id="used-title">Made to be used, <em class="title__accent">not kept in a drawer.</em></h2>
+<ol class="steps__list">
+<li><span class="steps__number" aria-hidden="true">I</span><div><h3 class="title title--card">Delivery</h3><p>We ship across Türkiye. You will get a tracking note by email as soon as your order leaves us.</p></div></li>
+<li><span class="steps__number" aria-hidden="true">II</span><div><h3 class="title title--card">Pick up at a gathering</h3><p>Ordering for an evening you are already booked on? Choose pick-up and we bring it to the table.</p></div></li>
+<li><span class="steps__number" aria-hidden="true">III</span><div><h3 class="title title--card">Gifts</h3><p>Add a short note at checkout and we will tuck it inside.</p></div></li>
+</ol></div>
+<div class="steps__arches" aria-hidden="true"><img class="steps__arch steps__arch--1" data-speed="-0.10" src="src/images/steps-arch-shop-teapot.png" alt="" width="360" height="640" loading="lazy"><img class="steps__arch steps__arch--2" data-speed="0.07" src="src/images/steps-arch-shop-painting.png" alt="" width="360" height="640" loading="lazy"><img class="steps__arch steps__arch--3" data-speed="-0.04" src="src/images/steps-arch-shop-reading.png" alt="" width="360" height="600" loading="lazy"></div></div>
+<img class="steps__edge steps__edge--bottom" src="src/images/paper-2.png" alt="" width="1440" height="70" aria-hidden="true">
+</section>
+
+<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2 class="title title--medium">A note before<br>our <em class="title__accent">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form class="newsletter__form" data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="newsletter__email"><input class="newsletter__input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="newsletter__status" role="status" data-form-status></p></form></div></section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

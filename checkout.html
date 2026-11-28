@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Basket — Terapi Gibi Akademi</title>
+  <meta name="description" content="Your basket: details, delivery and payment.">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--plain" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header current="shop.html" -->
+<main class="page__main" id="main">
+<div class="page-head page-head--back" data-intro>
+  <nav class="page-head__nav" aria-label="Breadcrumb"><a class="back-button" href="shop.html" data-back aria-label="Back"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a><ol class="crumbs page-head__crumbs"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li><li aria-current="page">Basket</li></ol></nav>
+  <div class="page-head__title"><h1 class="page-head__heading title title--large" id="basket-title">Basket</h1></div>
+</div>
+
+<div class="checkout" data-checkout data-subtotal="2780">
+  <form class="checkout__form" aria-labelledby="basket-title" data-check data-next="confirmation.html#order" novalidate>
+    <p class="notice" data-form-notice data-no-i18n hidden></p>
+    <section class="checkout__section" aria-labelledby="details-title">
+      <h2 class="title title--card" id="details-title">Your details</h2>
+      <div class="field-grid" data-notice-anchor>
+        <div class="field"><label class="field__label" for="order-name">Name</label><div class="field__control"><input class="field__input" id="order-name" name="name" type="text" autocomplete="name" value="Name Surname" required data-error="Please tell us your name."></div></div>
+        <div class="field"><label class="field__label" for="order-email">Email</label><div class="field__control"><input class="field__input" id="order-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" value="name@example.com" required data-error="Please enter your email." data-error-format="That doesn’t look like an email address. Check it for typos."></div></div>
+      </div>
+      <fieldset class="choice-group">
+        <legend class="choice-group__legend field__label">For the mug</legend>
+          <label class="choice"><input class="choice__radio" type="radio" name="delivery" value="home" data-price="60" checked><span class="choice__body"><span class="choice__title">Deliver to me</span><span class="choice__note">A few working days across Türkiye</span></span><span class="event-cost">₺60</span></label>
+          <label class="choice"><input class="choice__radio" type="radio" name="delivery" value="pickup" data-price="0"><span class="choice__body"><span class="choice__title">Pick up at a gathering</span><span class="choice__note">We bring it to the table</span></span><span class="event-cost is-free">Free</span></label>
+      </fieldset>
+      <div class="checkout__fields" data-checkout-part="home">
+        <div class="field" data-notice-anchor><label class="field__label" for="order-address">Address</label><div class="field__control"><input class="field__input" id="order-address" name="address" type="text" autocomplete="street-address" required data-error="Please enter your address."></div></div>
+        <div class="field-grid" data-notice-anchor>
+          <div class="field"><label class="field__label" for="order-city">City</label><div class="field__control"><input class="field__input" id="order-city" name="city" type="text" autocomplete="address-level2" required data-error="Please enter your city."></div></div>
+          <div class="field"><label class="field__label" for="order-postcode">Postcode</label><div class="field__control"><input class="field__input" id="order-postcode" name="postcode" type="text" autocomplete="postal-code" inputmode="numeric" required data-error="Please enter your postcode."></div></div>
+        </div>
+      </div>
+    </section>
+    <section class="checkout__section checkout__section--ruled" aria-labelledby="payment-title">
+      <h2 class="title title--card" id="payment-title">Payment</h2>
+      <fieldset class="choice-group">
+        <legend class="sr-only">Payment method</legend>
+          <label class="choice"><input class="choice__radio" type="radio" name="payment" value="card" checked><span class="choice__body"><span class="choice__title">Card</span><span class="choice__note">Credit or debit</span></span></label>
+          <label class="choice"><input class="choice__radio" type="radio" name="payment" value="transfer"><span class="choice__body"><span class="choice__title">Bank transfer</span><span class="choice__note">We confirm once it arrives</span></span></label>
+      </fieldset>
+      <div class="checkout__fields" data-checkout-part="card">
+        <div class="field" data-notice-anchor><label class="field__label" for="order-cc-number">Card number</label><div class="field__control"><input class="field__input" id="order-cc-number" name="cc-number" type="text" autocomplete="cc-number" inputmode="numeric" maxlength="23" placeholder="0000 0000 0000 0000" required data-error="Please enter the card number."></div></div>
+        <div class="field-grid" data-notice-anchor>
+          <div class="field"><label class="field__label" for="order-cc-exp">Expiry</label><div class="field__control"><input class="field__input" id="order-cc-exp" name="cc-exp" type="text" autocomplete="cc-exp" inputmode="numeric" maxlength="7" placeholder="MM / YY" required data-error="Please enter the expiry date."></div></div>
+          <div class="field"><label class="field__label" for="order-cc-csc">CVC</label><div class="field__control"><input class="field__input" id="order-cc-csc" name="cc-csc" type="text" autocomplete="cc-csc" inputmode="numeric" maxlength="4" placeholder="123" required data-error="Please enter the CVC."></div></div>
+        </div>
+      </div>
+      <label class="check" data-notice-anchor><input class="check__box" type="checkbox" name="terms" required data-error="Please accept the Terms and the refund policy to pay."><span class="check__text">I agree to the <a class="check__link" href="legal.html#terms">Terms and the refund policy</a>.</span></label>
+      <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span data-checkout-pay data-no-i18n>Pay ₺2,840</span></button>
+    </section>
+  </form>
+
+  <aside class="summary" aria-labelledby="summary-title">
+    <h2 class="title title--card" id="summary-title">Order summary</h2>
+    <ul class="summary__items">
+      <li class="summary__item"><img class="summary__image" src="src/images/product-mug-v1.jpg" alt="An ivory ceramic mug with the Akademi logo" loading="lazy" width="1122" height="1402"><div class="summary__body"><h3 class="title title--minor">Akademi mug</h3><p class="summary__meta">Ivory · Qty 1</p></div><span class="event-cost summary__price">₺380</span></li>
+      <li class="summary__item"><img class="summary__image" src="src/images/books.jpg" alt="An engraved open book with a leafy branch" loading="lazy" width="1200" height="900"><div class="summary__body"><h3 class="title title--minor">Reading slowly</h3><p class="summary__meta">Course · 6 meetings · 3 Dec, 19.00</p></div><span class="event-cost summary__price">₺2,400</span></li>
+    </ul>
+    <form class="summary__promo" data-checkout-promo novalidate>
+      <div class="field"><div class="field__control"><input class="field__input" name="promo" type="text" aria-label="Promo code" placeholder="Promo code" autocomplete="off"><button class="summary__apply" type="submit">Apply</button></div></div>
+      <p class="notice" data-form-notice data-no-i18n hidden></p>
+    </form>
+    <dl class="summary__totals">
+      <div class="summary__row"><dt class="summary__label">Subtotal</dt><dd class="summary__value">₺2,780</dd></div>
+      <div class="summary__row"><dt class="summary__label">Delivery</dt><dd class="summary__value" data-checkout-delivery data-no-i18n>₺60</dd></div>
+      <div class="summary__row summary__row--total"><dt class="title title--card">Total</dt><dd class="summary__value title title--block" data-checkout-total data-no-i18n>₺2,840</dd></div>
+    </dl>
+  </aside>
+</div>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

@@ -1,0 +1,167 @@
+@use "abstracts" as *;
+
+/* Reviews of a note: section.reviews > .reviews__block (head, ol.reviews__list > li.review, "More reviews")
+   and form.review-form. */
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-space);
+  padding: var(--section-space) var(--page-side);
+  scroll-margin-top: var(--stick,0);
+}
+
+.reviews__block {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.reviews__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+/* the list starts a head space under the heading; "More reviews" stays close to the list */
+.reviews__head {
+  margin-bottom: calc(var(--head-space) - 1.5rem);
+}
+
+.reviews__head h2 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.reviews__count {
+  margin: 0;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+.reviews__list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.review {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.review__photo {
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.review__body {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.review__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  align-items: center;
+  margin: 0;
+}
+
+.review__name {
+  color: var(--ink);
+}
+
+.review__date {
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+.review__text {
+  margin: 0;
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.reviews__more {
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.review-form__title {
+  margin: 0 0 calc(var(--head-space) - 1.5rem);
+  color: var(--ink);
+}
+
+.review-form .notice,
+.review-form .field,
+.review-form .check {
+  align-self: stretch;
+}
+
+.field__input.review-form__text {
+  height: 4rem;
+  min-height: 4rem;
+  padding-block: 1.25rem .5rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+@include media("<=site-1100") {
+  .reviews {
+    padding-inline: var(--gutter);
+  }
+}
+
+@include media("<=site-700") {
+  .reviews {
+    gap: var(--section-space-phone);
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
+  .reviews__block,
+  .review-form {
+    gap: 16px;
+  }
+
+  .reviews__head,
+  .review-form__title {
+    margin-bottom: calc(var(--head-space) - 16px);
+  }
+
+  .review {
+    gap: 12px;
+    padding-block: 16px;
+  }
+
+  .review__photo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .review__text {
+    font-size: 14px;
+  }
+
+  .field__input.review-form__text {
+    height: 64px;
+    font-size: 16px;
+  }
+}

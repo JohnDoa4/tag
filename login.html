@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Log in — Terapi Gibi Akademi</title>
+  <meta name="description" content="Log in or create an account to see your bookings and courses.">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if((/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--photo page--auth" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header current="login.html" exit -->
+<main class="page__main" id="main">
+<div class="auth" data-auth data-intro data-i18n-ctx="auth">
+  <div class="auth__main">
+    <div class="auth__body" data-auth-body>
+      <nav class="tabs" aria-label="Log in or sign up" data-auth-part="login signup signup-done reset"><a class="tabs__tab" href="#login" data-auth-go data-auth-tab="login" aria-current="true">Log in</a><a class="tabs__tab" href="#signup" data-auth-go data-auth-tab="signup">Sign up</a></nav>
+
+      <!-- log in; after signing up the same form follows the welcome text -->
+      <div class="auth__head" data-auth-part="login"><h1 class="auth__title title title--small" tabindex="-1">Welcome <em class="title__accent">back.</em></h1></div>
+      <div class="auth__head" data-auth-part="signup-done" hidden>
+        <h1 class="auth__title title title--small" tabindex="-1">Welcome to the table, <em class="title__accent"><span data-auth-name data-no-i18n>Ada</span>.</em></h1>
+        <p class="auth__text" data-auth-sent="ada@example.com" data-no-i18n>We sent a confirmation link to ada@example.com. You have received a password for login. Please check your inbox.</p>
+      </div>
+      <form class="auth__form" data-auth-form="login" data-auth-part="login signup-done" novalidate>
+        <p class="notice" data-auth-notice data-no-i18n hidden></p>
+        <div class="field"><label class="field__label" for="login-email">Email</label><div class="field__control"><input class="field__input" id="login-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
+        <div class="field"><label class="field__label" for="login-password">Password</label><div class="field__control"><input class="field__input" id="login-password" name="password" type="password" autocomplete="current-password"><button class="field__toggle" type="button" aria-pressed="false" data-password-toggle>Show</button></div></div>
+        <p class="auth__aside" data-auth-part="login"><a class="arrow-link" href="#reset" data-auth-go>Forgot your password?</a></p>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Log in</span></button>
+      </form>
+      <p class="auth__switch" data-auth-part="login"><span>New here?</span><a class="arrow-link" href="#signup" data-auth-go>Create an account</a></p>
+
+      <!-- sign up -->
+      <div class="auth__head" data-auth-part="signup" hidden><h1 class="auth__title title title--small" tabindex="-1">Join <em class="title__accent">the table.</em></h1></div>
+      <form class="auth__form" data-auth-form="signup" data-auth-part="signup" novalidate hidden>
+        <p class="notice" data-auth-notice data-no-i18n hidden></p>
+        <div class="field"><label class="field__label" for="signup-name">Name</label><div class="field__control"><input class="field__input" id="signup-name" name="name" type="text" autocomplete="name"></div></div>
+        <div class="field"><label class="field__label" for="signup-email">Email</label><div class="field__control"><input class="field__input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
+        <label class="check"><input class="check__box" type="checkbox" name="consent"><span class="check__text">I agree to the <a class="check__link" href="legal.html#privacy">Privacy notice (KVKK)</a></span></label>
+        <label class="check"><input class="check__box" type="checkbox" name="news"><span class="check__text">I would like to receive news and event announcements from the Akademi.</span></label>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Create account</span></button>
+      </form>
+      <p class="auth__switch" data-auth-part="signup" hidden><span>Already have an account?</span><a class="arrow-link" href="#login" data-auth-go>Log in</a></p>
+
+      <!-- reset the password -->
+      <div class="auth__head" data-auth-part="reset" hidden><h1 class="auth__title title title--small" tabindex="-1">Reset <em class="title__accent">your password.</em></h1></div>
+      <form class="auth__form" data-auth-form="reset" data-auth-part="reset" novalidate hidden>
+        <p class="notice" data-auth-notice data-no-i18n hidden></p>
+        <div class="field"><label class="field__label" for="reset-email">Email</label><div class="field__control"><input class="field__input" id="reset-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Send reset link</span></button>
+      </form>
+      <p class="auth__switch" data-auth-part="reset" hidden><a class="arrow-link" href="#login" data-auth-go>Back to log in</a></p>
+
+      <!-- shown instead of a page that needs an account -->
+      <div class="auth__head" data-auth-part="required" hidden>
+        <h1 class="auth__title title title--small" tabindex="-1">Please <em class="title__accent">log in.</em></h1>
+        <p class="auth__text auth__text--muted">Sign in to see your bookings, courses and orders.</p>
+        <div class="action-row"><a class="btn-solid btn-solid--compact" href="#login" data-auth-go><span>Log in</span></a><a class="arrow-link" href="#signup" data-auth-go>Create an account <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth__art">
+    <img class="auth__photo" src="src/images/hero-login.jpg" alt="A garden path under an arch of climbing roses" width="1600" height="1080" fetchpriority="high" data-intro-photo>
+    <p class="auth__quote title title--photo">Space to think together. <em class="auth__quote-accent title__accent">Room to hear each other.</em></p>
+  </div>
+</div>
+</main>
+
+</body>
+</html>

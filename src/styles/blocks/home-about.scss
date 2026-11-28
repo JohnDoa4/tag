@@ -1,0 +1,81 @@
+@use "abstracts" as *;
+
+/* Home: about */
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem,8vw,8.75rem);
+  align-items: center;
+}
+
+.home-about h2 {
+  margin-top: var(--label-space);
+}
+
+@include media("<=site-1050") {
+  .split {
+    gap: 2.5rem;
+  }
+}
+
+.home-about__quote {
+  margin-top: 1.5625rem;
+  font-size: 2rem;
+  color: var(--muted);
+}
+
+/* About: stacked photos cross-fading in place. */
+.home-about__image {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+
+.home-about__image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+.home-about__image img.is-active {
+  opacity: 1;
+}
+
+.home-about__image .image-button__label {
+  z-index: 1;
+}
+
+@include media("<=site-700") {
+  .home-about .text-link {
+    margin-top: 8px;
+  }
+
+  /* about, psychotherapy */
+  .split {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .home-about__image {
+    aspect-ratio: 1/1;
+  }
+}
+
+@include media("<=site-700") {
+  .home-about__quote {
+    margin-top: 16px;
+    font-size: 20px;
+  }
+}
+
+@include media(">=site-701") {
+  #about {
+    padding-block: var(--section-space);
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About — Terapi Gibi Akademi</title>
+  <meta name="description" content="A meeting place at the intersection of psychology, art and human experience.">
+  <link rel="preload" as="image" href="src/images/hero-about.jpg" fetchpriority="high">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--inner page--photo" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header current="about.html" -->
+<main id="main">
+<section class="hero hero--inner hero--about hero--fold" aria-labelledby="about-title" data-hero>
+  <div class="hero__art">
+    <div class="hero__bg" role="img" aria-label="Two armchairs and a small table with wild flowers in a misty garden"></div>
+    <div class="hero__flare" aria-hidden="true"></div>
+  </div>
+  <ol class="crumbs hero__crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">About</li></ol>
+  <div class="hero__copy"><p class="eyebrow">About</p><h1 class="title title--page title--photo" id="about-title">One table. <br><em class="title__accent">Many possibilities.</em></h1></div>
+</section>
+
+<div class="about-photos" data-about-photos>
+  <figure class="about-photos__main"><img src="src/images/about-table.jpg" alt="People reading at a wooden table with glasses of tea by a window over the water" width="1600" height="1080" decoding="async"></figure>
+  <figure class="about-photos__snap"><div class="about-photos__window"><img src="src/images/about-group.jpg" alt="The Akademi reading group holding their books after a meeting" width="1200" height="810" loading="lazy" decoding="async"></div></figure>
+</div>
+
+<section class="about-intro" aria-label="About the Akademi">
+  <blockquote class="about-intro__quote reveal" data-reveal><p class="title">Space to think together. Room to hear each other.</p></blockquote>
+  <div class="about-intro__text reveal" style="--d:1" data-reveal>
+    <p>Terapi Gibi Akademi is a meeting place at the intersection of psychology, art and human experience. We read, make things and leave room for a shared search for meaning.</p>
+    <p>The name says it quietly: terapi gibi, “like therapy”. Not therapy itself, but something that feels a little like it: being heard, taking your time, finding the words.</p>
+    <p>We meet in person at the cafés and art galleries we work with in Istanbul.</p>
+    <a class="arrow-link" href="calendar.html">See what is coming up <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a>
+  </div>
+</section>
+
+<section class="steps" aria-labelledby="believe-title" data-steps>
+<img class="steps__edge steps__edge--top" src="src/images/paper-1.png" alt="" width="1440" height="70" aria-hidden="true">
+<div class="steps__inner"><div class="steps__text"><h2 class="title title--medium" id="believe-title">What <em class="title__accent">we believe</em></h2>
+<ol class="steps__list">
+<li><span class="steps__number" aria-hidden="true">I</span><div><h3 class="title title--card">Slowness</h3><p>A good conversation, like a good book, does not need to be finished quickly.</p></div></li>
+<li><span class="steps__number" aria-hidden="true">II</span><div><h3 class="title title--card">Curiosity</h3><p>You do not need experience, only an open question and the wish to hear someone else’s.</p></div></li>
+<li><span class="steps__number" aria-hidden="true">III</span><div><h3 class="title title--card">Company</h3><p>We think better together. A place at the table is the whole invitation.</p></div></li>
+</ol></div>
+<div class="steps__arches" aria-hidden="true"><img class="steps__arch steps__arch--1" data-speed="-0.10" src="src/images/steps-arch-fern.png" alt="" width="360" height="640" loading="lazy"><img class="steps__arch steps__arch--2" data-speed="0.07" src="src/images/steps-arch-sea.png" alt="" width="360" height="640" loading="lazy"><img class="steps__arch steps__arch--3" data-speed="-0.04" src="src/images/steps-arch-window.png" alt="" width="360" height="600" loading="lazy"></div></div>
+<img class="steps__edge steps__edge--bottom" src="src/images/paper-2.png" alt="" width="1440" height="70" aria-hidden="true">
+</section>
+
+<section class="sec-block" aria-labelledby="venues-title">
+  <div class="block-head"><p class="eyebrow">Where we meet</p><h2 class="title title--large" id="venues-title">Not our studio. <em class="title__accent">Our hosts’ rooms.</em></h2></div>
+  <ul class="info-list">
+    <li class="info-list__item reveal" style="--d:0" data-reveal><h3 class="title title--card">Partner cafés</h3><p>Warm rooms with long tables, where reading groups and conversations feel at home.</p></li>
+    <li class="info-list__item reveal" style="--d:1" data-reveal><h3 class="title title--card">Partner galleries</h3><p>Quiet spaces with good light for workshops and trainings.</p></li>
+    <li class="info-list__item reveal" style="--d:2" data-reveal><h3 class="title title--card">Always in person</h3><p>Every gathering is offline. You book online, then simply come.</p></li>
+  </ul>
+</section>
+
+<section class="sec-block sec-block--team" aria-labelledby="team-title">
+  <div class="block-head"><p class="eyebrow">Who we are</p><h2 class="title title--large" id="team-title">The people <em class="title__accent">at the table.</em></h2></div>
+  <ul class="member-grid">
+    <li class="member reveal" style="--d:0" data-reveal><div class="member__photo"><img data-ratio="0.8" src="src/images/member-1.jpg" alt="Elif Yılmaz" width="512" height="640" loading="lazy" decoding="async"></div><h3 class="title title--card" data-no-i18n>Elif Yılmaz</h3><p>Role</p><button type="button" class="member__open" data-lightbox-open="phone" aria-label="Enlarge photo"></button></li>
+    <li class="member reveal" style="--d:1" data-reveal><div class="member__photo"><img data-ratio="0.8" src="src/images/member-2.jpg" alt="Aylin Demir" width="512" height="640" loading="lazy" decoding="async"></div><h3 class="title title--card" data-no-i18n>Aylin Demir</h3><p>Role</p><button type="button" class="member__open" data-lightbox-open="phone" aria-label="Enlarge photo"></button></li>
+    <li class="member reveal" style="--d:2" data-reveal><div class="member__photo"><img data-ratio="0.8" src="src/images/member-3.jpg" alt="Selin Kaya" width="512" height="640" loading="lazy" decoding="async"></div><h3 class="title title--card" data-no-i18n>Selin Kaya</h3><p>Role</p><button type="button" class="member__open" data-lightbox-open="phone" aria-label="Enlarge photo"></button></li>
+    <li class="member reveal" style="--d:3" data-reveal><div class="member__photo"><img data-ratio="0.8" src="src/images/member-4.jpg" alt="Derya Şahin" width="512" height="640" loading="lazy" decoding="async"></div><h3 class="title title--card" data-no-i18n>Derya Şahin</h3><p>Role</p><button type="button" class="member__open" data-lightbox-open="phone" aria-label="Enlarge photo"></button></li>
+  </ul>
+</section>
+
+<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2 class="title title--medium">A note before<br>our <em class="title__accent">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form class="newsletter__form" data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="newsletter__email"><input class="newsletter__input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="newsletter__status" role="status" data-form-status></p></form></div></section>
+</main>
+
+<!-- @include footer -->
+<dialog id="lightbox" aria-label="Photo viewer" data-lightbox><button type="button" class="lightbox__close" aria-label="Close photo">&times;</button><button type="button" class="round-link lightbox__nav lightbox__nav--prev" aria-label="Previous photo"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button><button type="button" class="round-link lightbox__nav lightbox__nav--next" aria-label="Next photo"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button><figure class="lightbox__figure"><img alt=""><figcaption></figcaption></figure></dialog>
+</body>
+</html>

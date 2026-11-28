@@ -1,0 +1,45 @@
+@use "abstracts" as *;
+
+/* Small shared pieces */
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section>.eyebrow {
+  margin-bottom: var(--label-space);
+}
+
+@include media("<=site-700") {
+  .section {
+    padding-block: var(--section-space-phone);
+  }
+}
+
+/* arrow icon (replaces the ↗ glyph) */
+.arrow {
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-left: .25rem;
+  vertical-align: -.2em;
+}
+
+/* arrow icon: keep it a 16px inline icon, whatever the image rules of its section say */
+img.arrow {
+  display: inline-block !important;
+  width: 1rem !important;
+  max-width: none;
+  height: 1rem !important;
+  max-height: none;
+  aspect-ratio: 1;
+  margin-bottom: 0 !important;
+  vertical-align: -.2em;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  filter: none;
+  object-view-box: none;
+}
+
+/* Accent phrases inside h2: Cormorant Garamond Medium Italic (Figma 450:2); no own background for Letters from the Akademi */

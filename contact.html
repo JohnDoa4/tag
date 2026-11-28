@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Terapi Gibi Akademi</title>
+  <meta name="description" content="Write to the Akademi: questions about gatherings, courses and the shop.">
+  <link rel="preload" as="image" href="src/images/hero-contact.jpg" fetchpriority="high">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--inner page--photo" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header current="contact.html" -->
+<main id="main">
+<section class="hero hero--inner hero--contact hero--fold" aria-labelledby="contact-title" data-hero>
+  <div class="hero__art">
+    <div class="hero__bg" role="img" aria-label="A cup of tea, a jar of wild flowers and an envelope on a windowsill in evening light"></div>
+    <div class="hero__flare" aria-hidden="true"></div>
+  </div>
+  <ol class="crumbs hero__crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Contact</li></ol>
+  <div class="hero__copy"><p class="eyebrow">Contact</p><h1 class="title title--page title--photo" id="contact-title" data-i18n-ctx="contact-hero">Say <em class="title__accent">hello.</em></h1></div>
+</section>
+
+<section class="lead-block lead-block--tight" aria-labelledby="question-title">
+  <div class="block-head block-head--center reveal" data-reveal><h2 class="title title--large" id="question-title" data-i18n-ctx="contact-lead">A question about <br><em class="title__accent">a gathering, a course, or the shop?</em></h2></div>
+</section>
+
+<div class="contact">
+  <section class="contact__column reveal" style="--d:0" aria-labelledby="write-title" data-reveal>
+    <h2 class="contact__title title title--block" id="write-title">Write to us</h2>
+    <form class="contact__form" data-check data-sent="Thank you. We’ll write back soon." data-i18n-ctx="contact-form" novalidate>
+      <p class="notice" data-form-notice data-no-i18n hidden></p>
+      <div class="field"><label class="field__label" for="contact-email">Your email</label><div class="field__control"><input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" required data-error="Please enter your email." data-error-format="That doesn’t look like an email address. Check it for typos."></div></div>
+      <div class="field"><label class="field__label" for="contact-name">Name</label><div class="field__control"><input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" required data-error="Please tell us your name."></div></div>
+      <div class="field"><label class="field__label" for="contact-phone">Phone</label><div class="field__control"><input class="field__input" id="contact-phone" name="phone" type="tel" autocomplete="tel"></div></div>
+      <label class="check"><input class="check__box" type="checkbox" name="consent" required data-error="Please accept the Privacy notice to send your message."><span class="check__text">I agree to the <a class="check__link" href="legal.html#privacy">Privacy notice (KVKK)</a></span></label>
+      <label class="check"><input class="check__box" type="checkbox" name="news"><span class="check__text">I would like to receive news and event announcements from the Akademi.</span></label>
+      <button class="btn-solid btn-solid--compact btn-solid--wide-phone" type="submit"><span>Send message</span></button>
+    </form>
+  </section>
+  <section class="contact__column reveal" style="--d:1" aria-labelledby="reach-title" data-reveal>
+    <h2 class="contact__title title title--block" id="reach-title">Reach us here</h2>
+    <ul class="channels">
+      <li><a class="channel" href="https://wa.me/900000000000" target="_blank" rel="noopener noreferrer"><img class="channel__icon" src="src/images/icon-whatsapp.png" alt="" width="128" height="128"><span class="channel__body"><span class="channel__title title title--card">WhatsApp</span><span class="channel__note">+90 000 000 00 00</span></span><img class="channel__arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></li>
+      <li><a class="channel" href="https://www.instagram.com/terapigibiakademi/" target="_blank" rel="noopener noreferrer"><img class="channel__icon" src="src/images/instagram.png" alt="" width="128" height="128"><span class="channel__body"><span class="channel__title title title--card">Instagram</span><span class="channel__note">@terapigibiakademi</span></span><img class="channel__arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></li>
+      <li><a class="channel" href="https://linktr.ee/terapigibiakademi" target="_blank" rel="noopener noreferrer"><img class="channel__icon" src="src/images/icon-linktree.png" alt="" width="128" height="128"><span class="channel__body"><span class="channel__title title title--card">All channels</span><span class="channel__note">YouTube, TikTok and more</span></span><img class="channel__arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></li>
+      <li><a class="channel" href="https://www.google.com/maps/search/?api=1&amp;query=Kartaltepe%2C%20Ye%C5%9Filadal%C4%B1%20Sk%20Erman%20Apt%20A%20Blok%20Kat%3A%202%20D%3A%203%2C%2034144%20Bak%C4%B1rk%C3%B6y%2F%C4%B0stanbul" target="_blank" rel="noopener noreferrer"><img class="channel__icon channel__icon--inset" src="src/images/icon-map.png" alt="" width="128" height="128"><span class="channel__body"><span class="channel__title title title--card">Address</span><span class="channel__note" data-no-i18n>Kartaltepe, Yeşiladalı Sk Erman Apt A Blok Kat: 2 D: 3, 34144 Bakırköy/İstanbul</span></span><img class="channel__arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></li>
+    </ul>
+  </section>
+</div>
+
+<section class="faq" aria-labelledby="faq-title">
+<h2 class="title title--medium" id="faq-title" data-i18n-ctx="contact-faq">Before <em class="title__accent">you write.</em></h2>
+<div>
+<details class="faq__item" open data-accordion><summary class="title title--card">How do I book a place?</summary><div><p>Open a gathering in the calendar and choose “Reserve a place”. Paid gatherings are confirmed once payment goes through.</p></div></details>
+<details class="faq__item" data-accordion><summary class="title title--card">Can I cancel?</summary><div><p>Yes. Each gathering page says until when. You can also cancel from your account.</p></div></details>
+<details class="faq__item" data-accordion><summary class="title title--card">Do you have a studio I can visit?</summary><div><p>No. We meet in partner cafés and galleries, and our registered address is a virtual office with no gatherings.</p></div></details>
+</div>
+</section>
+
+<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2 class="title title--medium">A note before<br>our <em class="title__accent">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form class="newsletter__form" data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="newsletter__email"><input class="newsletter__input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="newsletter__status" role="status" data-form-status></p></form></div></section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

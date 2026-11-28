@@ -1,0 +1,280 @@
+@use "abstracts" as *;
+
+/* Reset, elements, shared utilities */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6.875rem;
+}
+
+body {
+  margin: 0;
+  font: 0.9375rem/1.7 var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button {
+  color: inherit;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-red-mid-a35e3e);
+  outline-offset: 0.3125rem;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+.wrap {
+  max-width: 112.5rem;
+  padding-inline: var(--gutter);
+  margin: auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: -6.25rem;
+  left: 1.25rem;
+  z-index: 100;
+  padding: 0.625rem;
+  color: white;
+  background: var(--ink);
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.wrap>.eyebrow {
+  margin-bottom: var(--label-space);
+}
+
+.image-button img {
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+.moments img {
+  object-fit: cover;
+}
+
+@include media("<=site-700") {
+  html {
+    scroll-padding-top: 1.875rem;
+  }
+
+  h1 br {
+    display: none;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Display type uses native Jost weights without synthetic italics. */
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-style: normal;
+  font-synthesis: none;
+  line-height: 1.1;
+}
+
+/* Fluid scale (Claude Code, 25.10): all sizes are rem. Up to 1440px wide the page keeps the 16px base and its breakpoints; above that the root grows with the viewport, so type and objects stay proportional and the amount of content per screen stays about the same. */
+html {
+  font-size: 16px;
+}
+
+@include media(">=site-1440") {
+  html {
+    font-size: 1.1111vw;
+  }
+}
+
+/* Photos fill their frames (Claude Code, 25.10): no letterboxing; baked-in paper margins of the illustrations are cropped with object-view-box. */
+img[src*='client-reading-group'] {
+  object-fit: cover;
+  background: none;
+}
+
+img[src$="/books.jpg"] {
+  object-view-box: inset(7% 1% 0 1%);
+}
+
+@include media("<=site-700") {
+  /* ===== v4 mobile: aligned with the Figma mobile layout (node 460:2) =====
+   Sizes, spacing, hidden descriptions, horizontal scrollers, hero scene and the staggered gallery follow the design. */
+
+  /* body text; titles keep their own line height (css/title.css) */
+  main :is(p,a,span,label,button,summary,li):where(:not(.title,.title *,.eyebrow)) {
+    line-height: 1.366 !important;
+  }
+}
+
+@include media("<=site-700") {
+  /* a long word in a page title may break rather than leave the screen */
+  .page h1 {
+    overflow-wrap: break-word;
+  }
+}
+
+/* ===== v3 home hero: full photo with the text on top (Figma 1040:6178, frame 1440x960) =====
+   Layers: photo (parallax) < light flare (turns on scroll) < text. The header lies over the photo. */
+.page--photo {
+  --header-h: 6.25rem;
+}
+
+@include media("<=site-700") {
+  /* phones (no mobile frame in Figma yet): full screen photo, smaller type, free line wrapping */
+  .page--photo {
+    --header-h: 88px;
+  }
+
+  /* phones: left-aligned titles and texts use the whole line. "Balanced" and "pretty" wrapping broke lines early in the
+   narrow column; only the centred titles in the photo heroes stay balanced. Forced breaks in course titles are dropped. */
+  body main :is(h1,h2,h3,h4,p,li,dd,blockquote) {
+    text-wrap: wrap !important;
+  }
+}
+
+/* Inner pages. Loads after styles-v4.css and reuses its tokens, header, footer, .wrap, .eyebrow, .button, .text-link, .round-link, .tags. */
+html:where(:has(>body.page)) {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.page {
+  overflow-x: clip;
+}
+
+.page :where(a,button,input,select,textarea,summary):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page h2,
+.page h3 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+/* ---------- reveal on scroll (only when JS is on) ---------- */
+.has-js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .45s var(--ease),transform .45s var(--ease);
+  transition-delay: calc(var(--d,0) * 60ms);
+}
+
+.has-js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .has-js .reveal {
+    transform: none;
+    transition: opacity .2s ease;
+  }
+}
+
+/* ---------- additions ---------- */
+.page [hidden] {
+  display: none;
+}
+
+/* Calendar page, made from Figma 742:330 / hero 906:4413. Loads after styles-v4.css and pages-v1.css. */
+.page--calendar,
+.page--inner:where(.has-calendar) {
+  --hh: 6.25rem;
+}
+
+@include media("<=site-700") {
+  .page--calendar,
+  .page--inner:where(.has-calendar) {
+    --hh: 5.5rem;
+  }
+}
+
+:is(.page--calendar,.has-month) .is-entering {
+  animation: cal-view .45s var(--ease-out-quint) backwards;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  :is(.page--calendar,.has-month) .is-entering {
+    animation: none;
+  }
+}
+
+/* the side margin of every page (--gutter), no max width */
+.page--inner:where(.has-calendar) main .wrap {
+  max-width: none;
+  padding-inline: var(--gutter);
+}
+
+/* List <-> Month: the content that appears fades in with a small lift */
+@keyframes cal-view {
+  from {
+    opacity: 0;
+    transform: translateY(.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

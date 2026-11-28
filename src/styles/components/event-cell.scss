@@ -1,0 +1,341 @@
+@use "abstracts" as *;
+
+/* Event cell, date, price, tags */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--card-space);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.event-grid>li {
+  display: flex;
+}
+
+/* the frame, the light hover and the picture zoom come from cell.css */
+.event-cell--card {
+  min-height: 32.5rem;
+  color: var(--ink);
+}
+
+.event-cell__top {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.event-cell__photo {
+  flex: 1;
+  min-width: 0;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+}
+
+.event-cell__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease-soft);
+}
+
+.event-cell__copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+.event-cell__kind {
+  margin: 0;
+}
+
+.event-cell__copy h3 {
+  margin: 0;
+}
+
+.event-cell__foot {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.event-go {
+  display: grid;
+  flex: 0 0 3rem;
+  place-items: center;
+  height: 3rem;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color .5s ease,border-color .5s ease;
+}
+
+.event-go img.arrow {
+  margin: 0 !important;
+  transition: filter .5s ease;
+}
+
+/* hover and keyboard focus: light card, photo zooms inside its frame, green button with a white arrow */
+.event-cell--card:focus-visible .event-go {
+  background: var(--color-olive);
+  border-color: var(--color-olive);
+}
+
+.event-cell--card:focus-visible .event-go img.arrow {
+  filter: brightness(0) invert(1) !important;
+}
+
+@media(hover:hover) {
+  .event-cell--card:hover .event-go {
+    background: var(--color-olive);
+    border-color: var(--color-olive);
+  }
+
+  .event-cell--card:hover .event-go img.arrow {
+    filter: brightness(0) invert(1) !important;
+  }
+}
+
+.is-still .event-cell__photo img {
+  transform: none;
+  transition: none;
+}
+
+@include media("<=site-1320") {
+  .event-cell--card {
+    min-height: 0;
+  }
+
+  .event-cell__top {
+    gap: 1rem;
+  }
+
+  .event-cell__foot {
+    gap: .75rem;
+  }
+}
+
+@include media("<=site-1099") {
+  .event-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+/* ===== v3 calendar, list view: the same cards as "Upcoming gatherings" on the home page ===== */
+.event-grid[hidden],
+.event-grid>li[hidden] {
+  display: none;
+}
+
+.event-cell__photo.is-art {
+  background: var(--color-grey-light-f4f3ea);
+}
+
+.event-cell__photo.is-art img {
+  padding: .75rem;
+  object-fit: contain;
+}
+
+/* ===== event date and time: one element for every event cell (home, Calendar, Groups; later filled by the admin panel).
+   Same type and spacing everywhere; each layout only decides where the column goes. ===== */
+.event-date {
+  display: flex;
+  flex: 0 0 5rem;
+  flex-direction: column;
+  gap: .25rem;
+  align-items: center;
+  width: 5rem;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.event-date strong {
+  font: 350 4rem/1.1 var(--display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+
+.event-date b {
+  font: 600 .75rem/1 var(--sans);
+}
+
+.event-date span {
+  font: 400 .75rem/1 var(--sans);
+}
+
+@include media("<=site-1320") {
+  .event-date {
+    flex-basis: 4rem;
+    width: 4rem;
+  }
+
+  .event-date strong {
+    font-size: 3rem;
+  }
+}
+
+@include media("<=site-700") {
+  .event-date strong {
+    font-size: 40px;
+  }
+}
+
+/* ===== chip: one element for every short fact on the site (duration, price, platform), the Calendar look.
+   <div class="… tag-row"><span class="tag">2 hours</span></div>; later filled by the admin panel. ===== */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+main .tag.tag {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.125rem;
+  min-height: 0;
+  padding: 0 .75rem;
+  font: 400 .75rem/1 var(--sans);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+}
+
+.event-cell__tag {
+  margin-right: auto;
+}
+
+main .tag.tag>.tag__logo {
+  display: block;
+  width: auto;
+  height: 1rem;
+  margin: 0;
+}
+
+@include media("<=site-700") {
+  main .tag.tag {
+    font-size: 12px;
+  }
+}
+
+/* ===== event price: one element for every event cell (home, Calendar, Groups), the Calendar look.
+   <span class="ev-cost">, plus .is-free for free events; <small> holds "/ course". Placement belongs to each layout. ===== */
+.event-cost {
+  font: 350 1.5rem/1.1 var(--display);
+  color: var(--ink);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.event-cost.is-free {
+  color: var(--color-pine);
+}
+
+.event-cost small {
+  font: 400 .75rem/1 var(--sans);
+  letter-spacing: 0;
+}
+
+@include media("<=site-700") {
+  .event-cost {
+    font-size: 20px;
+  }
+}
+
+/* the price and the arrow circle travel together in a Groups row; the circle is shown there on phones only */
+.event-cell__end {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+}
+
+@include media("<=site-700") {
+  /* ===== event cell on phones: one frame and one vertical rhythm on home, Calendar and Groups.
+   16px inside the frame and between cells; 8px inside the text (kind, title, description);
+   12px around the text (photo above, chips line below); 40px arrow circle. ===== */
+  .event-cell.event-cell {
+    min-height: 0;
+    padding: 16px;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    transition: background-color .8s ease;
+  }
+
+  .event-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .event-cell--card .event-cell__copy {
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  .event-cell--card .event-cell__foot {
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .event-cell.group-row {
+    gap: 8px 16px;
+  }
+
+  .event-cell__end {
+    gap: 12px;
+  }
+
+  .event-cell .event-go {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@include media(">=site-701", "<=site-1320") {
+  /* narrow three-column cards: a long price ("/ course") must not push the arrow circle out of the frame */
+  .event-cell--card .event-cell__foot {
+    gap: .5rem;
+  }
+
+  .event-cell--card .event-cost small {
+    display: block;
+    text-align: right;
+  }
+}
+
+/* a smaller day number, for rows of a table (orders): the block title size, in a narrower column */
+.event-date.event-date--compact {
+  flex-basis: 4rem;
+  width: 4rem;
+}
+
+.event-date--compact strong {
+  font-size: var(--title-block);
+}
+
+/* the same element as a tag lying on a picture: blog cards ("14 NOV 15:24") */
+.event-date.event-date--badge {
+  flex: none;
+  flex-direction: row;
+  gap: .25rem;
+  align-items: center;
+  width: auto;
+  padding: .5rem;
+  color: var(--color-cream);
+  background: var(--color-olive);
+}
+
+.event-date.event-date--badge strong {
+  font-size: var(--title-minor);
+}
+
+.event-date.event-date--badge span {
+  font-weight: 600;
+}

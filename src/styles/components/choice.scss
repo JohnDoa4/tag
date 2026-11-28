@@ -1,0 +1,80 @@
+@use "abstracts" as *;
+
+/* One of several, as a framed row: radio, name with a note, price.
+   <fieldset class="choice-group"><legend class="choice-group__legend field__label">…</legend>
+     <label class="choice"><input class="choice__radio" type="radio"><span class="choice__body">
+     <span class="choice__title">…</span><span class="choice__note">…</span></span></label></fieldset> */
+.choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.choice-group__legend {
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.choice {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  transition: background-color .3s var(--ease-soft),border-color .3s var(--ease-soft);
+}
+
+.choice:has(.choice__radio:checked) {
+  background: var(--color-sand);
+}
+
+.choice__radio {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+.choice__radio:checked {
+  background: radial-gradient(circle,var(--color-olive) 0 45%,transparent 50%);
+  border-color: var(--color-olive);
+}
+
+.choice__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.choice__title {
+  font: 400 1rem/1.25 var(--sans);
+  color: var(--ink);
+}
+
+.choice__note {
+  font: 400 .875rem/1.25 var(--sans);
+  color: var(--muted);
+}
+
+@media(hover:hover) {
+  .choice:hover {
+    border-color: var(--color-olive);
+  }
+}
+
+@include media("<=site-700") {
+  .choice {
+    padding: 16px;
+  }
+}

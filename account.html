@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My account — Terapi Gibi Akademi</title>
+  <meta name="description" content="Your bookings, courses and orders.">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth');else location.replace('login.html'+location.search+'#required')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if((/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--plain" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header -->
+<main class="page__main" id="main">
+<div data-intro>
+<div class="page-head page-head--bare">
+  <nav class="page-head__nav" aria-label="Breadcrumb"><ol class="crumbs page-head__crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">My account</li></ol></nav>
+</div>
+
+<div class="account" data-account>
+  <h1 class="sr-only">My account</h1>
+  <nav class="account-nav" aria-label="Account sections">
+      <a class="account-nav__link" href="#overview" data-account-tab="overview" aria-current="page"><span>Overview</span></a>
+      <a class="account-nav__link" href="#upcoming" data-account-tab="upcoming"><span>Upcoming</span> <span class="account-nav__count" data-account-count>3</span></a>
+      <a class="account-nav__link" href="#my-courses" data-account-tab="my-courses"><span>My courses</span> <span class="account-nav__count">2</span></a>
+      <a class="account-nav__link" href="#orders" data-account-tab="orders"><span>Orders</span> <span class="account-nav__count">4</span></a>
+      <a class="account-nav__link" href="#profile" data-account-tab="profile"><span>Profile</span></a>
+      <a class="account-nav__link" href="index.html" data-logout><span>Log out</span></a>
+  </nav>
+
+  <div class="account__panels" data-account-body>
+    <section class="account__panel" data-account-panel="overview" aria-label="Overview">
+      <ul class="stats">
+          <li class="stat"><strong class="stat__number" data-account-count>3</strong><div class="stat__body"><p class="eyebrow stat__label">Gatherings coming up</p><a class="arrow-link" href="#upcoming">View <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div></li>
+          <li class="stat"><strong class="stat__number">2</strong><div class="stat__body"><p class="eyebrow stat__label">Courses in progress</p><a class="arrow-link" href="#my-courses">View <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div></li>
+          <li class="stat"><strong class="stat__number">4</strong><div class="stat__body"><p class="eyebrow stat__label">Orders so far</p><a class="arrow-link" href="#orders">View <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div></li>
+      </ul>
+      <div class="account__views has-month">
+        <div class="account__views-head">
+          <h2 class="eyebrow" data-view-only="list">Your next gathering</h2>
+          <div class="account__views-switch" data-views><div class="segmented" role="group" aria-label="Calendar view"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="month" aria-pressed="false">Month</button></div></div>
+        </div>
+        <div class="account__list-view" id="cal-list">
+      <div class="account__block">
+        <article class="booking cell" data-account-next="lamp">
+          <div class="event-date booking__date"><strong>07</strong><b>NOV</b><span>SAT · 15.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-painting.jpg" alt="Participants painting fabric lampshades at a workshop" loading="lazy" width="1024" height="1536"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Workshop</p>
+            <h3 class="booking__title title title--card">An evening in colour</h3>
+            <p class="booking__text">Paint a fabric lampshade together at a shared table.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+          <div class="booking__side"><span class="event-cost is-free">Free</span></div>
+        </article>
+        <article class="booking cell" data-account-next="reading" hidden>
+          <div class="event-date booking__date"><strong>14</strong><b>NOV</b><span>SAT · 18.30</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/book-read-people.jpg" alt="The book Read People Like a Book on a painted table" loading="lazy" width="512" height="686"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Reading group</p>
+            <h3 class="booking__title title title--card">One book, many stories</h3>
+            <p class="booking__text">Read at home, meet around one table and talk about what the book leaves with us.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+          <div class="booking__side"><span class="event-cost">₺450</span></div>
+        </article>
+        <article class="booking cell" data-account-next="training" hidden>
+          <div class="event-date booking__date"><strong>21</strong><b>NOV</b><span>SAT · 14.00</span></div>
+          <div class="booking__photo booking__photo--art"><img class="booking__image cell__image" src="src/images/conversation.png" alt="Two armchairs facing each other" loading="lazy" width="1494" height="626"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Training</p>
+            <h3 class="booking__title title title--card">A closer look at human experience</h3>
+            <p class="booking__text">An introduction to the traces of trauma, with room for questions.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+          <div class="booking__side"><span class="event-cost">₺1,200</span></div>
+        </article>
+        <div class="empty-note" data-account-next-empty hidden><div><p class="empty-note__title title title--minor">Nothing booked right now.</p><p class="empty-note__text">See what is coming up and save yourself a place.</p></div><a class="btn-solid btn-solid--compact" href="calendar.html"><span>See the calendar</span></a></div>
+      </div>
+      <div class="account__block">
+        <h2 class="eyebrow">You may also like</h2>
+        <article class="booking cell">
+          <div class="event-date booking__date"><strong>18</strong><b>NOV</b><span>WED · 19.30</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy" width="1448" height="1086"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Workshop</p>
+            <h3 class="booking__title title title--card">Clay, slowly</h3>
+            <p class="booking__text">An evening at the wheel. No experience needed, just curiosity.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+          <div class="booking__side"><span class="event-cost">₺600</span></div>
+        </article>
+        <article class="booking cell">
+          <div class="event-date booking__date"><strong>14</strong><b>NOV</b><span>SAT · 11.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-setup.jpg" alt="A table set for a morning drawing workshop" loading="lazy" width="1536" height="1024"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Workshop</p>
+            <h3 class="booking__title title title--card">Drawing at the table</h3>
+            <p class="booking__text">A morning of drawing at a shared table. Materials are ready for you.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+          <div class="booking__side"><span class="event-cost is-free">Free</span></div>
+        </article>
+      </div>
+        </div>
+<div id="cal-month" hidden>
+  <div class="month-nav"><button class="round-link" id="month-prev" type="button" aria-label="Previous month" style="transform:scaleX(-1)"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button><h2 class="title title--card" id="month-title">November 2026</h2><button class="round-link" id="month-next" type="button" aria-label="Next month"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div>
+  <div class="month-grid" role="grid" aria-label="November 2026" data-title="November 2026"><div class="month-grid__weekday" role="columnheader">Mon</div><div class="month-grid__weekday" role="columnheader">Tue</div><div class="month-grid__weekday" role="columnheader">Wed</div><div class="month-grid__weekday" role="columnheader">Thu</div><div class="month-grid__weekday" role="columnheader">Fri</div><div class="month-grid__weekday" role="columnheader">Sat</div><div class="month-grid__weekday" role="columnheader">Sun</div><div class="is-off"><span class="month-grid__date">26</span></div><div class="is-off"><span class="month-grid__date">27</span></div><div class="is-off"><span class="month-grid__date">28</span></div><div class="is-off"><span class="month-grid__date">29</span></div><div class="is-off"><span class="month-grid__date">30</span></div><div class="is-off"><span class="month-grid__date">31</span></div><div><span class="month-grid__date">1</span></div><div><span class="month-grid__date">2</span></div><div><span class="month-grid__date">3</span></div><div><span class="month-grid__date">4</span></div><div><span class="month-grid__date">5</span></div><div><span class="month-grid__date">6</span></div><div><span class="month-grid__date">7</span><a class="month-grid__event" href="event.html" data-type="workshop" data-price="free"><b>15.00</b>An evening in colour</a></div><div><span class="month-grid__date">8</span></div><div><span class="month-grid__date">9</span></div><div><span class="month-grid__date">10</span></div><div><span class="month-grid__date">11</span></div><div><span class="month-grid__date">12</span></div><div><span class="month-grid__date">13</span></div><div><span class="month-grid__date">14</span><a class="month-grid__event" href="event.html" data-type="workshop" data-price="free"><b>11.00</b>Drawing at the table</a><a class="month-grid__event" href="event.html" data-type="reading" data-price="paid"><b>18.30</b>One book, many stories</a></div><div><span class="month-grid__date">15</span></div><div><span class="month-grid__date">16</span></div><div><span class="month-grid__date">17</span></div><div><span class="month-grid__date">18</span><a class="month-grid__event" href="event.html" data-type="workshop" data-price="paid"><b>19.30</b>Clay, slowly</a></div><div><span class="month-grid__date">19</span></div><div><span class="month-grid__date">20</span></div><div><span class="month-grid__date">21</span><a class="month-grid__event" href="event.html" data-type="training" data-price="paid"><b>14.00</b>A closer look at human experience</a></div><div><span class="month-grid__date">22</span></div><div><span class="month-grid__date">23</span></div><div><span class="month-grid__date">24</span></div><div><span class="month-grid__date">25</span></div><div><span class="month-grid__date">26</span></div><div><span class="month-grid__date">27</span></div><div><span class="month-grid__date">28</span><a class="month-grid__event" href="event.html" data-type="reading" data-price="free"><b>17.00</b>Short stories, long evenings</a></div><div><span class="month-grid__date">29</span></div><div><span class="month-grid__date">30</span></div><div class="is-off"><span class="month-grid__date">1</span></div><div class="is-off"><span class="month-grid__date">2</span></div><div class="is-off"><span class="month-grid__date">3</span></div><div class="is-off"><span class="month-grid__date">4</span></div><div class="is-off"><span class="month-grid__date">5</span></div><div class="is-off"><span class="month-grid__date">6</span></div></div>
+  <div class="month-grid" role="grid" aria-label="December 2026" data-title="December 2026"><div class="month-grid__weekday" role="columnheader">Mon</div><div class="month-grid__weekday" role="columnheader">Tue</div><div class="month-grid__weekday" role="columnheader">Wed</div><div class="month-grid__weekday" role="columnheader">Thu</div><div class="month-grid__weekday" role="columnheader">Fri</div><div class="month-grid__weekday" role="columnheader">Sat</div><div class="month-grid__weekday" role="columnheader">Sun</div><div class="is-off"><span class="month-grid__date">30</span></div><div><span class="month-grid__date">1</span></div><div><span class="month-grid__date">2</span></div><div><span class="month-grid__date">3</span><a class="month-grid__event" href="course.html" data-type="course" data-price="paid"><b>19.00</b>Reading slowly</a></div><div><span class="month-grid__date">4</span></div><div><span class="month-grid__date">5</span><a class="month-grid__event" href="event.html" data-type="workshop" data-price="paid"><b>15.00</b>Glass and light</a></div><div><span class="month-grid__date">6</span></div><div><span class="month-grid__date">7</span></div><div><span class="month-grid__date">8</span></div><div><span class="month-grid__date">9</span></div><div><span class="month-grid__date">10</span></div><div><span class="month-grid__date">11</span></div><div><span class="month-grid__date">12</span><a class="month-grid__event" href="course.html" data-type="course" data-price="paid"><b>11.00</b>Thinking with our hands</a></div><div><span class="month-grid__date">13</span></div><div><span class="month-grid__date">14</span></div><div><span class="month-grid__date">15</span></div><div><span class="month-grid__date">16</span></div><div><span class="month-grid__date">17</span></div><div><span class="month-grid__date">18</span></div><div><span class="month-grid__date">19</span></div><div><span class="month-grid__date">20</span></div><div><span class="month-grid__date">21</span></div><div><span class="month-grid__date">22</span></div><div><span class="month-grid__date">23</span></div><div><span class="month-grid__date">24</span></div><div><span class="month-grid__date">25</span></div><div><span class="month-grid__date">26</span></div><div><span class="month-grid__date">27</span></div><div><span class="month-grid__date">28</span></div><div><span class="month-grid__date">29</span></div><div><span class="month-grid__date">30</span></div><div><span class="month-grid__date">31</span></div><div class="is-off"><span class="month-grid__date">1</span></div><div class="is-off"><span class="month-grid__date">2</span></div><div class="is-off"><span class="month-grid__date">3</span></div></div>
+  <p class="legend"><span><i style="border-color:var(--accent)"></i>Reading group</span><span><i style="border-color:var(--terra)"></i>Workshop</span><span><i style="border-color:var(--brown)"></i>Training</span><span><i style="border-color:var(--ink)"></i>Course</span></p>
+</div>
+      </div>
+    </section>
+
+    <section class="account__panel" data-account-panel="upcoming" aria-labelledby="upcoming-title" hidden>
+      <h2 class="account__title title title--block" id="upcoming-title">Upcoming</h2>
+      <p class="notice" data-account-notice data-no-i18n hidden></p>
+      <div class="account__list" data-account-upcoming>
+        <article class="booking cell" data-account-booking="lamp">
+          <div class="event-date booking__date"><strong>07</strong><b>NOV</b><span>SAT · 15.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-painting.jpg" alt="Participants painting fabric lampshades at a workshop" loading="lazy" width="1024" height="1536"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Workshop</p>
+            <h3 class="booking__title title title--card">An evening in colour</h3>
+            <p class="booking__text">Paint a fabric lampshade together at a shared table.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a><button class="arrow-link" type="button" data-modal-open="cancel-modal" data-modal-subject="lamp">Cancel my place <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div>
+          </div>
+          <div class="booking__side"><span class="status status--confirmed" data-i18n-ctx="status">Confirmed</span><span class="event-cost is-free">Free</span></div>
+        </article>
+        <article class="booking cell" data-account-booking="reading">
+          <div class="event-date booking__date"><strong>14</strong><b>NOV</b><span>SAT · 18.30</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/book-read-people.jpg" alt="The book Read People Like a Book on a painted table" loading="lazy" width="512" height="686"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Reading group</p>
+            <h3 class="booking__title title title--card">One book, many stories</h3>
+            <p class="booking__text">Read at home, meet around one table and talk about what the book leaves with us.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a><button class="arrow-link" type="button" data-modal-open="cancel-modal" data-modal-subject="reading">Cancel my place <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div>
+          </div>
+          <div class="booking__side"><span class="status status--paid" data-i18n-ctx="status">Paid</span><span class="event-cost">₺450</span></div>
+        </article>
+        <article class="booking cell" data-account-booking="training">
+          <div class="event-date booking__date"><strong>21</strong><b>NOV</b><span>SAT · 14.00</span></div>
+          <div class="booking__photo booking__photo--art"><img class="booking__image cell__image" src="src/images/conversation.png" alt="Two armchairs facing each other" loading="lazy" width="1494" height="626"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Training</p>
+            <h3 class="booking__title title title--card">A closer look at human experience</h3>
+            <p class="booking__text">An introduction to the traces of trauma, with room for questions.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a><button class="arrow-link" type="button" data-modal-open="cancel-modal" data-modal-subject="training">Cancel my place <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div>
+          </div>
+          <div class="booking__side"><span class="status status--waiting" data-i18n-ctx="status">Awaiting payment</span><span class="event-cost">₺1,200</span><button class="arrow-link" type="button" data-modal-open="payment-modal" data-modal-subject="TGA-1044">Pay now <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div>
+        </article>
+        <p class="account__hint">Each gathering page says until when you can cancel. Cancelling a paid place sends the payment back to your card.</p>
+      </div>
+      <div class="account__list" data-account-upcoming-empty hidden>
+        <div class="empty-note"><div><p class="empty-note__title title title--minor">You have no gatherings coming up.</p><p class="empty-note__text">When you reserve a place, it appears here.</p></div><a class="btn-solid btn-solid--compact" href="calendar.html"><span>See the calendar</span></a></div>
+        <div class="account__block">
+          <h3 class="eyebrow">Completed gatherings</h3>
+        <article class="booking cell">
+          <div class="event-date booking__date"><strong>24</strong><b>OCT</b><span>SAT · 11.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-table-v1.jpg" alt="People painting lampshades around a shared workshop table" loading="lazy" width="1800" height="1200"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Workshop</p>
+            <h3 class="booking__title title title--card">Pages and collage</h3>
+            <p class="booking__text">A long afternoon of collage and free writing, with materials on the table.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+        </article>
+        <article class="booking cell">
+          <div class="event-date booking__date"><strong>17</strong><b>OCT</b><span>SAT · 17.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-reading-group.jpg" alt="Members of the Akademi reading club with their books" loading="lazy" width="1672" height="941"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Reading group</p>
+            <h3 class="booking__title title title--card">Short stories, long evenings</h3>
+            <p class="booking__text">Three short stories, one table, and as much tea as we need.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+        </article>
+        <article class="booking cell">
+          <div class="event-date booking__date"><strong>03</strong><b>OCT</b><span>SAT · 15.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/workshop.jpg" alt="Hands assembling a mosaic lamp" loading="lazy" width="1448" height="1086"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Workshop</p>
+            <h3 class="booking__title title title--card">Glass and light</h3>
+            <p class="booking__text">Build a small mosaic lamp from coloured glass.</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="event.html"><span>View details</span></a></div>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="account__panel" data-account-panel="my-courses" aria-labelledby="courses-title" hidden>
+      <h2 class="account__title title title--block" id="courses-title">My courses</h2>
+      <div class="account__list">
+        <article class="booking cell">
+          <div class="event-date booking__date"><strong>07</strong><b>NOV</b><span>SAT · 17.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/books.jpg" alt="An engraved open book with a leafy branch" loading="lazy" width="1200" height="900"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Reading course</p>
+            <h3 class="booking__title title title--card">Reading slowly</h3>
+            <div class="progress" aria-hidden="true"><i class="progress__step is-done"></i><i class="progress__step"></i><i class="progress__step"></i><i class="progress__step"></i><i class="progress__step"></i><i class="progress__step"></i></div>
+            <p class="booking__text">1 of 6 meetings done · Next: Saturday, 7 November, 17.00</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="course.html"><span>Open the course</span></a></div>
+          </div>
+        </article>
+        <article class="booking cell">
+          <div class="event-date booking__date"><strong>12</strong><b>DEC</b><span>SAT · 11.00</span></div>
+          <div class="booking__photo"><img class="booking__image cell__image" src="src/images/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy" width="1448" height="1086"></div>
+          <div class="booking__body">
+            <p class="card-kind booking__kind">Ceramics course</p>
+            <h3 class="booking__title title title--card">Thinking with our hands</h3>
+            <div class="progress" aria-hidden="true"><i class="progress__step is-done"></i><i class="progress__step"></i><i class="progress__step"></i><i class="progress__step"></i></div>
+            <p class="booking__text">1 of 4 meetings done · Next: Saturday, 12 December, 11.00</p>
+            <div class="action-row booking__actions"><a class="btn-solid btn-solid--outline btn-solid--compact" href="course.html"><span>Open the course</span></a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="account__panel" data-account-panel="orders" aria-labelledby="orders-title" hidden>
+      <h2 class="account__title title title--block" id="orders-title">Orders</h2>
+      <table class="orders">
+        <thead class="orders__head"><tr><th class="orders__label" scope="col">Date</th><th class="orders__label" scope="col">Item</th><th class="orders__label" scope="col">Status</th><th class="orders__label" scope="col">Total</th><th class="orders__label" scope="col"><span class="sr-only">Receipt</span></th></tr></thead>
+        <tbody>
+          <tr class="orders__row">
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>02</strong><b>NOV</b><span>MON · 09.40</span></div></td>
+            <td class="orders__cell orders__cell--item"><h3 class="title title--card">A closer look at human experience · place</h3><p class="orders__number">Order TGA-1044</p></td>
+            <td class="orders__cell orders__cell--status"><span class="status status--waiting" data-i18n-ctx="status" data-account-active="training">Awaiting payment</span><span class="status" data-i18n-ctx="status" data-account-gone="training" hidden>Cancelled</span></td>
+            <td class="orders__cell orders__cell--total"><span class="event-cost">₺1,200</span></td>
+            <td class="orders__cell orders__cell--receipt"><button class="arrow-link" type="button" data-modal-open="payment-modal" data-modal-subject="TGA-1044" data-account-active="training">Pay now <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></td>
+          </tr>
+          <tr class="orders__row">
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>28</strong><b>OCT</b><span>WED · 18.05</span></div></td>
+            <td class="orders__cell orders__cell--item"><h3 class="title title--card">Thinking with our hands · course</h3><p class="orders__number">Order TGA-1043</p></td>
+            <td class="orders__cell orders__cell--status"><span class="status status--paid" data-i18n-ctx="status">Paid</span></td>
+            <td class="orders__cell orders__cell--total"><span class="event-cost">₺3,200</span></td>
+            <td class="orders__cell orders__cell--receipt"><button class="arrow-link" type="button" data-modal-open="receipt-modal" data-modal-subject="TGA-1043">Receipt <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></td>
+          </tr>
+          <tr class="orders__row">
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>26</strong><b>OCT</b><span>MON · 12.20</span></div></td>
+            <td class="orders__cell orders__cell--item"><h3 class="title title--card">Reading slowly · course</h3><p class="orders__number">Order TGA-1042</p></td>
+            <td class="orders__cell orders__cell--status"><span class="status status--paid" data-i18n-ctx="status">Paid</span></td>
+            <td class="orders__cell orders__cell--total"><span class="event-cost">₺2,400</span></td>
+            <td class="orders__cell orders__cell--receipt"><button class="arrow-link" type="button" data-modal-open="receipt-modal" data-modal-subject="TGA-1042">Receipt <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></td>
+          </tr>
+          <tr class="orders__row">
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>20</strong><b>OCT</b><span>TUE · 21.15</span></div></td>
+            <td class="orders__cell orders__cell--item"><h3 class="title title--card">One book, many stories · place</h3><p class="orders__number">Order TGA-1041</p></td>
+            <td class="orders__cell orders__cell--status"><span class="status status--paid" data-i18n-ctx="status">Paid</span></td>
+            <td class="orders__cell orders__cell--total"><span class="event-cost">₺450</span></td>
+            <td class="orders__cell orders__cell--receipt"><button class="arrow-link" type="button" data-modal-open="receipt-modal" data-modal-subject="TGA-1041">Receipt <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="account__panel account__panel--profile" data-account-panel="profile" aria-labelledby="profile-title" hidden>
+      <div class="profile__section">
+        <h2 class="account__title title title--block" id="profile-title">Profile</h2>
+        <form class="profile__form" data-account-form="profile" novalidate>
+          <p class="notice" data-form-notice data-no-i18n hidden></p>
+          <div class="field-grid">
+            <div class="field"><label class="field__label" for="profile-name">Name</label><div class="field__control"><input class="field__input" id="profile-name" name="name" type="text" autocomplete="name"></div></div>
+            <div class="field"><label class="field__label" for="profile-email">Email</label><div class="field__control"><input class="field__input" id="profile-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div></div>
+            <div class="field"><label class="field__label" for="profile-dob">Date of birth</label><div class="field__control"><input class="field__input" id="profile-dob" name="dob" type="date" autocomplete="bday"></div></div>
+            <div class="field"><label class="field__label" for="profile-lang">Language</label><div class="field__control field__control--select"><select class="field__input" id="profile-lang" name="lang" data-no-i18n><option>English</option><option>Türkçe</option></select></div></div>
+          </div>
+          <label class="check"><input class="check__box" type="checkbox" name="news"><span class="check__text">Send me news and event announcements from the Akademi.</span></label>
+          <button class="btn-solid btn-solid--compact btn-solid--wide-phone" type="submit"><span>Save changes</span></button>
+        </form>
+      </div>
+      <div class="profile__section">
+        <h3 class="title title--card">Password</h3>
+        <form class="profile__form" data-account-form="password" novalidate>
+          <p class="notice" data-form-notice data-no-i18n hidden></p>
+          <div class="field-grid">
+            <div class="field"><label class="field__label" for="password-current">Current password</label><div class="field__control"><input class="field__input" id="password-current" name="current" type="password" autocomplete="current-password"><button class="field__toggle" type="button" aria-pressed="false" data-password-toggle>Show</button></div></div>
+          </div>
+          <div class="field-grid">
+            <div class="field"><label class="field__label" for="password-next">New password</label><div class="field__control"><input class="field__input" id="password-next" name="next" type="password" autocomplete="new-password" aria-describedby="password-hint"><button class="field__toggle" type="button" aria-pressed="false" data-password-toggle>Show</button></div><p class="field__hint" id="password-hint">At least 8 characters.</p></div>
+            <div class="field"><label class="field__label" for="password-confirm">Repeat it</label><div class="field__control"><input class="field__input" id="password-confirm" name="confirm" type="password" autocomplete="new-password"><button class="field__toggle" type="button" aria-pressed="false" data-password-toggle>Show</button></div></div>
+          </div>
+          <button class="btn-solid btn-solid--outline btn-solid--compact btn-solid--wide-phone" type="submit"><span>Update password</span></button>
+        </form>
+      </div>
+      <div class="profile__section">
+        <h3 class="title title--card">Your data</h3>
+        <p class="profile__text">You can ask us to delete your account at any time. Orders we must keep for accounting are kept as the law requires. Read the <a class="check__link" href="legal.html#privacy">Privacy notice</a>.</p>
+        <button class="profile__delete" type="button" data-modal-open="delete-modal">Delete my account</button>
+      </div>
+    </section>
+  </div>
+</div>
+</div>
+
+<dialog class="modal" id="cancel-modal" aria-labelledby="cancel-title" data-modal>
+  <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
+  <h2 class="modal__title title title--block" id="cancel-title">Cancel your place?</h2>
+    <div class="modal__part" data-modal-part="lamp" hidden><p class="modal__text">An evening in colour, Saturday, 7 November, 15.00.</p><p class="modal__note">You can cancel up to 24 hours before the start.</p></div>
+    <div class="modal__part" data-modal-part="reading" hidden><p class="modal__text">One book, many stories, Saturday, 14 November, 18.30.</p><p class="modal__note">You can cancel up to 24 hours before the start. The payment goes back to your card.</p></div>
+    <div class="modal__part" data-modal-part="training" hidden><p class="modal__text">A closer look at human experience, Saturday, 21 November, 14.00.</p><p class="modal__note">You can cancel up to 24 hours before the start. Nothing has been charged yet.</p></div>
+  <div class="action-row modal__actions"><button class="btn-solid btn-solid--compact" type="button" data-modal-close><span>Keep my place</span></button><button class="btn-solid btn-solid--outline btn-solid--compact" type="button" data-account-cancel><span>Cancel my place</span></button></div>
+</dialog>
+
+<dialog class="modal" id="receipt-modal" aria-label="Receipt" data-modal>
+  <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
+    <div class="modal__part" data-modal-part="TGA-1043" hidden>
+      <h2 class="modal__title title title--block">Receipt TGA-1043</h2>
+      <p class="receipt__line"><span>Thinking with our hands · course, 4 meetings</span><span class="event-cost">₺3,200</span></p>
+      <p class="receipt__sum"><span class="title title--minor">Total</span><span class="title title--card">₺3,200</span></p>
+    </div>
+    <div class="modal__part" data-modal-part="TGA-1042" hidden>
+      <h2 class="modal__title title title--block">Receipt TGA-1042</h2>
+      <p class="receipt__line"><span>Reading slowly · course, 6 meetings</span><span class="event-cost">₺2,400</span></p>
+      <p class="receipt__sum"><span class="title title--minor">Total</span><span class="title title--card">₺2,400</span></p>
+    </div>
+    <div class="modal__part" data-modal-part="TGA-1041" hidden>
+      <h2 class="modal__title title title--block">Receipt TGA-1041</h2>
+      <p class="receipt__line"><span>One book, many stories · place</span><span class="event-cost">₺450</span></p>
+      <p class="receipt__sum"><span class="title title--minor">Total</span><span class="title title--card">₺450</span></p>
+    </div>
+  <p class="modal__note">A copy was sent to <span data-account-email data-no-i18n>name@example.com</span></p>
+  <div class="action-row modal__actions"><button class="btn-solid btn-solid--compact" type="button" data-modal-close><span>Close</span></button></div>
+</dialog>
+
+<dialog class="modal" id="payment-modal" aria-label="Payment" data-modal>
+  <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
+    <div class="modal__part" data-modal-part="TGA-1044" hidden>
+      <h2 class="modal__title title title--block">Payment TGA-1044</h2>
+      <p class="receipt__line"><span>A closer look at human experience · place</span><span class="event-cost">₺1,200</span></p>
+      <p class="receipt__sum"><span class="title title--minor">Total</span><span class="title title--card">₺1,200</span></p>
+    </div>
+  <p class="modal__note">This order is awaiting payment.</p>
+  <div class="action-row modal__actions"><a class="btn-solid btn-solid--compact" href="checkout.html"><span>Go to payment</span></a><button class="btn-solid btn-solid--outline btn-solid--compact" type="button" data-modal-close><span>Close</span></button></div>
+</dialog>
+
+<dialog class="modal" id="delete-modal" aria-labelledby="delete-title" data-modal>
+  <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
+  <h2 class="modal__title title title--block" id="delete-title">Delete your account?</h2>
+  <p class="modal__text">We will remove your profile and your bookings. This cannot be undone.</p>
+  <div class="action-row modal__actions"><button class="btn-solid btn-solid--compact" type="button" data-modal-close><span>Keep my account</span></button><button class="btn-solid btn-solid--outline btn-solid--danger btn-solid--compact" type="button" data-account-delete><span>Delete my account</span></button></div>
+</dialog>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

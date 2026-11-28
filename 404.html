@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Page not found — Terapi Gibi Akademi</title>
+  <meta name="description" content="This page can’t be found.">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--photo" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header -->
+<main class="page__main" id="main">
+<section class="not-found" aria-labelledby="not-found-title" data-intro data-i18n-ctx="nf">
+  <img class="not-found__art" src="src/images/hero-404.jpg" alt="" width="1600" height="1067" fetchpriority="high" data-intro-photo>
+  <div class="not-found__body">
+    <p class="not-found__code">404</p>
+    <h1 class="not-found__title title title--page" id="not-found-title">This page <em class="title__accent">wandered off.</em></h1>
+    <p class="not-found__text">Let’s take you back to the table.</p>
+    <div class="action-row action-row--center not-found__actions"><a class="btn-solid btn-solid--compact" href="index.html"><span>Back to home</span></a><a class="arrow-link" href="calendar.html">See the calendar <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+  </div>
+</section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

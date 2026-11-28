@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Read with us — Terapi Gibi Akademi</title>
+  <meta name="description" content="Personal picks from the Akademi: what we are reading, watching and turning over between gatherings.">
+  <link rel="preload" as="image" href="src/images/hero-read.jpg" fetchpriority="high">
+  <link rel="icon" type="image/png" href="src/images/favicon.png">
+  <link rel="stylesheet" href="src/styles/main.scss">
+  <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
+  <script type="module" src="src/scripts/main.js"></script>
+  <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
+  (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
+</head>
+<body class="page page--inner page--photo" id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- @include header current="read.html" -->
+<main id="main">
+<section class="hero hero--inner hero--read hero--fold" aria-labelledby="read-title" data-hero>
+  <div class="hero__art">
+    <div class="hero__bg" role="img" aria-label="Old books with round glasses and a glass of tea on a blanket in a garden at sunset"></div>
+    <div class="hero__flare" aria-hidden="true"></div>
+  </div>
+  <ol class="crumbs hero__crumbs" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Read with us</li></ol>
+  <div class="hero__copy"><p class="eyebrow">Read with us</p><h1 class="title title--page title--photo" id="read-title">Read, watch, think <br><em class="title__accent">a little further.</em></h1></div>
+</section>
+
+<div class="filterbar" data-filter-for="#picks" data-note="#picks-note" data-noun="pick" data-nouns="picks" data-shelf-filter>
+  <span class="filterbar__label" id="browse-label">Browse</span>
+  <div class="filterbar__chips" role="group" aria-labelledby="browse-label"><button class="filter-chip" type="button" data-k="cat" data-v="all" aria-pressed="true">All</button><button class="filter-chip" type="button" data-k="cat" data-v="book" aria-pressed="false">Books</button><button class="filter-chip" type="button" data-k="cat" data-v="film" aria-pressed="false">Films</button><button class="filter-chip" type="button" data-k="cat" data-v="idea" aria-pressed="false">Ideas</button><button class="filter-chip" type="button" data-k="cat" data-v="podcast" aria-pressed="false">Podcasts</button><button class="filter-chip" type="button" data-k="cat" data-v="music" aria-pressed="false">Music</button><button class="filter-chip" type="button" data-k="cat" data-v="youtube" aria-pressed="false">YouTube</button></div>
+</div>
+<p class="sr-only" id="picks-note" role="status" aria-live="polite"></p>
+
+<section class="sec-block shelf-section" aria-label="Recommendations">
+  <ul class="shelf" id="picks" data-shelf>
+    <li class="shelf-card reveal" data-cat="book" style="--d:0" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-09.jpg" alt="The cover of Read People Like a Book on a painted table" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Book</p><h2 class="title title--card">The Stranger</h2><p class="shelf-card__by">Albert Camus</p><p class="shelf-card__note">A book recommendation, opening up questions about belonging, alienation and the search for meaning.</p></div></li>
+    <li class="shelf-card reveal" data-cat="book" style="--d:1" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-08.jpg" alt="The cover of Thinking, Fast and Slow with a pencil" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Book</p><h2 class="title title--card">Short stories, long evenings</h2><p class="shelf-card__by">Derya Şahin</p><p class="shelf-card__note">Three short stories, one table, and as much tea as we need.</p></div></li>
+    <li class="shelf-card reveal" data-cat="film" style="--d:2" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-07.jpg" alt="A poster for In the Mood for Love: two figures against a red sky" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Films</p><h2 class="title title--card">Short stories, long evenings</h2><p class="shelf-card__by">Derya Şahin</p><p class="shelf-card__note">Three short stories, one table, and as much tea as we need.</p></div></li>
+    <li class="shelf-card reveal" data-cat="podcast" style="--d:0" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-04.jpg" alt="Dry seed heads in evening light" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Podcasts</p><h2 class="title title--card">Short stories, long evenings</h2><p class="shelf-card__by">Derya Şahin</p><p class="shelf-card__note">Three short stories, one table, and as much tea as we need.</p></div></li>
+    <li class="shelf-card reveal" data-cat="film" style="--d:1" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-05.jpg" alt="A poster for True Romance: pink hills, a car and two pairs of sunglasses" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Films</p><h2 class="title title--card">Short stories, long evenings</h2><p class="shelf-card__by">Derya Şahin</p><p class="shelf-card__note">Three short stories, one table, and as much tea as we need.</p></div></li>
+    <li class="shelf-card reveal" data-cat="idea" style="--d:2" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-06.jpg" alt="Round boxes of coloured bead soaps on a table" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Ideas</p><h2 class="title title--card">Short stories, long evenings</h2><p class="shelf-card__by">Derya Şahin</p><p class="shelf-card__note">Three short stories, one table, and as much tea as we need.</p></div></li>
+    <li class="shelf-card reveal" data-cat="youtube" style="--d:0" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-03.jpg" alt="Crocheted gingerbread-house coasters beside a mug of tea" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">YouTube</p><h2 class="title title--card">Slow making at the table</h2><p class="shelf-card__by">Elif Yılmaz</p><p class="shelf-card__note">A quiet video to follow along with, hook and yarn in hand.</p></div></li>
+    <li class="shelf-card reveal" data-cat="music" style="--d:1" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-02.jpg" alt="A fern leaf with a golden edge" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Music</p><h2 class="title title--card">Songs for slow mornings</h2><p class="shelf-card__by">Aylin Demir</p><p class="shelf-card__note">A short playlist to keep you company while you write, or simply sit.</p></div></li>
+    <li class="shelf-card reveal" data-cat="podcast" style="--d:2" data-reveal><div class="shelf-card__photo" data-photo-fit><img src="src/images/read-01.jpg" alt="A pale flower petal in soft light" width="512" height="640" loading="lazy" decoding="async"></div><div class="shelf-card__copy"><p class="card-kind shelf-card__kind">Podcasts</p><h2 class="title title--card">Short stories, long evenings</h2><p class="shelf-card__by">Derya Şahin</p><p class="shelf-card__note">Three short stories, one table, and as much tea as we need.</p></div></li>
+  </ul>
+  <p class="shelf__empty">Nothing here for these filters yet. Try another one.</p>
+</section>
+
+<section class="section newsletter-section" id="newsletter"><div class="wrap newsletter"><div><p class="eyebrow">Letters from the Akademi</p><h2 class="title title--medium">A note before<br>our <em class="title__accent">next gathering.</em></h2><p>New courses, a book we’re reading, and a place saved at the table.</p></div><form class="newsletter__form" data-demo="Thank you. Please check your inbox to confirm."><label for="nl-email">Your email address</label><div class="newsletter__email"><input class="newsletter__input" id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required><button type="submit" aria-label="Join the newsletter"><img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></div><label class="checkbox"><input type="checkbox" required><span>I would like to receive news and event announcements from the Akademi.</span></label><p class="newsletter__status" role="status" data-form-status></p></form></div></section>
+</main>
+
+<!-- @include footer -->
+</body>
+</html>

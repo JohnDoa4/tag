@@ -1,0 +1,193 @@
+@use "abstracts" as *;
+
+/* Confirmation page: a card with what has just been done, in the middle of a photo that fills the screen.
+   One template for a booked course or event, a shop order and any similar message. */
+.confirm {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(calc(var(--header-h) + 1.5rem),1fr) auto minmax(1.5rem,1fr);
+  grid-template-columns: minmax(0,1fr);
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-inline: var(--gutter);
+  margin-top: calc(var(--header-h) * -1);
+  isolation: isolate;
+}
+
+.confirm__art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.confirm__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.confirm__card {
+  display: flex;
+  flex-direction: column;
+  grid-row: 2;
+  gap: 1.5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 40rem;
+  padding: 2.5rem 5rem;
+  text-align: center;
+  background: var(--color-cream);
+}
+
+.confirm__card[hidden] {
+  display: none;
+}
+
+.confirm__eyebrow {
+  margin: 0;
+  margin-bottom: calc(var(--label-space) - 1.5rem);
+  color: var(--muted);
+}
+
+.confirm .confirm__title {
+  margin: 0;
+  color: var(--color-olive);
+}
+
+.confirm__lead {
+  margin: 0;
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+/* the ticket (css/event.css) as a receipt: light paper, any number of items, then the sum */
+.ticket--receipt {
+  width: 100%;
+  font-size: .875rem;
+  text-align: left;
+}
+
+.ticket--receipt .ticket__top,
+.ticket--receipt .ticket__bottom {
+  align-items: stretch;
+  text-align: left;
+  background: var(--color-ivory);
+  border-color: var(--color-sage-300);
+}
+
+.ticket--receipt .ticket__bottom {
+  gap: .75rem;
+}
+
+.ticket--receipt .ticket__perforation {
+  background-color: var(--color-ivory);
+}
+
+.ticket--receipt .ticket__perforation::before,
+.ticket--receipt .ticket__perforation::after {
+  border-color: var(--color-sage-300);
+}
+
+.ticket__item {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ticket__item+.ticket__item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.ticket__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket__kind {
+  color: var(--color-moss-grey);
+}
+
+.ticket--receipt .ticket__facts {
+  gap: 1rem;
+}
+
+.ticket--receipt .ticket__bottom .ticket__facts {
+  gap: .75rem;
+}
+
+.ticket--receipt .ticket__fact {
+  align-items: baseline;
+  height: auto;
+}
+
+.ticket--receipt .ticket__value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ticket--receipt .ticket__value--sum {
+  font: 350 1.5rem/1.1 var(--display);
+  letter-spacing: -.02em;
+}
+
+/* load intro, the same timings as on the other pages (js/modules/hero.js) */
+html.is-intro .confirm__photo,
+html.is-intro .confirm__card {
+  opacity: 0;
+}
+
+html.is-intro-running .confirm__photo {
+  animation: intro-zoom .8s var(--ease-out-quint) backwards;
+}
+
+html.is-intro-running .confirm__card {
+  animation: intro-drop .8s .9s var(--ease-soft) backwards;
+}
+
+@include media("<=site-700") {
+  .confirm {
+    grid-template-rows: minmax(calc(var(--header-h) + 24px),1fr) auto minmax(24px,1fr);
+    padding-inline: var(--page-side-phone);
+  }
+
+  .confirm__card {
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .confirm__lead {
+    font-size: 14px;
+  }
+
+  .ticket--receipt {
+    font-size: 14px;
+  }
+
+  /* long values wrap on a narrow screen */
+  .ticket--receipt .ticket__value {
+    line-height: 1.3;
+  }
+
+  .ticket--receipt .ticket__top,
+  .ticket--receipt .ticket__bottom {
+    padding: 16px;
+  }
+
+  .ticket--receipt .ticket__value--sum {
+    font-size: 20px;
+  }
+}
+
+@include media("<=site-700") {
+  /* the card has 16px between its parts here, the same as the label space */
+  .confirm__eyebrow {
+    margin-bottom: 0;
+  }
+}

@@ -1,0 +1,174 @@
+@use "abstracts" as *;
+
+/* Sections and section titles */
+
+.text-large {
+  max-width: 36em;
+  margin: 1.625rem 0 1.125rem;
+}
+
+.section__heading {
+  display: flex;
+  gap: 1.875rem;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: var(--head-space);
+}
+
+.section--tinted {
+  background: var(--tint);
+}
+
+@include media("<=site-700") {
+  .text-large {
+    margin: 16px 0 0;
+  }
+
+  .section__heading {
+    display: block;
+  }
+
+  .section__heading>.section__copy--short {
+    margin-top: 8px;
+  }
+
+  .section__heading>.arrow-link {
+    margin-top: 12px;
+  }
+}
+
+/* 16: list descriptions */
+.section__copy--short {
+  max-width: 26rem;
+}
+
+@include media("<=site-700") {
+  .section__copy--short {
+    max-width: none;
+  }
+}
+
+/* one style for all section lead texts: 16px, #1F3026 (web and mobile) */
+.section__heading>.section__copy--short,
+.section__copy--short,
+.text-large {
+  font-size: 1rem !important;
+  line-height: 1.7 !important;
+  color: var(--color-ink);
+}
+
+@include media("<=site-700") {
+  .section__heading>.section__copy--short,
+  .section__copy--short,
+  .text-large {
+    font-size: 16px !important;
+  }
+}
+
+/* Section lead texts: 18px semibold */
+.section__copy--short {
+  font-size: 18px !important;
+  font-weight: 600;
+}
+
+/* shared: section title (small label above a large heading), section block, columns with a line on top */
+.block-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--label-space);
+  color: var(--ink);
+}
+
+.block-head .eyebrow {
+  margin: 0;
+}
+
+.page .block-head h2 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.sec-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--head-space);
+  max-width: 112.5rem;
+  padding: var(--section-space) var(--page-side);
+  margin-inline: auto;
+}
+
+.sec-block--team {
+  padding: var(--section-space) var(--gutter);
+}
+
+@include media("<=site-1100") {
+  .sec-block,
+  .sec-block--team {
+    padding-inline: var(--gutter);
+  }
+}
+
+@include media("<=site-700") {
+  .sec-block {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
+  .sec-block--team {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+}
+
+/* centred opening block: large green title and one lead paragraph */
+.lead-block {
+  max-width: 112.5rem;
+  padding: var(--section-space) 10rem;
+  margin-inline: auto;
+}
+
+/* the block below brings its own space */
+.lead-block--tight {
+  padding-bottom: 0;
+}
+
+.block-head--center {
+  align-items: center;
+  text-align: center;
+}
+
+.page .block-head--center h2 {
+  color: var(--color-olive);
+  text-wrap: balance;
+}
+
+.block-head--center>p {
+  margin: 0;
+  font: 400 1.25rem/1.5 var(--sans);
+  color: var(--color-moss-grey);
+  text-wrap: pretty;
+}
+
+@include media("<=site-1100") {
+  .lead-block {
+    padding-inline: var(--gutter);
+  }
+
+  .block-head--center>p {
+    font-size: 1.0625rem;
+  }
+}
+
+@include media("<=site-700") {
+  .lead-block {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
+  .block-head--center>p {
+    font-size: 14px;
+  }
+}
+
+@include media("<=site-700") {
+  .lead-block--tight {
+    padding-bottom: 0;
+  }
+}

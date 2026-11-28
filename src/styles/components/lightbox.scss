@@ -1,0 +1,194 @@
+@use "abstracts" as *;
+
+/* Dialogs and photo viewer */
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog {
+  width: calc(100% - 2.25rem);
+  max-width: 37.5rem;
+  padding: 3.125rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+dialog::backdrop {
+  background: var(--color-grey-dark-15251dc9);
+  backdrop-filter: blur(0.3125rem);
+}
+
+@include media("<=site-700") {
+  dialog {
+    padding: 2.1875rem 1.5625rem;
+  }
+}
+
+/* Photo viewer: soft pastel backdrop, close button top left. */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: rgb(222 233 216 / 95%);
+  border: 0;
+}
+
+#lightbox::backdrop {
+  background: transparent;
+}
+
+.lightbox__figure {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem 4vw 3.5rem;
+  margin: 0;
+}
+
+.lightbox__figure img {
+  width: auto;
+  max-width: 92vw;
+  height: auto;
+  max-height: calc(100vh - 8.5rem);
+  object-fit: contain;
+  box-shadow: 0 1.5rem 4rem rgb(33 59 45 / 18%);
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+}
+
+@media(hover:hover) {
+  .lightbox__close:hover {
+    color: var(--paper);
+    background: var(--ink);
+  }
+}
+
+body:has(#lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox__figure figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 1.25rem;
+  left: 0;
+  font: 400 1.25rem/1.2 var(--display);
+  font-weight: 350;
+  text-align: center;
+  letter-spacing: -.02em;
+}
+
+@include media("<=site-700") {
+  .lightbox__figure figcaption {
+    font-weight: 370;
+  }
+}
+
+/* photo viewer: previous / next, vertically centred on both sides */
+.lightbox__nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  cursor: pointer;
+  border-color: var(--ink);
+  transform: translateY(-50%);
+}
+
+.lightbox__nav--prev {
+  left: 1.5rem;
+}
+
+.lightbox__nav--next {
+  right: 1.5rem;
+}
+
+.lightbox__nav--prev img.arrow {
+  transform: scaleX(-1);
+}
+
+@include media("<=site-700") {
+  .lightbox__nav {
+    top: auto;
+    bottom: .75rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    transform: none;
+  }
+
+  .lightbox__nav--prev {
+    left: 1rem;
+  }
+
+  .lightbox__nav--next {
+    right: 1rem;
+  }
+}
+
+/* ===== photo viewer: the photo takes all the room left by the close button, the arrows and the caption =====
+   --ratio (width / height) is set by home-v4.has-js; the photo is as large as fits in that room, in its own proportions. */
+#lightbox .lightbox__figure {
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  padding: 5rem 6rem 4.5rem;
+}
+
+#lightbox .lightbox__figure img {
+  --room-w: calc(100vw - 12rem);
+  --room-h: calc(100dvh - 9.5rem);
+
+  width: min(var(--room-w),calc(var(--room-h) * var(--ratio,1.5)));
+  max-width: none;
+  height: auto;
+  max-height: none;
+  aspect-ratio: var(--ratio,1.5);
+}
+
+@include media("<=site-700") {
+  /* phones: the arrows sit at the bottom, beside the caption, so the photo can use almost the full width */
+  #lightbox .lightbox__figure {
+    padding: 5rem 1rem 4.5rem;
+  }
+
+  #lightbox .lightbox__figure img {
+    --room-w: calc(100vw - 2rem);
+  }
+
+  #lightbox .lightbox__figure figcaption {
+    right: 4.25rem;
+    left: 4.25rem;
+  }
+}
+
+/* second line of a viewer caption: the role under the name */
+.lightbox__figure figcaption small {
+  display: block;
+  margin-top: .25rem;
+  font: 400 .875rem/1.4 var(--sans);
+  color: var(--color-moss-grey);
+  letter-spacing: 0;
+}

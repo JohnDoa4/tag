@@ -1,0 +1,215 @@
+@use "abstracts" as *;
+
+/* Buttons and links */
+
+@media(hover:hover) {
+  .text-link:hover {
+    color: var(--color-terracotta);
+  }
+
+  .round-link:hover {
+    color: white;
+    background: var(--accent);
+  }
+}
+
+.round-link .arrow {
+  margin: 0;
+  vertical-align: middle;
+}
+
+.round-link {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  font-size: 1.4375rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.round-link img.arrow {
+  display: block !important;
+  margin: 0 !important;
+  vertical-align: middle;
+}
+
+/* page buttons and text links: 13px (web and mobile; dialog "Got it" unchanged) */
+.text-link {
+  display: inline-block;
+  padding: 0 0 0.1875rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+}
+
+@include media("<=site-700") {
+  .text-link {
+    font-size: 13px;
+  }
+}
+
+@media(hover:hover) {
+  /* arrows: white arrow on the green fill on hover (event links and the photo viewer) */
+  .round-link:hover img.arrow {
+    filter: brightness(0) invert(1) !important;
+  }
+}
+
+.arrow-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: .5rem;
+  align-items: center;
+
+  /* also fits a button that opens a window */
+  padding: 0 0 .1875rem;
+  font: 400 .875rem/1.125rem var(--sans);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--color-moss-grey);
+}
+
+.arrow-link[hidden] {
+  display: none;
+}
+
+.arrow-link img.arrow {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+}
+
+@media(hover:hover) {
+  .arrow-link:hover {
+    color: var(--color-terracotta);
+  }
+}
+
+@include media("<=site-700") {
+  .arrow-link {
+    font-size: 13px;
+  }
+}
+
+/* solid green button, one element for the site: <a class="btn-solid"><span>Label</span></a> */
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  font: 400 .75rem/1 var(--display);
+  color: var(--color-white);
+  text-transform: uppercase;
+  background: var(--color-olive);
+  border: 1px solid var(--color-olive);
+  transition: background-color .3s ease;
+}
+
+.btn-solid span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
+
+@media(hover:hover) {
+  .btn-solid:hover {
+    color: var(--color-white);
+    background: var(--color-pine);
+  }
+}
+
+/* round "back" button, on photo pages and on plain ones */
+.back-button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  background: var(--color-cream);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color .5s ease,border-color .5s ease;
+}
+
+.back-button img.arrow {
+  margin: 0 !important;
+  transform: scaleX(-1);
+  transition: filter .5s ease;
+}
+
+@media(hover:hover) {
+  .back-button:hover {
+    background: var(--color-olive);
+    border-color: var(--color-olive);
+  }
+}
+
+@media(hover:hover) {
+  .back-button:hover img.arrow {
+    filter: brightness(0) invert(1) !important;
+  }
+}
+
+.btn-solid[hidden] {
+  display: none;
+}
+
+/* 40px high: forms and the order buttons */
+.btn-solid--compact {
+  min-height: 2.5rem;
+}
+
+.btn-solid--wide {
+  width: 100%;
+}
+
+/* outlined: the second choice beside a solid button, or a quiet action on a card */
+.btn-solid--outline {
+  color: var(--ink);
+  background: transparent;
+  border-color: var(--ink);
+}
+
+/* the choice that removes something */
+.btn-solid--outline.btn-solid--danger {
+  color: var(--color-cocoa);
+  border-color: var(--color-cocoa);
+}
+
+@media(hover:hover) {
+  .btn-solid--outline:hover {
+    color: var(--color-white);
+    background: var(--color-olive);
+    border-color: var(--color-olive);
+  }
+
+  .btn-solid--outline.btn-solid--danger:hover {
+    color: var(--color-white);
+    background: var(--color-cocoa);
+    border-color: var(--color-cocoa);
+  }
+}
+
+/* full width on phones only */
+@include media("<=site-700") {
+  .btn-solid--wide-phone {
+    width: 100%;
+  }
+}
+
+/* a button with a link beside it */
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.action-row--center {
+  justify-content: center;
+}

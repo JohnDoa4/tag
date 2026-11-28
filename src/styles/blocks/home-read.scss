@@ -1,0 +1,104 @@
+@use "abstracts" as *;
+
+/* Home: recommendations */
+
+.recommendations {
+  display: grid;
+}
+
+.recommendations article>p:not(.recommendations__kind) {
+  margin: 0.875rem 0 1.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.recommendations img {
+  margin-bottom: 1.375rem;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+@include media("<=site-700") {
+  .recommendations {
+    display: flex;
+    padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .recommendations::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recommendations article {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+  }
+
+  .recommendations article>p:not(.recommendations__kind) {
+    display: none;
+  }
+
+  .recommendations .text-link {
+    margin-top: 12px;
+  }
+}
+
+.recommendations__kind {
+  margin-bottom: 0.625rem;
+}
+
+@include media(">=site-701") {
+  #read {
+    padding-block: var(--section-space);
+  }
+}
+
+/* Read, watch, think: four cells, pictures 4:5 */
+.recommendations {
+  grid-template-columns: repeat(4,1fr);
+  gap: var(--card-space);
+}
+
+.recommendations img {
+  max-height: none;
+  aspect-ratio: 4/5;
+}
+
+@include media(">=site-701", "<=site-1050") {
+  .recommendations {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@include media("<=site-700") {
+  .recommendations img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+    margin-bottom: 12px;
+  }
+
+  .recommendations h3 {
+    margin-top: 4px;
+  }
+}
+
+/* ===== v3 home: the same photo zoom as in Upcoming gatherings (courses, shop, gallery, recommendations) ===== */
+.page--home .recommendations .recommendations__photo {
+  margin-bottom: 1.375rem;
+  overflow: hidden;
+}
+
+.page--home .recommendations .recommendations__photo img {
+  margin-bottom: 0;
+}
+
+@include media("<=site-700") {
+  .page--home .recommendations .recommendations__photo {
+    margin-bottom: 12px;
+  }
+}

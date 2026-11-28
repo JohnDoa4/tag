@@ -1,0 +1,93 @@
+@use "abstracts" as *;
+
+/* Team */
+
+/* team member: portrait, name, role (later filled by the admin panel) */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--card-space);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.member__photo {
+  aspect-ratio: 1122/1402;
+  margin-bottom: 1rem;
+  overflow: hidden;
+}
+
+.member__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease-soft);
+}
+
+@media(hover:hover) {
+  .member:hover .member__photo img {
+    transform: scale(1.06);
+  }
+}
+
+.is-still .member__photo img {
+  transform: none;
+  transition: none;
+}
+
+.page .member h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.member p {
+  margin: 0;
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--color-moss-grey);
+}
+
+@include media(">=site-701", "<=site-900") {
+  .member-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@include media("<=site-700") {
+  .member p {
+    font-size: 14px;
+  }
+
+  /* team on phones: two columns; a tap on a card opens the photo viewer */
+  .member-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .member__photo {
+    margin-bottom: 8px;
+  }
+}
+
+/* the tap target of a team card exists on phones only (no viewer on wider screens) */
+.member {
+  position: relative;
+  min-width: 0;
+}
+
+.member__open {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+@include media("<=site-700") {
+  .member__open {
+    display: block;
+  }
+}

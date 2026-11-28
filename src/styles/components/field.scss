@@ -1,0 +1,144 @@
+@use "abstracts" as *;
+
+/* Text field with a line under it.
+   <div class="field"><label class="field__label" for="id">Name</label>
+     <div class="field__control"><input class="field__input" id="id"></div></div>
+   A password field adds <button class="field__toggle"> inside the control. A wrong value: aria-invalid="true". */
+.field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.field__label {
+  font: 600 .75rem/1 var(--sans);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .125rem;
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--ink);
+}
+
+.field__control:has([aria-invalid="true"]) {
+  border-bottom-color: var(--color-error-dark);
+}
+
+.field__input {
+  width: 100%;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0;
+  font: 400 1rem/1.25 var(--sans);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+
+/* keep the paper colour when the browser fills the field itself */
+.field__input:-webkit-autofill {
+  box-shadow: 0 0 0 100vmax var(--paper) inset;
+  -webkit-text-fill-color: var(--ink);
+}
+
+.field__toggle {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 0 0 .75rem;
+  font: 400 .75rem/1 var(--sans);
+  color: var(--muted);
+  background: none;
+  border: 0;
+}
+
+@media(hover:hover) {
+  .field__toggle:hover {
+    color: var(--color-terracotta);
+  }
+}
+
+@include media("<=site-700") {
+  .field__label {
+    font-size: 12px;
+  }
+
+  .field__input {
+    height: 44px;
+    font-size: 16px;
+  }
+}
+
+/* several fields side by side; one column on phones */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.5rem;
+  align-items: start;
+  width: 100%;
+}
+
+.field__hint {
+  margin: .5rem 0 0;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+/* a list to choose from */
+.field__control--select {
+  position: relative;
+}
+
+.field__control--select::after {
+  position: absolute;
+  right: .25rem;
+  width: .375rem;
+  height: .375rem;
+  pointer-events: none;
+  content: '';
+  border: solid var(--muted);
+  border-width: 0 1px 1px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+}
+
+select.field__input {
+  padding-right: 1.5rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+@include media("<=site-700") {
+  .field-grid {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
+  }
+}
+
+/* the field being typed in turns white, without a frame; its line stays. The white reaches a little past the
+   text on both sides, and the text itself does not move. */
+.field__control {
+  transition: background-color .2s var(--ease-soft);
+}
+
+.field__control:focus-within {
+  padding-inline: .75rem;
+  margin-inline: -.75rem;
+  background: var(--color-white);
+}
+
+.field__control .field__input:focus,
+.field__control .field__input:focus-visible {
+  outline: none;
+}
+
+.field__control .field__input:focus:-webkit-autofill {
+  box-shadow: 0 0 0 100vmax var(--color-white) inset;
+}
+
+.field__control--select:focus-within::after {
+  right: 1rem;
+}

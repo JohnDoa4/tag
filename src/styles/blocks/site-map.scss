@@ -1,0 +1,151 @@
+@use "abstracts" as *;
+
+/* Site map: the home page, then numbered groups in two columns; pages that open from another page sit one step
+   below it, on a thin tree line. */
+.site-map {
+  max-width: 112.5rem;
+  padding: 0 var(--page-side) var(--section-space);
+  margin-inline: auto;
+}
+
+.site-map__top {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0,1fr);
+  gap: .5rem 1.5rem;
+  align-items: baseline;
+}
+
+.site-map__number {
+  grid-row: span 2;
+  font: 300 1.5rem/1 var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.site-map .site-map__title {
+  margin: 0;
+  color: var(--ink);
+  transition: color .3s var(--ease-soft);
+}
+
+.site-map__top--home {
+  padding-bottom: 2.5rem;
+}
+
+.site-map__note {
+  display: block;
+  font: 400 .875rem/1.5 var(--sans);
+  color: var(--muted);
+}
+
+.site-map__groups {
+  columns: 2;
+  column-gap: 5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.site-map__group {
+  padding-block: 2rem;
+  border-top: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+/* sub-pages: indented under the title, each with a short tick on the line */
+.site-map__pages {
+  padding: 0;
+  margin: .75rem 0 0 5rem;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
+.site-map__pages .site-map__pages {
+  margin: .25rem 0 0 1.25rem;
+}
+
+.site-map__item {
+  position: relative;
+  padding: .375rem 0 .375rem 1.25rem;
+}
+
+.site-map__item::before {
+  position: absolute;
+  top: 1.0625rem;
+  left: 0;
+  width: .625rem;
+  content: '';
+  border-top: 1px solid var(--line);
+}
+
+.site-map__link {
+  display: inline-block;
+}
+
+.site-map__name {
+  display: block;
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--ink);
+  transition: color .3s var(--ease-soft);
+}
+
+.site-map__top:focus-visible .site-map__title,
+.site-map__link:focus-visible .site-map__name {
+  color: var(--color-terracotta);
+}
+
+@media(hover:hover) {
+  .site-map__top:hover .site-map__title,
+  .site-map__link:hover .site-map__name {
+    color: var(--color-terracotta);
+  }
+}
+
+@include media("<=site-1100") {
+  .site-map {
+    padding-inline: var(--gutter);
+  }
+
+  .site-map__groups {
+    column-gap: 2.5rem;
+  }
+}
+
+@include media("<=site-700") {
+  .site-map {
+    padding: 0 var(--page-side-phone) var(--section-space-phone);
+  }
+
+  .site-map__groups {
+    columns: 1;
+  }
+
+  .site-map__top {
+    grid-template-columns: 32px minmax(0,1fr);
+    gap: 8px 12px;
+  }
+
+  .site-map__number {
+    font-size: 18px;
+  }
+
+  .site-map__top--home {
+    padding-bottom: 24px;
+  }
+
+  .site-map__group {
+    padding-block: 24px;
+  }
+
+  .site-map__pages {
+    margin-left: 44px;
+  }
+
+  .site-map__name {
+    font-size: 14px;
+  }
+
+  .site-map__note {
+    font-size: 13px;
+  }
+}

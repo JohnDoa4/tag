@@ -1,0 +1,581 @@
+@use "abstracts" as *;
+
+/* Event and course pages */
+
+.round-link .arrow {
+  display: block;
+}
+
+.event {
+  padding-inline: var(--page-side);
+}
+
+.event__facts {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  padding: 1.25rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--color-sage-200);
+}
+
+.event__facts div {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding: 1rem;
+}
+
+.event__facts div+div {
+  border-left: 1px solid var(--color-sage-200);
+}
+
+.event__columns {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 25rem;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 0;
+}
+
+.event__article {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-block: var(--section-space);
+  font: 400 1rem/1.5 var(--sans);
+  color: var(--color-moss-grey);
+}
+
+.event__article section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.page .event__article h2 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.event__article p {
+  max-width: 50rem;
+  margin: 0;
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+.event__article ul {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  padding-left: 1.5rem;
+  margin: 0;
+}
+
+.programme {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.programme li {
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0,1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-sage-200);
+}
+
+.programme li:last-child {
+  border-bottom: 1px solid var(--color-sage-200);
+}
+
+.programme time {
+  font: 350 1.5rem/1.1 var(--display);
+  color: var(--color-pine);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.programme div {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+
+.page .programme h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.event-host {
+  display: flex;
+  align-items: center;
+}
+
+/* host portrait: any proportions fill the circle (cropped, never stretched); the crop leans to the top, where faces are.
+   A particular photo can move it with style="--focus:50% 40%". */
+.event-host .event-host__photo {
+  flex: 0 0 10rem;
+  width: 10rem;
+  height: 10rem;
+  object-fit: cover;
+  object-position: var(--focus,50% 25%);
+  border-radius: 50%;
+}
+
+.event-host div {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.page .event-host h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* the ticket stays in view while the article scrolls */
+.event__side {
+  position: sticky;
+  top: 1.25rem;
+  padding-block: var(--section-space);
+}
+
+.ticket {
+  display: flex;
+  flex-direction: column;
+  font: 400 1rem/1 var(--sans);
+  color: var(--ink);
+}
+
+/* Figma 1090:3641, layer by layer: three stacked parts without gaps; 1px inside strokes take part in the layout */
+.ticket__top,
+.ticket__bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--color-cream);
+}
+
+.ticket__top {
+  border: solid var(--color-sage-300);
+  border-width: 1px 1px 0;
+}
+
+.ticket__bottom {
+  align-items: center;
+  text-align: center;
+  border: solid var(--color-sage-200);
+  border-width: 0 1px 1px;
+}
+
+.ticket__price {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ticket__price strong {
+  font: 350 2rem/1.1 var(--display);
+  letter-spacing: -.02em;
+}
+
+.ticket__price span {
+  line-height: 1;
+}
+
+.ticket dl {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.ticket dl div {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 1.9873rem;
+}
+
+.ticket dt {
+  line-height: 1;
+  color: var(--color-moss-grey);
+}
+
+.ticket dd {
+  margin: 0;
+  line-height: 1;
+  text-align: right;
+}
+
+/* tear line: no side strokes here; a 2/1 dashed line with a round notch cut into each edge */
+
+/* the circles are clipped at the side edges only, so rounding never shaves their top or bottom */
+.ticket__perforation {
+  position: relative;
+  z-index: 1;
+  height: 1.25rem;
+  overflow: clip visible;
+  background: repeating-linear-gradient(90deg,var(--color-sage-300) 0 2px,transparent 2px 3px) 0 calc(50% - .5px) / 100% 1px no-repeat,var(--color-cream);
+}
+
+.ticket__perforation::before,
+.ticket__perforation::after {
+  position: absolute;
+  top: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  content: '';
+  background: var(--color-cream);
+  border: 1px solid var(--color-sage-200);
+  border-radius: 50%;
+}
+
+.ticket__perforation::before {
+  left: -.625rem;
+}
+
+.ticket__perforation::after {
+  right: -.625rem;
+}
+
+.ticket__places {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ticket__places p {
+  margin: 0;
+  line-height: 1;
+  color: var(--color-olive);
+}
+
+.ticket__places span {
+  display: flex;
+  gap: .375rem;
+  align-items: center;
+  justify-content: center;
+  padding: .5rem 0;
+}
+
+.ticket__places i {
+  width: .75rem;
+  height: .75rem;
+  border: 1px solid var(--color-olive);
+  border-radius: 50%;
+}
+
+.ticket__places i.is-taken {
+  background: var(--color-olive);
+}
+
+/* in the ticket: 40px inset on each side, 42px high */
+.ticket__reserve {
+  align-self: stretch;
+  min-height: 2.625rem;
+  margin-inline: 2.5rem;
+}
+
+.ticket__note {
+  align-self: stretch;
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1;
+  color: var(--color-moss-grey);
+  text-wrap: pretty;
+}
+
+/* more ways to join */
+.event-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--head-space);
+  padding: var(--section-space) var(--page-side);
+  background: var(--color-sand);
+}
+
+.page .event-more h2 {
+  margin: 0;
+}
+
+.event-more__cards {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--card-space);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  color: var(--ink);
+}
+
+.event-card__photo {
+  aspect-ratio: 1;
+  margin-bottom: .75rem;
+  overflow: hidden;
+}
+
+.event-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .8s var(--ease-soft);
+}
+
+.event-card__meta {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0;
+}
+
+.page .event-card h3 {
+  margin: 0;
+}
+
+.event-card:focus-visible .event-card__photo img {
+  transform: scale(1.06);
+}
+
+@media(hover:hover) {
+  .event-card:hover .event-card__photo img {
+    transform: scale(1.06);
+  }
+}
+
+.is-still .event-card__photo img {
+  transform: none;
+  transition: none;
+}
+
+@include media("<=site-1100") {
+  /* narrower screens (no frames in Figma): one column, the ticket comes before the article */
+  .event,
+  .event-more {
+    padding-inline: var(--gutter);
+  }
+
+  .event__columns {
+    grid-template-columns: minmax(0,1fr);
+    gap: 0;
+    margin-top: 2.5rem;
+  }
+
+  .event__side {
+    position: static;
+    justify-self: center;
+    order: -1;
+    width: 100%;
+    max-width: 30rem;
+    padding-block: 0;
+  }
+
+  .event__article {
+    padding-block: var(--section-space);
+  }
+}
+
+@include media("<=site-700") {
+  .event {
+    padding-inline: var(--page-side-phone);
+  }
+
+  .event__facts {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    padding: 8px 0;
+  }
+
+  .event__facts div {
+    gap: 6px;
+    padding: 12px 8px;
+  }
+
+  .event__facts div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .event__columns {
+    margin-top: 24px;
+  }
+
+  /* the booking and the text are two blocks, one after the other */
+  .event__side {
+    padding-bottom: var(--section-space-phone);
+  }
+
+  .event__article {
+    gap: 32px;
+    padding-block: var(--section-space-phone);
+    font-size: 14px;
+  }
+
+  .event__article p {
+    font-size: 14px;
+  }
+
+  .programme time {
+    font-size: 18px;
+  }
+
+  .event-host {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .event-host .event-host__photo {
+    flex-basis: 120px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .event-host div {
+    padding: 16px 0 0;
+  }
+
+  .ticket__reserve {
+    margin-inline: 0;
+  }
+
+  .ticket__note {
+    line-height: 1.3;
+  }
+
+  .event-more {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
+  /* event, course and article pages, phones: "More ways to join" / "More from the blog" is a swipe carousel, like
+     "Read, watch, think" on the home page (300px cards, --card-space apart) */
+  .event-more__cards {
+    display: flex;
+    grid-template-columns: minmax(0,1fr);
+    padding-inline: var(--page-side-phone);
+    margin-inline: calc(var(--page-side-phone) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-side-phone);
+    scrollbar-width: none;
+  }
+
+  .event-more__cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .event-more__cards>li {
+    flex: 0 0 300px;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* no scroll-in fade here, so the next card peeks from the edge */
+  .has-js .event-more__cards>li.reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* course programme: number, date, subject. Today's meeting is <li class="is-current">, meetings already held "is-past" */
+.programme--course li {
+  grid-template-columns: 4rem 5.625rem minmax(0,1fr);
+  gap: 1.5rem;
+}
+
+.programme--course .programme__number {
+  align-self: center;
+  font: 300 3.5rem/.8 var(--display);
+  color: var(--color-pine);
+  text-align: center;
+  letter-spacing: -.02em;
+}
+
+.programme--course time {
+  display: flex;
+  flex-direction: column;
+  gap: .375rem;
+}
+
+.programme--course time b {
+  font-weight: inherit;
+}
+
+.programme--course time span {
+  font: 400 .75rem/1 var(--sans);
+  color: var(--ink);
+  letter-spacing: 0;
+}
+
+.programme--course .is-past time b {
+  color: var(--ink);
+}
+
+.programme--course .is-current {
+  background: var(--color-sand);
+}
+
+.event__article .programme--course p {
+  line-height: 1.1;
+}
+
+.event__photo {
+  aspect-ratio: 5/3;
+  margin: 0;
+  overflow: hidden;
+}
+
+.event__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the platform chip in a ticket row */
+.ticket dl div:has(.tag) {
+  align-items: center;
+  height: auto;
+}
+
+@include media("<=site-700") {
+  .programme--course li {
+    grid-template-columns: 40px minmax(0,1fr);
+    gap: 8px 12px;
+    padding: 12px 8px 12px 0;
+  }
+
+  .programme--course .programme__number {
+    grid-row: 1/span 2;
+    font-size: 40px;
+  }
+
+  .programme--course time {
+    flex-direction: row;
+    grid-column: 2;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .programme--course div {
+    grid-column: 2;
+  }
+}
+
+/* Groups & workshops: Zoom logo instead of the word, no big numerals, the jump bar sticks through every category */
+.page--inner .tag__logo {
+  display: inline-block;
+  width: auto;
+  height: 1.25rem;
+  margin-inline: .125rem;
+  vertical-align: middle;
+}

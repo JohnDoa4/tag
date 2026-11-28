@@ -1,0 +1,182 @@
+@use "abstracts" as *;
+
+/* Design tokens. Loaded first on every page; all other stylesheets take these values.
+   Naming: --color-*  palette (never redefined in a scope)
+           --ease-*   animation curves
+           short role names (--paper, --accent ...) may be redefined by a theme (body.th)
+
+   Breakpoints (media queries cannot read variables, so they are listed here):
+     phone        max-width: 700px
+     burger menu  max-width: 1120px
+     narrow       max-width: 1100px and 1320px
+     large        min-width: 1440px  (the root font size starts to scale: 1.1111vw) */
+:root{
+  /* palette */
+  --color-olive:#5d6939;
+  --color-pine:#3f5945;
+  --color-pine-deep:#253e2d;
+  --color-ink:#1f3026;
+  --color-moss-grey:#59685b;
+  --color-white:#fff;
+  --color-ivory:#fcfff6;
+  --color-cream:#f4f3e1;
+  --color-sand:#ece9c6;
+  --color-khaki:#dcd9ae;
+  --color-sage-100:#dfe6d8;
+  --color-sage-150:#e8eddf;
+  --color-sage-200:#ccd2c4;
+  --color-sage-300:#b9c4b3;
+  --color-peach:#f1e3da;
+  --color-blush:#f3e9e2;
+  --color-rose-mist:#ece3e0;
+  --color-terracotta:#9b5e42;
+  --color-cocoa:#7a5852;
+  --color-error:#a63a2b;
+  --color-error-soft:#fbeeea; /* background of an error message */
+  --color-error-line:#e0b4a8;
+  --color-error-dark:#7e2a1f; /* its text */
+
+  /* states of a booking or an order: background, line, text */
+  --color-confirmed-soft:#e8effc;
+  --color-confirmed-line:#cedbf2;
+  --color-confirmed-dark:#385780;
+  --color-paid-soft:#e5f3eb;
+  --color-paid-line:#c6e1d1;
+  --color-paid-dark:#35644b;
+  --color-waiting-soft:#fff2dc;
+  --color-waiting-line:#edd9b6;
+  --color-waiting-dark:#805e28;
+
+  /* colours used in one or two places */
+  --color-brown-light-eee3cd:#eee3cd;
+  --color-green-dark-213b2d12:#213b2d12;
+  --color-green-mid-526b57:#526b57;
+  --color-green-mid-a5b29e:#a5b29e;
+  --color-grey-dark-15251dc9:#15251dc9;
+  --color-grey-dark-1f302612:#1f302612;
+  --color-grey-light-b9c8b7:#b9c8b7;
+  --color-grey-light-c7d3c3:#c7d3c3;
+  --color-grey-light-e9eee4:#e9eee4;
+  --color-grey-light-eef1e6:#eef1e6;
+  --color-grey-light-f4f3ea:#f4f3ea;
+  --color-grey-light-f7f7ef:#f7f7ef;
+  --color-grey-mid-a7b1a1:#a7b1a1;
+  --color-grey-mid-bbc7b7:#bbc7b7;
+  --color-red-dark-664843:#664843;
+  --color-red-mid-a35e3e:#a35e3e;
+  --color-sand-dark-4a4a2c:#4a4a2c;
+  --color-sand-mid-beb990:#beb990;
+
+  /* roles */
+  --paper:var(--color-cream);
+  --ink:var(--color-ink);
+  --muted:var(--color-moss-grey);
+  --line:var(--color-sage-200);
+  --tint:var(--color-khaki);
+  --accent:var(--color-olive);
+  --terra:var(--color-terracotta);
+  --brown:var(--color-cocoa);
+  --blush:var(--color-blush);
+  --sage:var(--color-sage-150);
+  --err:var(--color-error);
+
+  /* categories of "Read with us" */
+  --cat-book:#f1ebe4;
+  --cat-film:#e9ecc6;
+  --cat-idea:#ddeff0;
+  --cat-podcast:var(--color-white);
+  --cat-music:#ebe6f5;
+  --cat-youtube:#fae5de;
+
+  /* fonts */
+  --display:'Josefin Sans','Manrope',arial,sans-serif;
+  --sans:'Manrope',arial,sans-serif;
+  --font-accent:'Cormorant Garamond',georgia,serif;
+
+  /* animation curves */
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ease-io:cubic-bezier(.77,0,.175,1);
+  --ease-soft:cubic-bezier(.2,.7,.2,1);
+  --ease-out-quint:cubic-bezier(.22,1,.36,1);
+  --ease-glide:cubic-bezier(.3,.7,.2,1);
+  --ease-fold:cubic-bezier(.25,.46,.45,.94);
+  --ease-lift:cubic-bezier(.25,.8,.35,1);
+
+  /* shadows */
+  --shadow-float:0 .75rem 1.75rem rgb(31 48 38 / 12%); /* chips and marks floating over the page */
+
+  /* layout */
+  --gutter:var(--page-side);      /* side margin of the current screen width */
+  --head:5.5rem;                 /* header height on inner pages */
+  --section-space:5rem;          /* top and bottom of a section, desktop */
+  --section-space-phone:40px;
+  --page-side:5rem;              /* left and right of a section, desktop */
+  --page-side-phone:20px;
+
+  /* spacing system: values come from the scale 8 16 20 24 32 40 48 56 72 80 (…120 160) */
+  --label-space:1rem;            /* 16: the caps line above a title -> the title */
+  --head-space:2.5rem;           /* 40: the heading of a block -> its content */
+  --card-space:2rem;             /* 32: between cards, in rows, grids and swipe rows */
+  --strip-space:1.5rem;          /* 24: above and below a narrow strip (filters, share) */
+  --torn-edge:5rem;              /* 80: height of the torn paper edge */
+  --torn-space:calc(var(--torn-edge) + var(--section-space)); /* 160: padding of a block with torn edges */
+
+  /* titles (css/title.css): one format, a few sizes */
+  --title-weight:350;
+  --title-weight-photo:400;      /* a white title on a photo */
+  --title-leading:1.1;
+  --title-tracking:-.02em;
+  --title-accent-weight:500;
+  --title-accent-weight-photo:700;
+  --title-accent-size-photo:1.1em;
+  --title-page:4.5rem;           /* 72: page title on a photo, 404, closing phrase */
+  --title-large:4rem;            /* 64: section, page title without a photo, event and course names */
+  --title-medium:3.5rem;         /* 56: steps, questions, groups, newsletter */
+  --title-small:3rem;            /* 48: sign-in and confirmation */
+  --title-block:2.5rem;          /* 40: block inside a section */
+  --title-card:2rem;             /* 32: card, question, channel */
+  --title-minor:1.5rem;          /* 24: programme, host */
+
+  /* the caps line above a title (.eyebrow): the type of the header menu */
+  --eyebrow-size:1rem;
+  --eyebrow-weight:400;
+  --eyebrow-leading:1.1;
+
+  /* the caps line of a card (.card-kind) */
+  --card-kind-size:.875rem;
+}
+
+@include media("<=site-1100") {
+  :root{
+    --gutter:2.5rem;
+    --torn-edge:2.5rem;
+    --torn-space:calc(var(--torn-edge) + var(--section-space));
+    --title-page:min(4.5rem,7vw);
+    --title-large:3rem;
+    --title-medium:3rem;
+    --title-small:2.5rem;
+    --title-block:2rem;
+    --title-card:1.5rem;
+    --title-minor:1.25rem;
+  }
+}
+
+@include media("<=site-700") {
+  :root{
+    --gutter:var(--page-side-phone);
+    --label-space:16px;
+    --head-space:24px;
+    --card-space:16px;
+    --strip-space:16px;
+    --torn-edge:16px;
+    --torn-space:calc(var(--torn-edge) + var(--section-space-phone)); /* 56 */
+    --title-page:48px;
+    --title-large:32px;
+    --title-medium:32px;
+    --title-small:32px;
+    --title-block:28px;
+    --title-card:24px;
+    --title-minor:20px;
+    --card-kind-size:12px;
+  }
+}
