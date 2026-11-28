@@ -1,6 +1,7 @@
 /*
   Phone month view: a tap on a day with events opens a bottom sheet with that day's events.
-  Markup: #cal-month > .mgrid > div (days) holding links .ev[data-type] with the time in <b>.
+  Markup: #cal-month > .month-grid > .month-grid__day holding links .month-grid__event[data-type]
+  with .month-grid__time.
 */
 import arrowIcon from '../../images/arrow.png';
 import eventManager from '../utils/eventManager.js';
@@ -34,14 +35,14 @@ const element = (tag, className, text = '') => {
 
 const buildRow = (event) => {
   const { type } = event.dataset;
-  const time = event.querySelector('b');
+  const time = event.querySelector('.month-grid__time');
   const name = Array.from(event.childNodes)
     .filter((node) => node.nodeType === Node.TEXT_NODE)
     .map((node) => node.textContent)
     .join('')
     .trim();
-  const row = document.createElement('li');
-  const link = document.createElement('a');
+  const row = element('li', 'day-sheet__item');
+  const link = element('a', 'day-sheet__link');
   const category = element('span', 'card-kind day-sheet__category');
   const dot = element('i', 'day-sheet__dot');
   const arrow = element('span', 'day-sheet__arrow');
@@ -51,7 +52,7 @@ const buildRow = (event) => {
   dot.dataset.type = type;
   category.append(dot, document.createTextNode(t(TYPE_LABELS[type] || '')));
   arrow.setAttribute('aria-hidden', 'true');
-  Object.assign(image, { src: arrowIcon, alt: '', width: 16, height: 16 });
+  Object.assign(image, { className: 'day-sheet__icon', src: arrowIcon, alt: '', width: 16, height: 16 });
   arrow.append(image);
   link.append(
     category,
@@ -76,7 +77,7 @@ export default (root = document) => {
   const setLock = (locked) => document.documentElement.classList.toggle('is-locked', locked);
 
   const markDays = () => {
-    month.querySelectorAll('.month-grid > div:not(.month-grid__weekday):not(.is-off)').forEach((cell) => {
+    month.querySelectorAll('.month-grid__day:not(.month-grid__day--off)').forEach((cell) => {
       if (!cell.querySelector('.month-grid__event')) return;
 
       cell.classList.add('has-events');
@@ -132,7 +133,7 @@ export default (root = document) => {
     sheet.querySelector('.day-sheet__close').focus();
   };
 
-  const dayFrom = (target) => target.closest('.month-grid > div.has-events');
+  const dayFrom = (target) => target.closest('.month-grid__day.has-events');
 
   month.addEventListener('click', (e) => {
     const cell = narrow.matches && dayFrom(e.target);

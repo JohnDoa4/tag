@@ -4,7 +4,7 @@
   Items of the list carry data-type or data-cat (and any other data-<key> a filter names).
   data-note="#id" receives the result count; data-noun / data-nouns name the items.
   The address can choose filters in advance: page.html?<key>=<value>, for example calendar.html?type=reading.
-  Days of the month grid (.mgrid .ev) are dimmed by the type and price filters.
+  Events of the month grid (.month-grid__event) are dimmed by the type and price filters.
 */
 import { LANGUAGE_EVENT, t } from '../utils/translate.js';
 

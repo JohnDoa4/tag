@@ -255,31 +255,13 @@ body.page {
   }
 }
 
-:is(.page--calendar,.has-month) .is-entering {
-  animation: cal-view .45s var(--ease-out-quint) backwards;
-}
-
-@media (prefers-reduced-motion:reduce) {
-  :is(.page--calendar,.has-month) .is-entering {
-    animation: none;
-  }
+/* no scrolling under an open window (filters, day sheet) */
+html.is-locked {
+  overflow: hidden;
 }
 
 /* the side margin of every page (--gutter), no max width */
 .page--inner:where(.has-calendar) main .wrap {
   max-width: none;
   padding-inline: var(--gutter);
-}
-
-/* List <-> Month: the content that appears fades in with a small lift */
-@keyframes cal-view {
-  from {
-    opacity: 0;
-    transform: translateY(.75rem);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
 }
