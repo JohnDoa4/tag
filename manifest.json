@@ -1,9 +1,9 @@
 {
-  "_main-COCPot7n.js": {
-    "file": "assets/main-COCPot7n.js",
+  "_main-BVbS86qS.js": {
+    "file": "assets/main-BVbS86qS.js",
     "name": "main",
     "css": [
-      "assets/main-CQn_7KwN.css"
+      "assets/main-DgzEVmQG.css"
     ],
     "assets": [
       "images/hero-garden-DTBkXN7M.jpg",
@@ -24,9 +24,9 @@
       "images/botanical-branch-v1-aZh3fCAJ.jpg"
     ]
   },
-  "_main-CQn_7KwN.css": {
-    "file": "assets/main-CQn_7KwN.css",
-    "src": "_main-CQn_7KwN.css"
+  "_main-DgzEVmQG.css": {
+    "file": "assets/main-DgzEVmQG.css",
+    "src": "_main-DgzEVmQG.css"
   },
   "src/images/about-group.jpg": {
     "file": "images/about-group--vDrzNwx.jpg",
