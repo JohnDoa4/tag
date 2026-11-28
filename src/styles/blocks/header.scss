@@ -1,722 +1,603 @@
 @use "abstracts" as *;
 
-/* Header and menu */
+/*
+  Site header: src/partials/header.html, behaviour in js/modules/header.js.
+
+  Wide screens (from 1121px): logo, links in the middle of the page, "More", language and log in.
+  Narrower: a burger button opens the list under the header; on phones it fills the screen.
+  The script sets is-open on .header__nav and is-hidden on .header while the page scrolls down.
+
+  One look on every page and screen: 80% paper colour with a 50px blur of what is beneath.
+*/
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   display: flex;
+  gap: 1.5rem;
   align-items: center;
-  height: 6.25rem;
+  height: var(--header-h, 6.25rem);
   padding-inline: var(--gutter);
+  background: rgb(244 243 225 / 80%);
+  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  backdrop-filter: blur(50px);
+  transition: transform .32s var(--ease-glide);
 
-  &__brand {
-    flex-shrink: 0;
-    width: 11.875rem;
-
-    img {
-      width: 100%;
-      height: 4.875rem;
-      object-fit: contain;
-    }
-  }
-
-  nav {
-    display: flex;
-    gap: clamp(0.9375rem,2.4vw,2.375rem);
-    margin: auto;
-    font-size: 0.75rem;
-  }
-}
-
-.burger {
-  display: none;
-}
-
-.header a {
-  @include hover-focus {
-    color: var(--color-terracotta);
-  }
-}
-
-@include media("<=site-1050") {
-  .header {
-    &__brand {
-      width: 9.375rem;
-    }
-
-    nav {
-      gap: 1rem;
-      font-size: .75rem;
-    }
-  }
-}
-
-@include media("<=site-700") {
-  .header {
-    &__brand {
-      width: 9.6875rem;
-
-      img {
-        height: 4.125rem;
-      }
-    }
-  }
-
-  .burger {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.75rem;
-    background: none;
-    border: 1px solid var(--line);
-  }
-}
-
-.header {
-  nav {
-    flex: 1;
-    justify-content: center;
-  }
-
-  &__links,
-  &__more ul {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-  }
-
-  &__links {
-    display: flex;
-    gap: clamp(0.875rem,1.8vw,1.75rem);
-    align-items: center;
-  }
-
-  &__links>li>a,
-  &__more summary {
-    display: block;
-    padding: 0.625rem 0;
-    white-space: nowrap;
-  }
-
-  &__more {
-    position: relative;
-
-    summary {
-      cursor: pointer;
-      list-style: none;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary::after {
-      font-size: .75rem;
-      content: ' ▾';
-    }
-
-    li a {
-      display: block;
-      padding: 0.5625rem 0;
-    }
-  }
-
-  &__extra {
-    display: none;
-  }
-
-  &__tools {
-    display: flex;
-    gap: 1.25rem;
-    align-items: center;
-    white-space: nowrap;
-
-    a {
-      display: inline-block;
-      padding: 0.625rem 0;
-    }
-  }
-
-  &__languages {
-    display: inline-flex;
-    gap: 0.375rem;
-    align-items: center;
-
-    [aria-current] {
-      text-decoration: underline;
-      text-underline-offset: 0.25rem;
-    }
-  }
-}
-
-@include media("<=site-1120") {
-  .header {
+  @include media("<=site-1120") {
     justify-content: space-between;
-    height: 5.5rem;
 
-    .burger {
-      display: flex;
-      gap: 0.75rem;
-      align-items: center;
-      min-height: 2.75rem;
-      padding: 0.5rem 0.75rem;
-      margin-left: auto;
-      font-size: 0.75rem;
-      background: none;
-      border: 1px solid var(--line);
-    }
-
-    nav.is-open {
-      display: block;
-    }
-
-    &__links {
-      display: block;
-
-      &>li>a {
-        padding: 0.5625rem 0;
-      }
-    }
-
-    &__extra {
-      display: list-item;
-    }
-
-    &__more-item {
-      display: none;
-    }
-  }
-}
-
-.header {
-  &__links {
-    margin-inline: auto;
-  }
-
-  &__tools {
-    margin-left: auto;
-  }
-}
-
-@include media("<=site-1120") {
-  .header {
-    nav {
-      position: absolute;
-      top: 5.5rem;
-      right: 0;
-      left: 0;
-      display: none;
-      max-height: calc(100svh - 7.5rem);
-      padding: 1.25rem var(--gutter) 4.5rem;
-      padding-bottom: 1.25rem;
-      margin: 0;
-      overflow: auto;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-      box-shadow: 0 0.9375rem 1.25rem var(--color-green-dark-213b2d12);
-    }
-
-    &__tools {
-      position: static;
-      top: calc(5.5rem + 8 * 2.5rem + 1.625rem);
-      bottom: auto;
-      left: var(--gutter);
-      z-index: 31;
-      display: none;
-      gap: 1.5rem;
-      padding-top: 0.75rem;
-      margin: 0.875rem 0 0;
-      border-top: 1px solid var(--line);
-    }
-  }
-}
-
-/* Language switch: underlined = can be chosen, plain = current. */
-.header {
-  &__languages {
-    a {
-      text-decoration: underline;
-      text-underline-offset: .25rem;
-    }
-
-    a[aria-current] {
-      text-decoration: none;
-    }
-  }
-
-  a.header__login {
-    @include hover-focus {
-      color: var(--color-white);
-      background: var(--color-red-dark-664843);
-      border-color: var(--color-red-dark-664843);
+    /* open menu: one solid light screen, the strip under the logo included */
+    &:has(.header__nav.is-open) {
+      background: var(--color-cream);
+      backdrop-filter: none;
     }
   }
 
   &.is-hidden {
     transform: translateY(-100%);
   }
-}
 
-@media (prefers-reduced-motion:reduce) {
-  .is-still .header {
-    transition: none;
-  }
-}
-
-/* v2 navigation content, with v3 branding. */
-
-/* ===== v4: smart header (Claude Code) =====
-   Sticky, 80% paper colour with a 50px blur of whatever scrolls beneath it. Hides while scrolling down, slides back on scroll up. */
-
-/* Header v4: no bottom rule; menu type a little larger (12px -> 13px, tools 11px -> 12px, button 12px -> 13px at 1440). */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  gap: 1.5rem;
-
-  /* one look on every page and screen: 80% paper, 50px blur of what is beneath */
-  background: rgb(244 243 225 / 80%);
-  background: color-mix(in srgb,var(--paper) 80%,transparent);
-  border-bottom: 0;
-  backdrop-filter: blur(50px);
-  transition: transform .32s var(--ease-glide);
-
-  &__links>li>a,
-  &__more summary {
-    font-size: .8125rem;
+  @media (prefers-reduced-motion: reduce) {
+    .is-still & {
+      transition: none;
+    }
   }
 
-  &__tools {
+  /* first screen of a photo page: the header slides in after the photo (js/modules/hero.js);
+     it moves with translate, so hiding on scroll stays independent */
+  html.is-intro .page--photo & {
+    opacity: 0;
+  }
+
+  html.is-intro-running .page--photo & {
+    animation: intro-drop .8s .5s var(--ease-soft) backwards;
+  }
+
+  &__brand {
+    flex-shrink: 0;
+
+    @include media("<=site-700") {
+      line-height: 1.366;
+    }
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
+
+  &__logo {
+    width: auto;
+    max-width: none;
+    height: 4rem;
+    object-fit: contain;
+
+    @include media("<=site-700") {
+      height: 66px;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    flex: 1;
+    gap: clamp(.9375rem, 2.4vw, 2.375rem);
+    justify-content: center;
+    margin: auto;
     font-size: .75rem;
 
-    /* Log in: small filled button. */
-    a.header__login {
-      display: inline-block;
-      padding: .45rem 1rem;
-      font-size: .8125rem;
-      line-height: 1.2;
-      color: var(--color-white);
-      background: var(--color-cocoa);
-      border: 1px solid var(--color-cocoa);
-    }
-  }
-}
-
-@include media("<=site-700") {
-  .header :is(a,button,summary,span) {
-    line-height: 1.366 !important;
-  }
-
-  /* ===== mobile header and full-screen menu (design node 479:1391) ===== */
-  .header {
-    justify-content: space-between;
-    height: 5.5rem;
-
-    .burger {
-      position: relative;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      min-width: 82px;
-      height: 34px;
-      min-height: 0;
-      padding: 8px 12px;
-      margin-left: auto;
-      font: 400 12px/1 var(--sans);
-      color: var(--color-cocoa);
-      background: none;
-      border: 1px solid var(--color-cocoa);
-      border-radius: 0;
+    @include media("<=site-1050") {
+      gap: 1rem;
     }
 
-    .burger::after {
+    @include media("<=site-1120") {
       position: absolute;
-      inset: -5px;
-      content: '';
-    }
-  }
-
-  /* 44px tap area around the 34px button */
-  .burger .burger__label {
-    line-height: 1 !important;
-  }
-
-  .header {
-    nav {
-      position: absolute;
-      top: 100%;
+      top: 5.5rem;
       right: 0;
       left: 0;
       display: none;
+      max-height: calc(100svh - 7.5rem);
+      padding: 1.25rem var(--gutter);
+      margin: 0;
+      overflow: auto;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 .9375rem 1.25rem var(--color-green-dark-213b2d12);
+
+      &.is-open {
+        display: block;
+        gap: 0;
+      }
+    }
+
+    @include media("<=site-700") {
+      top: 100%;
       height: calc(100svh - 88px);
       max-height: none;
       padding: 0;
-      margin: 0;
-      overflow: auto;
       font-size: inherit;
-      background: var(--paper);
       border: 0;
       box-shadow: none;
-    }
 
-    nav.is-open {
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
+      &.is-open {
+        display: flex;
+        flex-direction: column;
+        height: calc(100dvh - 88px);
+      }
     }
   }
 
-  body:has(.header nav.is-open) {
-    overflow: hidden;
-  }
+  &__links {
+    display: flex;
+    gap: clamp(.875rem, 1.8vw, 1.75rem);
+    align-items: center;
+    padding: 0;
+    margin: 0 auto;
+    list-style: none;
 
-  .header {
-    .header__links>li.header__extra>a {
-      padding: 6px 0;
+    @include media("<=site-1120") {
+      display: block;
     }
 
-    nav .header__tools {
-      position: static;
+    @include media("<=site-700") {
+      flex: 0 0 auto;
+      padding: 18px var(--page-side-phone);
+      margin: 0;
+    }
+
+    /* the links sit in the middle of the page, whatever the widths of the logo and the tools */
+    @include media(">=site-1121") {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      gap: 1.5rem;
+      margin: 0;
+      translate: -50% -50%;
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      gap: 1rem;
+    }
+
+    /* Turkish labels are longer: they tighten a step earlier */
+    @include media(">=site-1121", "<=site-1365") {
+      html:lang(tr) & {
+        gap: 1rem;
+      }
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      html:lang(tr) & {
+        gap: .75rem;
+      }
+    }
+  }
+
+  /* the open menu stands in the middle of the free space */
+  @include media("<=site-1120") {
+    &__nav.is-open &__links {
+      flex: 0 0 auto;
+      margin: auto 0;
+    }
+  }
+
+  &__item {
+    &--extra {
+      display: none;
+
+      @include media("<=site-1120") {
+        display: list-item;
+      }
+    }
+
+    &--more {
+      @include media("<=site-1120") {
+        display: none;
+      }
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: .625rem 0;
+    font-size: .8125rem;
+    color: var(--ink);
+    white-space: nowrap;
+
+    @include media(">=site-701") {
+      padding: .75rem 0;
+      font: 400 1rem / 1 var(--display);
+      text-transform: uppercase;
+
+      @include hover-focus {
+        color: var(--color-terracotta);
+      }
+    }
+
+    @include media("<=site-1120") {
+      padding: 8px 0;
+      line-height: 1.1;
+    }
+
+    @include media("<=site-700") {
+      font: 400 32px / 1 var(--display);
+      font-weight: 370;
+      line-height: 1.1;
+      white-space: normal;
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      font-size: .875rem;
+    }
+
+    @include media(">=site-1121", "<=site-1365") {
+      html:lang(tr) & {
+        font-size: .875rem;
+      }
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      html:lang(tr) & {
+        font-size: .8125rem;
+      }
+    }
+  }
+
+  &__more {
+    position: relative;
+  }
+
+  &__more-toggle {
+    display: block;
+    padding: .625rem 0;
+    font-size: .8125rem;
+    white-space: nowrap;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      font-size: .75rem;
+      content: " ▾";
+    }
+
+    @include media(">=site-701") {
+      padding: .75rem 0;
+      font: 400 1rem / 1 var(--display);
+      color: var(--ink);
+      text-transform: uppercase;
+
+      &::after {
+        font-size: 1em;
+      }
+    }
+
+    @include media("<=site-700") {
+      line-height: 1.366;
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      font-size: .875rem;
+    }
+
+    @include media(">=site-1121", "<=site-1365") {
+      html:lang(tr) & {
+        font-size: .875rem;
+      }
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      html:lang(tr) & {
+        font-size: .8125rem;
+      }
+    }
+  }
+
+  &__more-list {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 30;
+    width: 12.5rem;
+    padding: .625rem 1.25rem;
+    margin: 0;
+    list-style: none;
+    background: var(--color-white);
+    border: 1px solid var(--line);
+    box-shadow: 0 .75rem 1.875rem var(--color-grey-dark-1f302612);
+  }
+
+  &__more-link {
+    display: block;
+    padding: .5625rem 0;
+
+    @include media(">=site-701") {
+      padding: .75rem 0;
+      font: 400 1rem / 1 var(--display);
+      color: var(--ink);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    @include media("<=site-700") {
+      line-height: 1.366;
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      font-size: .875rem;
+    }
+
+    @include media(">=site-1121", "<=site-1365") {
+      html:lang(tr) & {
+        font-size: .875rem;
+      }
+    }
+
+    @include media(">=site-1121", "<=site-1279") {
+      html:lang(tr) & {
+        font-size: .8125rem;
+      }
+    }
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
+
+  &__tools {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    margin-left: auto;
+    font-size: .75rem;
+    white-space: nowrap;
+
+    @include media("<=site-1120") {
+      display: none;
+      gap: 1.5rem;
+      padding-top: .75rem;
+      margin: .875rem 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    @include media("<=site-700") {
       display: flex;
       flex: 0 0 auto;
       gap: 0;
-      align-items: center;
       justify-content: space-between;
       height: 80px;
       padding: 0 var(--page-side-phone);
       margin: auto 0 0;
       border: 0;
     }
-
-    .header__languages {
-      gap: 6px;
-      font-size: 12px;
-    }
-
-    .header__languages a {
-      padding: 10px 0;
-      font-size: 12px;
-      line-height: 20px !important;
-    }
-
-    .header__tools a.header__login {
-      padding: 7px 16px;
-      font-size: 13px;
-      line-height: 16px !important;
-    }
-
-    nav.is-open .header__links>li,
-    nav.is-open .header__tools {
-      animation: menu-item-in .45s var(--ease-soft) both;
-      animation-delay: calc(var(--i,0) * 55ms + 70ms);
-    }
-
-    &__links {
-      &>li:nth-child(1) {
-        --i: 0;
-      }
-
-      &>li:nth-child(2) {
-        --i: 1;
-      }
-
-      &>li:nth-child(3) {
-        --i: 2;
-      }
-
-      &>li:nth-child(4) {
-        --i: 3;
-      }
-
-      &>li:nth-child(5) {
-        --i: 4;
-      }
-
-      &>li:nth-child(7) {
-        --i: 5;
-      }
-
-      &>li:nth-child(8) {
-        --i: 6;
-      }
-
-      &>li:nth-child(9) {
-        --i: 7;
-      }
-    }
   }
 
-  .is-still .header nav.is-open .header__links>li,
-  .is-still .header nav.is-open .header__tools {
-    animation: none;
-  }
-}
-
-/* menu button label and icon states (all widths where the button is shown) */
-.burger {
-  .burger__label--close,
-  .burger__icon--close {
-    display: none;
-  }
-
-  &[aria-expanded="true"] .burger__label--open,
-  &[aria-expanded="true"] .burger__icon--open {
-    display: none;
-  }
-
-  &[aria-expanded="true"] .burger__label--close {
-    display: inline;
-  }
-
-  &[aria-expanded="true"] .burger__icon--close {
-    display: block;
-  }
-
-  .burger__icon {
-    flex: none;
-  }
-}
-
-@include media("<=site-700") {
-  .header .header__links>li>a {
-    display: block;
-    padding: 8px 0;
-    font: 400 32px/1 var(--display);
-    font-weight: 370;
-    line-height: 1 !important;
-    color: var(--ink);
-    white-space: normal;
-  }
-}
-
-.header {
-  &__more ul {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    z-index: 30;
-    width: 12.5rem;
-    padding: 0.625rem 1.25rem;
-    background: var(--color-white);
-    border: 1px solid var(--line);
-    box-shadow: 0 0.75rem 1.875rem var(--color-grey-dark-1f302612);
-  }
-
-  /* logo2.png (1480x512, wider than the old 2263x1024): keep the old visual height, let the width follow the proportions */
-  .header__brand {
-    flex-shrink: 0;
-    width: auto;
-  }
-
-  .header__brand img {
-    width: auto;
-    max-width: none;
-    height: 4.8125rem;
-    object-fit: contain;
-  }
-}
-
-@include media("<=site-700") {
-  .header {
-    .header__brand {
-      width: auto;
-    }
-
-    .header__brand img {
-      height: 66px;
-    }
-  }
-}
-
-@include media("<=site-1120") {
-  /* mobile menu (Figma 479:1343): the free space is split in two equal springs above and below the list (auto margins),
-   so the list stays centred between the header and the bottom row; every link has the same 8px padding, so the pitch is constant */
-  .header {
-    nav.is-open {
-      gap: 0;
-    }
-
-    nav.is-open .header__links {
-      display: block;
-      flex: 0 0 auto;
-      margin: auto 0;
-    }
-
-    nav.is-open .header__tools {
+  @include media("<=site-1120") {
+    &__nav.is-open &__tools {
       display: flex;
       margin: 0;
     }
+  }
 
-    .header__links>li>a,
-    .header__links>li.header__extra>a {
-      padding: 8px 0;
-      line-height: 1.1 !important;
+  &__languages {
+    display: inline-flex;
+    gap: .375rem;
+    align-items: center;
+
+    @include media("<=site-700") {
+      gap: 6px;
+      font-size: 12px;
+      line-height: 1.366;
     }
   }
-}
 
-.page--photo .header {
-  height: var(--header-h);
-}
+  /* underlined: can be chosen; plain: the current language */
+  &__language {
+    display: inline-block;
+    padding: .625rem 0;
+    text-decoration: underline;
+    text-underline-offset: .25rem;
 
-/* ===== v3 home: load intro (class set in index.html, started by hero-v3.has-js once the photo is ready) =====
-   1) photo fades in while zooming out, 2) header fades in sliding down, 3) text block does the same.
-   Header and text move with `translate`, so the header's own hide/show transform stays independent. */
-html.is-intro .page--photo .header {
-  opacity: 0;
-}
-
-html.is-intro-running .page--photo .header {
-  animation: intro-drop .8s .5s var(--ease-soft) backwards;
-}
-
-@include media(">=site-701") {
-  /* ===== v3 header menu (Figma 1040:6576): About, Groups & workshops, Courses, Shop, Blog + "More"; logo 64px high at 1440 ===== */
-  .header {
-    .header__brand img {
-      height: 4rem;
+    &[aria-current] {
+      text-decoration: none;
     }
 
-    &__links>li>a,
-    &__more summary {
-      padding: .75rem 0;
-      font: 400 1rem/1 var(--display);
-      color: var(--ink);
-      text-transform: uppercase;
+    @include media("<=site-700") {
+      padding: 10px 0;
+      font-size: 12px;
+      line-height: 20px;
     }
 
-    &__more {
-      summary::after {
-        font-size: 1em;
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
+
+  /* "Log out" beside "My account": in the phone menu only (mix on .arrow-link) */
+  &__logout {
+    display: none;
+    padding: .625rem 0;
+
+    @include media("<=site-700") {
+      line-height: 1.366;
+
+      &:not([hidden]) {
+        display: inline-flex;
+        padding: 4px 0 3px;
+        margin-right: 16px;
+        margin-left: auto;
       }
-
-      li a {
-        font-size: 1.125rem;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-    }
-  }
-}
-
-@include media(">=site-1121") {
-  /* wide screens: the links sit in the middle of the page, whatever the widths of the logo and the tools */
-  .header__links {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    gap: 1.5rem;
-    margin: 0;
-    translate: -50% -50%;
-  }
-}
-
-@include media(">=site-1121", "<=site-1279") {
-  .header {
-    &__links {
-      gap: 1rem;
     }
 
-    &__links>li>a,
-    &__more summary {
-      font-size: .875rem;
+    @include hover-focus {
+      color: var(--color-terracotta);
     }
   }
-}
 
-@include media(">=site-1121", "<=site-1365") {
-  /* Turkish labels are longer: compact a step earlier, and tighter still on narrow laptops */
-  html:lang(tr) .header__links {
-    gap: 1rem;
-  }
-
-  html:lang(tr) .header__links>li>a,
-  html:lang(tr) .header__more summary {
-    font-size: .875rem;
-  }
-}
-
-@include media(">=site-1121", "<=site-1279") {
-  html:lang(tr) .header__links {
-    gap: .75rem;
-  }
-
-  html:lang(tr) .header__links>li>a,
-  html:lang(tr) .header__more summary {
+  /* small filled button */
+  &__login {
+    display: inline-block;
+    padding: .45rem 1rem;
     font-size: .8125rem;
+    line-height: 1.2;
+    color: var(--color-white);
+    background: var(--color-cocoa);
+    border: 1px solid var(--color-cocoa);
+
+    @include media("<=site-700") {
+      padding: 7px 16px;
+      font-size: 13px;
+      line-height: 16px;
+    }
+
+    @include hover-focus {
+      color: var(--color-white);
+      background: var(--color-red-dark-664843);
+      border-color: var(--color-red-dark-664843);
+    }
   }
 }
 
-@include media("<=site-700") {
-  .header {
-    &__links>li:nth-child(10) {
-      --i: 8;
+/* the menu button; .burger--exit is the "Close" link of the log in page (blocks/auth.scss) */
+.burger {
+  display: none;
+
+  @include media("<=site-1120") {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    margin-left: auto;
+    font-size: .75rem;
+    background: none;
+    border: 1px solid var(--line);
+  }
+
+  @include media("<=site-700") {
+    position: relative;
+    gap: 12px;
+    justify-content: space-between;
+    min-width: 82px;
+    height: 34px;
+    min-height: 0;
+    padding: 8px 12px;
+    font: 400 12px / 1 var(--sans);
+    line-height: 1.366;
+    color: var(--color-cocoa);
+    border: 1px solid var(--color-cocoa);
+    border-radius: 0;
+
+    /* 44px tap area around the 34px button */
+    &::after {
+      position: absolute;
+      inset: -5px;
+      content: "";
+    }
+  }
+
+  &__label {
+    @include media("<=site-700") {
+      line-height: 1;
     }
 
-    .header__links {
+    &--close {
+      display: none;
+    }
+  }
+
+  &__icon {
+    flex: none;
+
+    &--close {
+      display: none;
+    }
+  }
+
+  &[aria-expanded="true"] {
+    .burger__label--open,
+    .burger__icon--open {
+      display: none;
+    }
+
+    .burger__label--close {
+      display: inline;
+    }
+
+    .burger__icon--close {
       display: block;
-      flex: 0 0 auto;
-      padding: 18px var(--page-side-phone);
-      margin: 0;
+    }
+  }
+
+  &--exit {
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
+}
+
+/* phones: the page behind the open menu stays still; the items come in one after another */
+@include media("<=site-700") {
+  body:has(.header__nav.is-open) {
+    overflow: hidden;
+  }
+
+  .header {
+    &__nav.is-open &__item,
+    &__nav.is-open &__tools {
+      animation: menu-item-in .45s var(--ease-soft) both;
+      animation-delay: calc(var(--i, 0) * 55ms + 70ms);
     }
 
-    nav.is-open .header__tools {
+    &__nav.is-open &__tools {
       --i: 9;
     }
-  }
-}
 
-@include media(">=site-701") {
-  /* ===== header "More" dropdown: the same type as the main menu, at every width ===== */
-  .header .header__more li a {
-    padding: .75rem 0;
-    font: 400 1rem/1 var(--display);
-    color: var(--ink);
-    text-transform: uppercase;
-  }
-}
+    &__item {
+      &:nth-child(1) {
+        --i: 0;
+      }
 
-@include media(">=site-1121", "<=site-1279") {
-  .header .header__more li a {
-    font-size: .875rem;
-  }
-}
+      &:nth-child(2) {
+        --i: 1;
+      }
 
-@include media(">=site-1121", "<=site-1365") {
-  html:lang(tr) .header .header__more li a {
-    font-size: .875rem;
-  }
-}
+      &:nth-child(3) {
+        --i: 2;
+      }
 
-@include media(">=site-1121", "<=site-1279") {
-  html:lang(tr) .header .header__more li a {
-    font-size: .8125rem;
-  }
-}
+      &:nth-child(4) {
+        --i: 3;
+      }
 
-.header .header__more li a {
-  @include hover-focus {
-    color: var(--color-terracotta);
-  }
-}
+      &:nth-child(5) {
+        --i: 4;
+      }
 
-@include media("<=site-1120") {
-  /* open burger menu: one solid light screen, the strip under the logo included */
-  .header:has(nav.is-open),
-  .page--photo .header:has(nav.is-open) {
-    background: var(--color-cream);
-    backdrop-filter: none;
-  }
-}
+      &:nth-child(7) {
+        --i: 5;
+      }
 
-@include media("<=site-700") {
-  .header nav.is-open {
-    height: calc(100dvh - 88px);
+      &:nth-child(8) {
+        --i: 6;
+      }
+
+      &:nth-child(9) {
+        --i: 7;
+      }
+
+      &:nth-child(10) {
+        --i: 8;
+      }
+    }
   }
 
-  /* menu opening: items fade in with a small upward shift, one after another */
+  .is-still .header__nav.is-open .header__item,
+  .is-still .header__nav.is-open .header__tools {
+    animation: none;
+  }
+
   @keyframes menu-item-in {
     from {
       opacity: 0;
@@ -734,19 +615,5 @@ html.is-intro-running .page--photo .header {
   from {
     opacity: 0;
     translate: 0 -1.25rem;
-  }
-}
-
-/* "Log out" beside "My account": in the phone menu only (mix on .arrow-link) */
-.header__tools a.header__logout {
-  display: none;
-}
-
-@include media("<=site-700") {
-  .header .header__tools a.header__logout:not([hidden]) {
-    display: inline-flex;
-    padding: 4px 0 3px;
-    margin-right: 16px;
-    margin-left: auto;
   }
 }
