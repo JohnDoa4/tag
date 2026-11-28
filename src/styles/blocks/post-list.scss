@@ -135,13 +135,11 @@
   }
 
   &__arrow {
-    img.arrow {
-      width: 1rem;
-      height: 1rem;
+    .arrow {
       margin: 0;
     }
 
-    &--prev img.arrow {
+    &--prev .arrow {
       rotate: 180deg;
     }
 

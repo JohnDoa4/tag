@@ -1,0 +1,12 @@
+/*
+  The arrow icon: <img class="arrow" src="…/arrow.png" alt="" width="16" height="16">.
+  A 16px picture in the line of text; a block that places or colours it does so through its own selector.
+*/
+.arrow {
+  display: inline-block;
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-left: .25rem;
+  vertical-align: -.2em;
+}

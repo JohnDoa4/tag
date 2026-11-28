@@ -10,8 +10,7 @@
   .back-button   round "back" button
   .action-row    a button with a link beside it
 
-  The arrow picture is shared by many blocks and is styled in blocks/misc.scss; its !important there still forces
-  the !important below.
+  The arrow picture is its own component (arrow.scss).
 */
 .text-link {
   display: inline-block;
@@ -43,13 +42,8 @@
   border-radius: 50%;
 
   .arrow {
+    display: block;
     margin: 0;
-    vertical-align: middle;
-  }
-
-  img.arrow {
-    display: block !important;
-    margin: 0 !important;
     vertical-align: middle;
   }
 
@@ -58,8 +52,8 @@
     color: white;
     background: var(--accent);
 
-    img.arrow {
-      filter: brightness(0) invert(1) !important;
+    .arrow {
+      filter: brightness(0) invert(1);
     }
   }
 }
@@ -85,9 +79,7 @@
     display: none;
   }
 
-  img.arrow {
-    @include size(1rem);
-
+  .arrow {
     margin: 0;
   }
 
@@ -180,8 +172,8 @@
   border-radius: 50%;
   transition: background-color .5s ease, border-color .5s ease;
 
-  img.arrow {
-    margin: 0 !important;
+  .arrow {
+    margin: 0;
     transform: scaleX(-1);
     transition: filter .5s ease;
   }
@@ -190,8 +182,8 @@
     background: var(--color-olive);
     border-color: var(--color-olive);
 
-    img.arrow {
-      filter: brightness(0) invert(1) !important;
+    .arrow {
+      filter: brightness(0) invert(1);
     }
   }
 }

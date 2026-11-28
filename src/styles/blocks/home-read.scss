@@ -10,7 +10,7 @@
     color: var(--muted);
   }
 
-  img {
+  &__image {
     margin-bottom: 1.375rem;
     object-fit: cover;
     mix-blend-mode: normal;
@@ -61,7 +61,7 @@
   grid-template-columns: repeat(4,1fr);
   gap: var(--card-space);
 
-  img {
+  &__image {
     max-height: none;
     aspect-ratio: 4/5;
   }
@@ -75,7 +75,7 @@
 
 @include media("<=site-700") {
   .recommendations {
-    img {
+    &__image {
       width: 100%;
       height: auto;
       aspect-ratio: 4/5;

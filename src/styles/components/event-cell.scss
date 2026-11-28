@@ -72,36 +72,23 @@
   border-radius: 50%;
   transition: background-color .5s ease,border-color .5s ease;
 
-  img.arrow {
-    margin: 0 !important;
+  .arrow {
+    margin: 0;
     transition: filter .5s ease;
   }
 }
 
 /* hover and keyboard focus: light card, photo zooms inside its frame, green button with a white arrow */
 .event-cell {
-  &--card:focus-visible .event-go {
-    background: var(--color-olive);
-    border-color: var(--color-olive);
-  }
-
-  &--card:focus-visible .event-go img.arrow {
-    filter: brightness(0) invert(1) !important;
-  }
-
   &--card {
     @include hover-focus {
       .event-go {
         background: var(--color-olive);
         border-color: var(--color-olive);
       }
-    }
-  }
 
-  &--card {
-    @include hover-focus {
-      .event-go img.arrow {
-        filter: brightness(0) invert(1) !important;
+      .event-go .arrow {
+        filter: brightness(0) invert(1);
       }
     }
   }

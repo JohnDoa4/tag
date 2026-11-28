@@ -129,7 +129,7 @@ body:has(#lightbox[open]) {
       right: 1.5rem;
     }
 
-    &--prev img.arrow {
+    &--prev .arrow {
       transform: scaleX(-1);
     }
   }

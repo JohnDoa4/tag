@@ -277,43 +277,22 @@
     &>.event-cell__end {
       margin-top: 4px;
     }
-
-    /* the Groups cell answers to pointer and keyboard the same way the cards do */
-    &:focus-visible {
-      background: var(--color-ivory);
-    }
-
-    &:focus-visible .event-go {
-      background: var(--color-olive);
-      border-color: var(--color-olive);
-    }
-
-    &:focus-visible .event-go img.arrow {
-      filter: brightness(0) invert(1) !important;
-    }
   }
 }
 
 @include media("<=site-700") {
+  /* the Groups cell answers to pointer and keyboard the same way the cards do */
   .group-row {
     @include hover-focus {
       background: var(--color-ivory);
-    }
-  }
 
-  .group-row {
-    @include hover-focus {
       .event-go {
         background: var(--color-olive);
         border-color: var(--color-olive);
       }
-    }
-  }
 
-  .group-row {
-    @include hover-focus {
-      .event-go img.arrow {
-        filter: brightness(0) invert(1) !important;
+      .event-go .arrow {
+        filter: brightness(0) invert(1);
       }
     }
   }
