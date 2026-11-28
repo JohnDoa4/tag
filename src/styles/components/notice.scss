@@ -7,24 +7,24 @@
   color: var(--ink);
   overflow-wrap: anywhere;
   border: 1px solid var(--line);
-}
 
-.notice[hidden] {
-  display: none;
-}
+  &[hidden] {
+    display: none;
+  }
 
-.notice--error {
-  color: var(--color-error-dark);
-  background: var(--color-error-soft);
-  border-color: var(--color-error-line);
-}
+  &--error {
+    color: var(--color-error-dark);
+    background: var(--color-error-soft);
+    border-color: var(--color-error-line);
+  }
 
-.notice--ok {
-  background: var(--color-sand);
-}
+  &--ok {
+    background: var(--color-sand);
+  }
 
-.notice.is-shaking {
-  animation: shake .4s;
+  &.is-shaking {
+    animation: shake .4s;
+  }
 }
 
 .is-still .notice.is-shaking {

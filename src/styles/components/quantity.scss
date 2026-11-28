@@ -3,27 +3,27 @@
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--ink);
+
+  &__step {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    font: 400 1.25rem/1 var(--sans);
+    color: var(--ink);
+    cursor: pointer;
+    background: none;
+    border: 0;
+  }
+
+  &__value {
+    min-width: 2.5rem;
+    font: 400 1rem/1 var(--sans);
+    color: var(--ink);
+    text-align: center;
+  }
 }
 
-.quantity__step {
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  font: 400 1.25rem/1 var(--sans);
-  color: var(--ink);
-  cursor: pointer;
-  background: none;
-  border: 0;
-}
-
-.quantity__value {
-  min-width: 2.5rem;
-  font: 400 1rem/1 var(--sans);
-  color: var(--ink);
-  text-align: center;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .quantity__step:hover {
     color: var(--color-terracotta);
   }

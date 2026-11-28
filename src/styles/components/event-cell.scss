@@ -1,7 +1,6 @@
 @use "abstracts" as *;
 
 /* Event cell, date, price, tags */
-
 .event-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -9,57 +8,59 @@
   padding: 0;
   margin: 0;
   list-style: none;
-}
 
-.event-grid>li {
-  display: flex;
+  &>li {
+    display: flex;
+  }
 }
 
 /* the frame, the light hover and the picture zoom come from cell.css */
-.event-cell--card {
-  min-height: 32.5rem;
-  color: var(--ink);
-}
+.event-cell {
+  &--card {
+    min-height: 32.5rem;
+    color: var(--ink);
+  }
 
-.event-cell__top {
-  display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
-}
+  &__top {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
 
-.event-cell__photo {
-  flex: 1;
-  min-width: 0;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-}
+  &__photo {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 4/5;
+    overflow: hidden;
 
-.event-cell__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .8s var(--ease-soft);
-}
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .8s var(--ease-soft);
+    }
+  }
 
-.event-cell__copy {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: .5rem;
-}
+  &__copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: .5rem;
+  }
 
-.event-cell__kind {
-  margin: 0;
-}
+  &__kind {
+    margin: 0;
+  }
 
-.event-cell__copy h3 {
-  margin: 0;
-}
+  &__copy h3 {
+    margin: 0;
+  }
 
-.event-cell__foot {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
+  &__foot {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+  }
 }
 
 .event-go {
@@ -70,31 +71,35 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   transition: background-color .5s ease,border-color .5s ease;
-}
 
-.event-go img.arrow {
-  margin: 0 !important;
-  transition: filter .5s ease;
+  img.arrow {
+    margin: 0 !important;
+    transition: filter .5s ease;
+  }
 }
 
 /* hover and keyboard focus: light card, photo zooms inside its frame, green button with a white arrow */
-.event-cell--card:focus-visible .event-go {
-  background: var(--color-olive);
-  border-color: var(--color-olive);
-}
-
-.event-cell--card:focus-visible .event-go img.arrow {
-  filter: brightness(0) invert(1) !important;
-}
-
-@media(hover:hover) {
-  .event-cell--card:hover .event-go {
+.event-cell {
+  &--card:focus-visible .event-go {
     background: var(--color-olive);
     border-color: var(--color-olive);
   }
 
-  .event-cell--card:hover .event-go img.arrow {
+  &--card:focus-visible .event-go img.arrow {
     filter: brightness(0) invert(1) !important;
+  }
+}
+
+@media (hover:hover) {
+  .event-cell {
+    &--card:hover .event-go {
+      background: var(--color-olive);
+      border-color: var(--color-olive);
+    }
+
+    &--card:hover .event-go img.arrow {
+      filter: brightness(0) invert(1) !important;
+    }
   }
 }
 
@@ -104,16 +109,18 @@
 }
 
 @include media("<=site-1320") {
-  .event-cell--card {
-    min-height: 0;
-  }
+  .event-cell {
+    &--card {
+      min-height: 0;
+    }
 
-  .event-cell__top {
-    gap: 1rem;
-  }
+    &__top {
+      gap: 1rem;
+    }
 
-  .event-cell__foot {
-    gap: .75rem;
+    &__foot {
+      gap: .75rem;
+    }
   }
 }
 
@@ -129,13 +136,17 @@
   display: none;
 }
 
-.event-cell__photo.is-art {
-  background: var(--color-grey-light-f4f3ea);
-}
+.event-cell {
+  &__photo {
+    &.is-art {
+      background: var(--color-grey-light-f4f3ea);
+    }
 
-.event-cell__photo.is-art img {
-  padding: .75rem;
-  object-fit: contain;
+    &.is-art img {
+      padding: .75rem;
+      object-fit: contain;
+    }
+  }
 }
 
 /* ===== event date and time: one element for every event cell (home, Calendar, Groups; later filled by the admin panel).
@@ -149,30 +160,30 @@
   width: 5rem;
   color: var(--ink);
   white-space: nowrap;
-}
 
-.event-date strong {
-  font: 350 4rem/1.1 var(--display);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -.02em;
-}
+  strong {
+    font: 350 4rem/1.1 var(--display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+  }
 
-.event-date b {
-  font: 600 .75rem/1 var(--sans);
-}
+  b {
+    font: 600 .75rem/1 var(--sans);
+  }
 
-.event-date span {
-  font: 400 .75rem/1 var(--sans);
+  span {
+    font: 400 .75rem/1 var(--sans);
+  }
 }
 
 @include media("<=site-1320") {
   .event-date {
     flex-basis: 4rem;
     width: 4rem;
-  }
 
-  .event-date strong {
-    font-size: 3rem;
+    strong {
+      font-size: 3rem;
+    }
   }
 }
 
@@ -232,15 +243,15 @@ main .tag.tag>.tag__logo {
   color: var(--ink);
   letter-spacing: -.02em;
   white-space: nowrap;
-}
 
-.event-cost.is-free {
-  color: var(--color-pine);
-}
+  &.is-free {
+    color: var(--color-pine);
+  }
 
-.event-cost small {
-  font: 400 .75rem/1 var(--sans);
-  letter-spacing: 0;
+  small {
+    font: 400 .75rem/1 var(--sans);
+    letter-spacing: 0;
+  }
 }
 
 @include media("<=site-700") {
@@ -272,70 +283,76 @@ main .tag.tag>.tag__logo {
     grid-template-columns: minmax(0,1fr);
   }
 
-  .event-cell--card .event-cell__copy {
-    flex: 0 0 auto;
-    gap: 8px;
-  }
+  .event-cell {
+    &--card .event-cell__copy {
+      flex: 0 0 auto;
+      gap: 8px;
+    }
 
-  .event-cell--card .event-cell__foot {
-    gap: 12px;
-    margin-top: auto;
-  }
+    &--card .event-cell__foot {
+      gap: 12px;
+      margin-top: auto;
+    }
 
-  .event-cell.group-row {
-    gap: 8px 16px;
-  }
+    &.group-row {
+      gap: 8px 16px;
+    }
 
-  .event-cell__end {
-    gap: 12px;
-  }
+    &__end {
+      gap: 12px;
+    }
 
-  .event-cell .event-go {
-    display: grid;
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
+    .event-go {
+      display: grid;
+      flex: 0 0 40px;
+      width: 40px;
+      height: 40px;
+    }
   }
 }
 
 @include media(">=site-701", "<=site-1320") {
   /* narrow three-column cards: a long price ("/ course") must not push the arrow circle out of the frame */
-  .event-cell--card .event-cell__foot {
-    gap: .5rem;
-  }
+  .event-cell {
+    &--card .event-cell__foot {
+      gap: .5rem;
+    }
 
-  .event-cell--card .event-cost small {
-    display: block;
-    text-align: right;
+    &--card .event-cost small {
+      display: block;
+      text-align: right;
+    }
   }
 }
 
 /* a smaller day number, for rows of a table (orders): the block title size, in a narrower column */
-.event-date.event-date--compact {
-  flex-basis: 4rem;
-  width: 4rem;
-}
+.event-date {
+  &.event-date--compact {
+    flex-basis: 4rem;
+    width: 4rem;
+  }
 
-.event-date--compact strong {
-  font-size: var(--title-block);
-}
+  &--compact strong {
+    font-size: var(--title-block);
+  }
 
-/* the same element as a tag lying on a picture: blog cards ("14 NOV 15:24") */
-.event-date.event-date--badge {
-  flex: none;
-  flex-direction: row;
-  gap: .25rem;
-  align-items: center;
-  width: auto;
-  padding: .5rem;
-  color: var(--color-cream);
-  background: var(--color-olive);
-}
+  /* the same element as a tag lying on a picture: blog cards ("14 NOV 15:24") */
+  &.event-date--badge {
+    flex: none;
+    flex-direction: row;
+    gap: .25rem;
+    align-items: center;
+    width: auto;
+    padding: .5rem;
+    color: var(--color-cream);
+    background: var(--color-olive);
+  }
 
-.event-date.event-date--badge strong {
-  font-size: var(--title-minor);
-}
+  &.event-date--badge strong {
+    font-size: var(--title-minor);
+  }
 
-.event-date.event-date--badge span {
-  font-weight: 600;
+  &.event-date--badge span {
+    font-weight: 600;
+  }
 }

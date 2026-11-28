@@ -3,63 +3,66 @@
 /* Title block of a page without a photo: breadcrumbs (with an optional back button), small label, title, lead.
    A section space above and below the title; the block after it adds no room of its own.
    <div class="page-head" data-intro>: the header and this block arrive with the same timings as on photo pages. */
-.page--plain {
-  --header-h: 6.25rem;
+.page {
+  &--plain {
+    --header-h: 6.25rem;
+  }
+
+  &--plain .header {
+    height: var(--header-h);
+  }
 }
 
-.page--plain .header {
-  height: var(--header-h);
+.page-head {
+  &__nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    min-height: 2.875rem;
+    padding: 1rem var(--page-side) 0;
+  }
+
+  /* mix on .crumbs */
+  &__crumbs {
+    --crumbs-mark: var(--ink);
+
+    margin: 0;
+    font-size: .875rem;
+    color: var(--ink);
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--label-space);
+    align-items: center;
+    padding: var(--section-space) var(--page-side);
+    text-align: center;
+  }
+
+  .page-head__eyebrow {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .page-head__heading {
+    margin: 0;
+    color: var(--color-olive);
+    text-wrap: balance;
+  }
+
+  &__lead {
+    margin: 0;
+    font: 400 1.125rem/1.5 var(--sans);
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  &--back .page-head__nav {
+    min-height: 5rem;
+    padding-block: 1rem;
+  }
 }
-
-.page-head__nav {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
-  min-height: 2.875rem;
-  padding: 1rem var(--page-side) 0;
-}
-
-/* mix on .crumbs */
-.page-head__crumbs {
-  --crumbs-mark: var(--ink);
-
-  margin: 0;
-  font-size: .875rem;
-  color: var(--ink);
-}
-
-.page-head__title {
-  display: flex;
-  flex-direction: column;
-  gap: var(--label-space);
-  align-items: center;
-  padding: var(--section-space) var(--page-side);
-  text-align: center;
-}
-
-.page-head .page-head__eyebrow {
-  margin: 0;
-  color: var(--muted);
-}
-
-.page-head .page-head__heading {
-  margin: 0;
-  color: var(--color-olive);
-  text-wrap: balance;
-}
-
-.page-head__lead {
-  margin: 0;
-  font: 400 1.125rem/1.5 var(--sans);
-  color: var(--ink);
-  text-wrap: pretty;
-}
-
-.page-head--back .page-head__nav {
-  min-height: 5rem;
-  padding-block: 1rem;
-}
-
 
 html.is-intro .page--plain .header,
 html.is-intro .page--plain .page__main {
@@ -79,7 +82,9 @@ html.is-intro-running .page--plain .page__main>:not(.page-head) {
 }
 
 @keyframes page-head-fade {
-  from { opacity: 0; }
+  from {
+    opacity: 0;
+  }
 }
 
 @include media("<=site-1100") {
@@ -96,21 +101,23 @@ html.is-intro-running .page--plain .page__main>:not(.page-head) {
 
   /* phones: the same room above and below the title on every such page. The breadcrumbs are hidden, so without a
      back button their row takes no room, and the block after the title adds no room of its own. */
-  .page-head__nav {
-    min-height: 0;
-    padding: 0 var(--page-side-phone);
-  }
+  .page-head {
+    &__nav {
+      min-height: 0;
+      padding: 0 var(--page-side-phone);
+    }
 
-  .page-head--back .page-head__nav {
-    min-height: 0;
-    padding-block: 16px 0;
-  }
+    &--back .page-head__nav {
+      min-height: 0;
+      padding-block: 16px 0;
+    }
 
-  .page-head__title {
-    padding: var(--section-space-phone) var(--page-side-phone);
-  }
+    &__title {
+      padding: var(--section-space-phone) var(--page-side-phone);
+    }
 
-  .page-head__lead {
-    font-size: 14px;
+    &__lead {
+      font-size: 14px;
+    }
   }
 }

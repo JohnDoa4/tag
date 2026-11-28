@@ -6,33 +6,33 @@
   max-width: 112.5rem;
   padding: 0 var(--page-side) var(--section-space);
   margin-inline: auto;
-}
 
-.catalog__list {
-  --catalog-gap: var(--card-space);
+  &__list {
+    --catalog-gap: var(--card-space);
 
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--catalog-gap);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--catalog-gap);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
 
-.catalog__item {
-  display: flex;
-  flex: 1 1 calc((100% - var(--catalog-gap) * 2 - .01rem) / 3);
-  min-width: 0;
-}
+  &__item {
+    display: flex;
+    flex: 1 1 calc((100% - var(--catalog-gap) * 2 - .01rem) / 3);
+    min-width: 0;
 
-.catalog__item:nth-last-child(4):nth-child(3n+1),
-.catalog__item:nth-last-child(4):nth-child(3n+1)~.catalog__item {
-  flex-basis: calc((100% - var(--catalog-gap) - .01rem) / 2);
-}
+    &:nth-last-child(4):nth-child(3n+1),
+    &:nth-last-child(4):nth-child(3n+1)~.catalog__item {
+      flex-basis: calc((100% - var(--catalog-gap) - .01rem) / 2);
+    }
 
-.catalog__item:only-child {
-  flex: 0 1 calc((100% - var(--catalog-gap) - .01rem) / 2);
-  margin-inline: auto;
+    &:only-child {
+      flex: 0 1 calc((100% - var(--catalog-gap) - .01rem) / 2);
+      margin-inline: auto;
+    }
+  }
 }
 
 @include media("<=site-1100") {
@@ -45,17 +45,17 @@
   /* the room above comes from the title block (page-head.css) */
   .catalog {
     padding: 0 var(--page-side-phone) var(--section-space-phone);
-  }
 
-  .catalog__list {
-    flex-flow: column nowrap;
-  }
+    &__list {
+      flex-flow: column nowrap;
+    }
 
-  .catalog__item,
-  .catalog__item:nth-last-child(4):nth-child(3n+1),
-  .catalog__item:nth-last-child(4):nth-child(3n+1)~.catalog__item,
-  .catalog__item:only-child {
-    flex: 0 0 auto;
-    margin-inline: 0;
+    &__item,
+    &__item:nth-last-child(4):nth-child(3n+1),
+    &__item:nth-last-child(4):nth-child(3n+1)~.catalog__item,
+    &__item:only-child {
+      flex: 0 0 auto;
+      margin-inline: 0;
+    }
   }
 }

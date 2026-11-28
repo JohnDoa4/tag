@@ -28,139 +28,141 @@
   margin-top: calc(var(--header-h) * -1);
   overflow: clip;
   isolation: isolate;
-}
 
-/* photo and flare are CSS backgrounds: they cannot be selected or dragged */
-.hero__art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  user-select: none;
-}
-
-.hero__bg {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: url("../../images/hero-garden.jpg") 50% 50%/cover no-repeat;
-  will-change: transform;
-}
-
-.hero__flare {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  width: max(100%,90rem);
-  aspect-ratio: 1;
-  background: url("../../images/hero-flare.png") 50% 50% / 100% 100% no-repeat;
-  transform: translate(-50%,-50%);
-  will-change: transform;
-}
-
-.hero__copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  max-width: 47.5rem;
-  padding: 2.5rem;
-  color: var(--color-white);
-  text-align: center;
-}
-
-.hero__copy .eyebrow {
-  margin: 0;
-  color: var(--color-white);
-}
-
-.hero__copy h1 {
-  margin: 1rem 0 0;
-  white-space: nowrap;
-}
-
-.hero__intro {
-  margin: 1rem 0 0;
-  font: 400 1.6875rem/1 var(--display);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  align-items: center;
-  justify-content: center;
-  min-height: 4.5625rem;
-  padding-top: 1.375rem;
-}
-
-.hero__button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: .25rem 1.5rem 0;
-  font: 400 .75rem/1 var(--display);
-  color: var(--color-olive);
-  text-transform: uppercase;
-  background: var(--color-white);
-}
-
-.hero__link {
-  padding: .5rem 0 .5625rem;
-  font: 400 .875rem/1 var(--sans);
-  border-bottom: 1px solid var(--color-white);
-}
-
-.hero :focus-visible {
-  outline: 2px solid var(--color-white);
-  outline-offset: 3px;
-}
-
-@media(hover:hover) {
-  .hero__button:hover {
-    background: var(--color-cream);
+  /* photo and flare are CSS backgrounds: they cannot be selected or dragged */
+  &__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
   }
 
-  .hero__link:hover {
-    border-bottom-width: 2px;
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url("../../images/hero-garden.jpg") 50% 50%/cover no-repeat;
+    will-change: transform;
+  }
+
+  &__flare {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: max(100%,90rem);
+    aspect-ratio: 1;
+    background: url("../../images/hero-flare.png") 50% 50% / 100% 100% no-repeat;
+    transform: translate(-50%,-50%);
+    will-change: transform;
+  }
+
+  &__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 47.5rem;
+    padding: 2.5rem;
+    color: var(--color-white);
+    text-align: center;
+
+    .eyebrow {
+      margin: 0;
+      color: var(--color-white);
+    }
+
+    h1 {
+      margin: 1rem 0 0;
+      white-space: nowrap;
+    }
+  }
+
+  &__intro {
+    margin: 1rem 0 0;
+    font: 400 1.6875rem/1 var(--display);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 4.5625rem;
+    padding-top: 1.375rem;
+  }
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: .25rem 1.5rem 0;
+    font: 400 .75rem/1 var(--display);
+    color: var(--color-olive);
+    text-transform: uppercase;
+    background: var(--color-white);
+  }
+
+  &__link {
+    padding: .5rem 0 .5625rem;
+    font: 400 .875rem/1 var(--sans);
+    border-bottom: 1px solid var(--color-white);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+  }
+}
+
+@media (hover:hover) {
+  .hero {
+    &__button:hover {
+      background: var(--color-cream);
+    }
+
+    &__link:hover {
+      border-bottom-width: 2px;
+    }
   }
 }
 
 @include media("<=site-700") {
   .hero {
     --hero-h: max(560px,100svh);
-  }
 
-  .hero__flare {
-    width: max(100vw,100svh);
-  }
+    &__flare {
+      width: max(100vw,100svh);
+    }
 
-  .hero__copy {
-    padding: 24px 20px 40px;
-  }
+    &__copy {
+      padding: 24px 20px 40px;
 
-  .hero__copy h1 {
-    text-wrap: balance;
-    white-space: normal;
-  }
+      h1 {
+        text-wrap: balance;
+        white-space: normal;
+      }
 
-  .hero__copy h1 br {
-    display: none;
-  }
+      h1 br {
+        display: none;
+      }
+    }
 
-  .hero__intro {
-    font-size: 20px;
-    line-height: 1.2 !important;
-    text-wrap: balance;
-  }
+    &__intro {
+      font-size: 20px;
+      line-height: 1.2 !important;
+      text-wrap: balance;
+    }
 
-  .hero__link {
-    font-size: 14px;
-  }
+    &__link {
+      font-size: 14px;
+    }
 
-  .hero__button {
-    font-size: 12px;
+    &__button {
+      font-size: 12px;
+    }
   }
 }
 
@@ -171,22 +173,22 @@
   .hero {
     view-timeline-inset: 0;
     view-timeline-name: --hero;
-  }
 
-  /* the name stays inside the shorthand: the build's minifier turns a nameless "animation: linear both" into "none" */
-  .hero__bg {
-    animation: home-hero-lag linear both;
-  }
+    /* the name stays inside the shorthand: the build's minifier turns a nameless "animation: linear both" into "none" */
+    &__bg {
+      animation: home-hero-lag linear both;
+    }
 
-  .hero__flare {
-    animation: home-hero-turn linear both;
-  }
+    &__flare {
+      animation: home-hero-turn linear both;
+    }
 
-  /* after the shorthands, which would reset the timeline */
-  .hero__bg,
-  .hero__flare {
-    animation-timeline: --hero;
-    animation-range: exit-crossing 0% exit-crossing 100%;
+    /* after the shorthands, which would reset the timeline */
+    &__bg,
+    &__flare {
+      animation-timeline: --hero;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+    }
   }
 }
 
@@ -222,38 +224,42 @@ html:not(.is-intro):not(.is-intro-running) .hero {
   background-image: url("../../images/hero-arches.jpg");
 }
 
-.page--photo .hero .hero__crumbs {
-  position: absolute;
-  top: 10rem;
-  left: var(--gutter);
-  gap: .5rem;
-  margin: 0;
-  font-size: .875rem;
-  line-height: 1;
-  color: var(--color-white);
+.page {
+  &--photo .hero .hero__crumbs {
+    position: absolute;
+    top: 10rem;
+    left: var(--gutter);
+    gap: .5rem;
+    margin: 0;
+    font-size: .875rem;
+    line-height: 1;
+    color: var(--color-white);
+  }
+
+  &--photo .hero .hero__crumbs li+li::before {
+    color: var(--color-white);
+  }
 }
 
-.page--photo .hero .hero__crumbs li+li::before {
-  color: var(--color-white);
-}
+.hero {
+  &--inner .hero__copy {
+    padding: 5rem 2.5rem;
+  }
 
-.hero--inner .hero__copy {
-  padding: 5rem 2.5rem;
-}
+  &--inner .hero__copy h1 {
+    max-width: none;
+    color: var(--color-white);
+  }
 
-.hero--inner .hero__copy h1 {
-  max-width: none;
-  color: var(--color-white);
-}
+  &.hero--fold {
+    --hero-h: max(30rem,100svh);
 
-.hero.hero--fold {
-  --hero-h: max(30rem,100svh);
+    transition: height 1s var(--ease-fold);
+  }
 
-  transition: height 1s var(--ease-fold);
-}
-
-.hero.hero--fold.is-compact {
-  --hero-h: max(30rem,min(58.3333vw,calc(100svh - 7.5rem)));
+  &.hero--fold.is-compact {
+    --hero-h: max(30rem,min(58.3333vw,calc(100svh - 7.5rem)));
+  }
 }
 
 .is-still .hero.hero--fold {
@@ -266,29 +272,33 @@ html:not(.is-intro):not(.is-intro-running) .hero {
     font-size: 13px;
   }
 
-  .hero.hero--fold {
-    --hero-h: max(480px,100svh);
-  }
+  .hero {
+    &.hero--fold {
+      --hero-h: max(480px,100svh);
+    }
 
-  /* phones: after the fold the same strip of content (161px, as on a 667px screen) stays under the hero;
+    /* phones: after the fold the same strip of content (161px, as on a 667px screen) stays under the hero;
      whatever a taller screen adds goes to the picture */
-  .hero.hero--fold.is-compact {
-    --hero-h: max(480px,calc(100svh - 161px));
-  }
+    &.hero--fold.is-compact {
+      --hero-h: max(480px,calc(100svh - 161px));
+    }
 
-  .hero--inner .hero__copy {
-    padding: 24px 20px 40px;
+    &--inner .hero__copy {
+      padding: 24px 20px 40px;
+    }
   }
 }
 
 /* ===== v3 Groups & workshops (Figma 654:330): pottery hero, three filter chips, three blocks of events ===== */
-.hero--groups .hero__bg {
-  background-image: url("../../images/hero-pottery.jpg");
-}
+.hero {
+  &--groups .hero__bg {
+    background-image: url("../../images/hero-pottery.jpg");
+  }
 
-/* ===== v3 event page (Figma 653:330): photo hero with a back button, facts, article + sticky ticket, more events ===== */
-.hero--event .hero__bg {
-  background-image: url("../../images/hero-mosaic.jpg");
+  /* ===== v3 event page (Figma 653:330): photo hero with a back button, facts, article + sticky ticket, more events ===== */
+  &--event .hero__bg {
+    background-image: url("../../images/hero-mosaic.jpg");
+  }
 }
 
 .page--photo .hero .hero__back-row {
@@ -400,31 +410,33 @@ html.is-intro-running .hero__copy.hero__copy--plate {
 }
 
 /* ===== About (Figma 659:330) ===== */
-.hero--about .hero__bg {
-  inset: 0 -5.5556%;
-  background-image: url("../../images/hero-about.jpg");
-}
+.hero {
+  &--about .hero__bg {
+    inset: 0 -5.5556%;
+    background-image: url("../../images/hero-about.jpg");
+  }
 
-/* ===== Contact (Figma 1321:27012) ===== */
-.hero--contact .hero__bg {
-  inset: 0 -7.1181%;
-  background-image: url("../../images/hero-contact.jpg");
-  background-position: 50% 40%;
-}
+  /* ===== Contact (Figma 1321:27012) ===== */
+  &--contact .hero__bg {
+    inset: 0 -7.1181%;
+    background-image: url("../../images/hero-contact.jpg");
+    background-position: 50% 40%;
+  }
 
-/* ===== Psychotherapy (Figma 747:330) ===== */
+  /* ===== Psychotherapy (Figma 747:330) ===== */
 
-/* the book on the stump sits a little higher than centre, as in the mockup */
-.hero--psychotherapy .hero__bg {
-  inset: 0 -.625%;
-  background-image: url("../../images/hero-psychotherapy.jpg");
-  background-position: 50% 8%;
-}
+  /* the book on the stump sits a little higher than centre, as in the mockup */
+  &--psychotherapy .hero__bg {
+    inset: 0 -.625%;
+    background-image: url("../../images/hero-psychotherapy.jpg");
+    background-position: 50% 8%;
+  }
 
-/* ===== Read with us (Figma 661:330) ===== */
-.hero--read .hero__bg {
-  inset: 0 -5.5556%;
-  background-image: url("../../images/hero-read.jpg");
+  /* ===== Read with us (Figma 661:330) ===== */
+  &--read .hero__bg {
+    inset: 0 -5.5556%;
+    background-image: url("../../images/hero-read.jpg");
+  }
 }
 
 .page h1 {
@@ -441,46 +453,58 @@ html.is-intro-running .hero__copy.hero__copy--plate {
   font-size: .75rem;
   color: var(--muted);
   list-style: none;
+
+  li+li::before {
+    margin-inline-end: .5rem;
+    color: var(--crumbs-mark,var(--line));
+    content: '/';
+  }
+
+  a {
+    border-bottom: 1px solid transparent;
+    transition: border-color .18s ease;
+  }
 }
 
-.crumbs li+li::before {
-  margin-inline-end: .5rem;
-  color: var(--crumbs-mark,var(--line));
-  content: '/';
-}
-
-.crumbs a {
-  border-bottom: 1px solid transparent;
-  transition: border-color .18s ease;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .crumbs a:hover {
     border-color: var(--muted);
   }
 }
 
-.page--calendar .crumbs,
-.page--inner:where(.has-calendar) .crumbs {
-  gap: .5rem;
-  margin: 0;
-  font-size: .875rem;
-  color: var(--ink);
-}
+.page {
+  &--calendar .crumbs,
+  &--inner:where(.has-calendar) .crumbs {
+    gap: .5rem;
+    margin: 0;
+    font-size: .875rem;
+    color: var(--ink);
+  }
 
-.page--calendar .crumbs li+li::before,
-.page--inner:where(.has-calendar) .crumbs li+li::before {
-  color: var(--ink);
+  &--calendar .crumbs li+li::before,
+  &--inner:where(.has-calendar) .crumbs li+li::before {
+    color: var(--ink);
+  }
 }
 
 @keyframes home-hero-lag {
-  from { transform: translate3d(0,0,0); }
-  to { transform: translate3d(0,70%,0); }
+  from {
+    transform: translate3d(0,0,0);
+  }
+
+  to {
+    transform: translate3d(0,70%,0);
+  }
 }
 
 @keyframes home-hero-turn {
-  from { transform: translate(-50%,-50%) rotate(0deg); }
-  to { transform: translate(-50%,-50%) rotate(90deg); }
+  from {
+    transform: translate(-50%,-50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%,-50%) rotate(90deg);
+  }
 }
 
 @keyframes intro-zoom {

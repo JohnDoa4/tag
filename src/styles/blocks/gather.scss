@@ -1,7 +1,6 @@
 @use "abstracts" as *;
 
 /* Title row of a gatherings block */
-
 @include media(">=site-701") {
   #calendar {
     padding-top: 0;
@@ -27,26 +26,28 @@
   padding: var(--section-space) var(--page-side);
 }
 
-.gatherings__top {
-  display: flex;
-  flex-direction: column;
-  gap: var(--label-space);
-}
+.gatherings {
+  &__top {
+    display: flex;
+    flex-direction: column;
+    gap: var(--label-space);
+  }
 
-.gatherings__eyebrow {
-  margin: 0;
-  color: var(--ink);
-}
+  &__eyebrow {
+    margin: 0;
+    color: var(--ink);
+  }
 
-.gatherings__head {
-  display: flex;
-  gap: 1.5rem 5rem;
-  align-items: flex-end;
-  justify-content: space-between;
-}
+  &__head {
+    display: flex;
+    gap: 1.5rem 5rem;
+    align-items: flex-end;
+    justify-content: space-between;
 
-.gatherings__head h2 {
-  margin: 0;
+    h2 {
+      margin: 0;
+    }
+  }
 }
 
 @include media("<=site-1320") {

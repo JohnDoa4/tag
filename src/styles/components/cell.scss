@@ -13,32 +13,34 @@
   padding: var(--cell-pad);
   border: 1px solid var(--line);
   transition: background-color .8s ease;
-}
 
-.cell__image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .8s var(--ease-soft);
-}
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--ease-soft);
+  }
 
-.cell:focus-visible,
-.cell:has(:focus-visible) {
-  background: var(--color-ivory);
-}
-
-.cell:focus-visible .cell__image,
-.cell:has(:focus-visible) .cell__image {
-  transform: scale(1.06);
-}
-
-@media(hover:hover) {
-  .cell:hover {
+  &:focus-visible,
+  &:has(:focus-visible) {
     background: var(--color-ivory);
   }
 
-  .cell:hover .cell__image {
+  &:focus-visible .cell__image,
+  &:has(:focus-visible) .cell__image {
     transform: scale(1.06);
+  }
+}
+
+@media (hover:hover) {
+  .cell {
+    &:hover {
+      background: var(--color-ivory);
+    }
+
+    &:hover .cell__image {
+      transform: scale(1.06);
+    }
   }
 }
 

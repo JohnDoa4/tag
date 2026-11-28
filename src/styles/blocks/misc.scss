@@ -1,13 +1,12 @@
 @use "abstracts" as *;
 
 /* Small shared pieces */
-
 .section {
   padding-block: var(--section-space);
-}
 
-.section>.eyebrow {
-  margin-bottom: var(--label-space);
+  &>.eyebrow {
+    margin-bottom: var(--label-space);
+  }
 }
 
 @include media("<=site-700") {

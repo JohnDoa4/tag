@@ -14,46 +14,46 @@
   overflow: hidden;
   text-align: center;
   isolation: isolate;
-}
 
-.not-found__art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+  &__art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
 
-.not-found__body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-  align-items: center;
-}
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+  }
 
-.not-found__code {
-  margin: 0;
-  font: 350 2.5rem/1.1 var(--display);
-  color: var(--ink);
-  letter-spacing: -.02em;
-}
+  &__code {
+    margin: 0;
+    font: 350 2.5rem/1.1 var(--display);
+    color: var(--ink);
+    letter-spacing: -.02em;
+  }
 
-.not-found .not-found__title {
-  margin: 0;
-  color: var(--color-olive);
-  text-wrap: balance;
-}
+  .not-found__title {
+    margin: 0;
+    color: var(--color-olive);
+    text-wrap: balance;
+  }
 
-.not-found__text {
-  margin: 0;
-  font: 400 1rem/1.5 var(--sans);
-  color: var(--ink);
-}
+  &__text {
+    margin: 0;
+    font: 400 1rem/1.5 var(--sans);
+    color: var(--ink);
+  }
 
-/* a little more air above the buttons (mix on .action-row) */
-.not-found__actions {
-  padding-top: 1rem;
+  /* a little more air above the buttons (mix on .action-row) */
+  &__actions {
+    padding-top: 1rem;
+  }
 }
 
 /* load intro, the same timings as on the other pages (js/modules/hero.js) */
@@ -73,21 +73,21 @@ html.is-intro-running .not-found__body {
 @include media("<=site-700") {
   .not-found {
     padding: calc(var(--header-h) + 24px) var(--page-side-phone) var(--section-space-phone);
-  }
 
-  .not-found__body {
-    gap: 16px;
-  }
+    &__body {
+      gap: 16px;
+    }
 
-  .not-found__code {
-    font-size: 32px;
-  }
+    &__code {
+      font-size: 32px;
+    }
 
-  .not-found__text {
-    font-size: 14px;
-  }
+    &__text {
+      font-size: 14px;
+    }
 
-  .not-found__actions {
-    padding-top: 8px;
+    &__actions {
+      padding-top: 8px;
+    }
   }
 }

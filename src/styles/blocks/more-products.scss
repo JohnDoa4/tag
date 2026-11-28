@@ -9,86 +9,86 @@
   padding: var(--torn-space) var(--page-side);
   background: var(--color-sand);
   isolation: isolate;
-}
 
-.more-products__edge {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: var(--torn-edge);
-  pointer-events: none;
-}
+  &__edge {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: var(--torn-edge);
+    pointer-events: none;
 
-.more-products__edge--top {
-  top: 0;
-}
+    &--top {
+      top: 0;
+    }
 
-.more-products__edge--bottom {
-  bottom: 0;
-}
+    &--bottom {
+      bottom: 0;
+    }
+  }
 
-.more-products__head {
-  display: flex;
-  gap: 1.5rem 5rem;
-  align-items: flex-end;
-  justify-content: space-between;
-}
+  &__head {
+    display: flex;
+    gap: 1.5rem 5rem;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
 
-.more-products__list {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: var(--card-space);
-  padding: 0;
-  margin: 0;
-  list-style: none;
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: var(--card-space);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
 }
 
 @include media("<=site-1100") {
   .more-products {
     padding-inline: var(--gutter);
-  }
 
-  .more-products__list {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+    &__list {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+    }
   }
 }
 
 @include media("<=site-700") {
   .more-products {
     padding: var(--torn-space) var(--page-side-phone);
-  }
 
-  .more-products__head {
-    flex-direction: column;
-    gap: 12px;
-    align-items: flex-start;
-  }
+    &__head {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
 
-  /* the same row as the shop on the home page: 150px cards, name 12px under the picture, link 20px under the name */
-  .more-products__list {
-    display: flex;
-    padding-inline: var(--page-side-phone);
-    margin-inline: calc(var(--page-side-phone) * -1);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-side-phone);
-    scrollbar-width: none;
-  }
+    /* the same row as the shop on the home page: 150px cards, name 12px under the picture, link 20px under the name */
+    &__list {
+      display: flex;
+      padding-inline: var(--page-side-phone);
+      margin-inline: calc(var(--page-side-phone) * -1);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--page-side-phone);
+      scrollbar-width: none;
 
-  .more-products__list::-webkit-scrollbar {
-    display: none;
-  }
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
 
-  .more-products .product-card__body {
-    gap: 20px;
-    padding-top: 12px;
-  }
+    .product-card__body {
+      gap: 20px;
+      padding-top: 12px;
+    }
 
-  .more-products__item {
-    flex: 0 0 150px;
-    min-width: 0;
-    scroll-snap-align: start;
+    &__item {
+      flex: 0 0 150px;
+      min-width: 0;
+      scroll-snap-align: start;
+    }
   }
 
   /* no scroll-in fade here, so the next card peeks from the edge */

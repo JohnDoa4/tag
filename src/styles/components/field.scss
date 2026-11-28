@@ -8,67 +8,69 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+
+  &__label {
+    font: 600 .75rem/1 var(--sans);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .125rem;
+  }
+
+  &__control {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--ink);
+
+    &:has([aria-invalid="true"]) {
+      border-bottom-color: var(--color-error-dark);
+    }
+  }
+
+  &__input {
+    width: 100%;
+    min-width: 0;
+    height: 2.75rem;
+    padding: 0;
+    font: 400 1rem/1.25 var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 0;
+    border-radius: 0;
+
+    /* keep the paper colour when the browser fills the field itself */
+    &:-webkit-autofill {
+      box-shadow: 0 0 0 100vmax var(--paper) inset;
+      -webkit-text-fill-color: var(--ink);
+    }
+  }
+
+  &__toggle {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0 0 0 .75rem;
+    font: 400 .75rem/1 var(--sans);
+    color: var(--muted);
+    background: none;
+    border: 0;
+  }
 }
 
-.field__label {
-  font: 600 .75rem/1 var(--sans);
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: .125rem;
-}
-
-.field__control {
-  display: flex;
-  align-items: center;
-  border-bottom: 1px solid var(--ink);
-}
-
-.field__control:has([aria-invalid="true"]) {
-  border-bottom-color: var(--color-error-dark);
-}
-
-.field__input {
-  width: 100%;
-  min-width: 0;
-  height: 2.75rem;
-  padding: 0;
-  font: 400 1rem/1.25 var(--sans);
-  color: var(--ink);
-  background: none;
-  border: 0;
-  border-radius: 0;
-}
-
-/* keep the paper colour when the browser fills the field itself */
-.field__input:-webkit-autofill {
-  box-shadow: 0 0 0 100vmax var(--paper) inset;
-  -webkit-text-fill-color: var(--ink);
-}
-
-.field__toggle {
-  flex: none;
-  min-height: 2.75rem;
-  padding: 0 0 0 .75rem;
-  font: 400 .75rem/1 var(--sans);
-  color: var(--muted);
-  background: none;
-  border: 0;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .field__toggle:hover {
     color: var(--color-terracotta);
   }
 }
 
 @include media("<=site-700") {
-  .field__label {
-    font-size: 12px;
-  }
+  .field {
+    &__label {
+      font-size: 12px;
+    }
 
-  .field__input {
-    height: 44px;
-    font-size: 16px;
+    &__input {
+      height: 44px;
+      font-size: 16px;
+    }
   }
 }
 
@@ -81,28 +83,32 @@
   width: 100%;
 }
 
-.field__hint {
-  margin: .5rem 0 0;
-  font: 400 .875rem/1.5 var(--sans);
-  color: var(--muted);
-}
+.field {
+  &__hint {
+    margin: .5rem 0 0;
+    font: 400 .875rem/1.5 var(--sans);
+    color: var(--muted);
+  }
 
-/* a list to choose from */
-.field__control--select {
-  position: relative;
-}
+  /* a list to choose from */
+  &__control {
+    &--select {
+      position: relative;
+    }
 
-.field__control--select::after {
-  position: absolute;
-  right: .25rem;
-  width: .375rem;
-  height: .375rem;
-  pointer-events: none;
-  content: '';
-  border: solid var(--muted);
-  border-width: 0 1px 1px 0;
-  rotate: 45deg;
-  translate: 0 -2px;
+    &--select::after {
+      position: absolute;
+      right: .25rem;
+      width: .375rem;
+      height: .375rem;
+      pointer-events: none;
+      content: '';
+      border: solid var(--muted);
+      border-width: 0 1px 1px 0;
+      rotate: 45deg;
+      translate: 0 -2px;
+    }
+  }
 }
 
 select.field__input {
@@ -120,25 +126,27 @@ select.field__input {
 
 /* the field being typed in turns white, without a frame; its line stays. The white reaches a little past the
    text on both sides, and the text itself does not move. */
-.field__control {
-  transition: background-color .2s var(--ease-soft);
-}
+.field {
+  &__control {
+    transition: background-color .2s var(--ease-soft);
 
-.field__control:focus-within {
-  padding-inline: .75rem;
-  margin-inline: -.75rem;
-  background: var(--color-white);
-}
+    &:focus-within {
+      padding-inline: .75rem;
+      margin-inline: -.75rem;
+      background: var(--color-white);
+    }
 
-.field__control .field__input:focus,
-.field__control .field__input:focus-visible {
-  outline: none;
-}
+    .field__input:focus,
+    .field__input:focus-visible {
+      outline: none;
+    }
 
-.field__control .field__input:focus:-webkit-autofill {
-  box-shadow: 0 0 0 100vmax var(--color-white) inset;
-}
+    .field__input:focus:-webkit-autofill {
+      box-shadow: 0 0 0 100vmax var(--color-white) inset;
+    }
 
-.field__control--select:focus-within::after {
-  right: 1rem;
+    &--select:focus-within::after {
+      right: 1rem;
+    }
+  }
 }

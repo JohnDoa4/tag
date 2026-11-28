@@ -10,65 +10,67 @@
   padding: var(--strip-space) var(--page-side);
   text-align: center;
   border-top: 1px solid var(--line);
+
+  &__title {
+    margin: 0;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__button {
+    display: grid;
+    place-items: center;
+    width: 3.125rem;
+    height: 3.125rem;
+    padding: 0;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: background-color .3s ease,border-color .3s ease;
+  }
+
+  &__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
 }
 
-.share__title {
-  margin: 0;
-}
-
-.share__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem;
-  justify-content: center;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.share__button {
-  display: grid;
-  place-items: center;
-  width: 3.125rem;
-  height: 3.125rem;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition: background-color .3s ease,border-color .3s ease;
-}
-
-.share__icon {
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .share__button:hover {
     background: var(--color-white);
     border-color: var(--ink);
   }
 }
 
-.share__status {
-  margin: 0;
-  font: 400 .875rem/1.5 var(--sans);
-  color: var(--muted);
-}
+.share {
+  &__status {
+    margin: 0;
+    font: 400 .875rem/1.5 var(--sans);
+    color: var(--muted);
 
-.share__status:empty {
-  position: absolute;
+    &:empty {
+      position: absolute;
+    }
+  }
 }
 
 @include media("<=site-700") {
   .share {
     gap: 12px;
     padding: var(--section-space-phone) var(--page-side-phone);
-  }
 
-  .share__button {
-    width: 48px;
-    height: 48px;
+    &__button {
+      width: 48px;
+      height: 48px;
+    }
   }
 }

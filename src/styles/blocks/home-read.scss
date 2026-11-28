@@ -1,21 +1,20 @@
 @use "abstracts" as *;
 
 /* Home: recommendations */
-
 .recommendations {
   display: grid;
-}
 
-.recommendations article>p:not(.recommendations__kind) {
-  margin: 0.875rem 0 1.25rem;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
+  article>p:not(.recommendations__kind) {
+    margin: 0.875rem 0 1.25rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
 
-.recommendations img {
-  margin-bottom: 1.375rem;
-  object-fit: cover;
-  mix-blend-mode: normal;
+  img {
+    margin-bottom: 1.375rem;
+    object-fit: cover;
+    mix-blend-mode: normal;
+  }
 }
 
 @include media("<=site-700") {
@@ -27,23 +26,23 @@
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
-  }
 
-  .recommendations::-webkit-scrollbar {
-    display: none;
-  }
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
-  .recommendations article {
-    flex: 0 0 300px;
-    scroll-snap-align: start;
-  }
+    article {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
+    }
 
-  .recommendations article>p:not(.recommendations__kind) {
-    display: none;
-  }
+    article>p:not(.recommendations__kind) {
+      display: none;
+    }
 
-  .recommendations .text-link {
-    margin-top: 12px;
+    .text-link {
+      margin-top: 12px;
+    }
   }
 }
 
@@ -61,11 +60,11 @@
 .recommendations {
   grid-template-columns: repeat(4,1fr);
   gap: var(--card-space);
-}
 
-.recommendations img {
-  max-height: none;
-  aspect-ratio: 4/5;
+  img {
+    max-height: none;
+    aspect-ratio: 4/5;
+  }
 }
 
 @include media(">=site-701", "<=site-1050") {
@@ -75,26 +74,30 @@
 }
 
 @include media("<=site-700") {
-  .recommendations img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4/5;
-    margin-bottom: 12px;
-  }
+  .recommendations {
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/5;
+      margin-bottom: 12px;
+    }
 
-  .recommendations h3 {
-    margin-top: 4px;
+    h3 {
+      margin-top: 4px;
+    }
   }
 }
 
 /* ===== v3 home: the same photo zoom as in Upcoming gatherings (courses, shop, gallery, recommendations) ===== */
-.page--home .recommendations .recommendations__photo {
-  margin-bottom: 1.375rem;
-  overflow: hidden;
-}
+.page {
+  &--home .recommendations .recommendations__photo {
+    margin-bottom: 1.375rem;
+    overflow: hidden;
+  }
 
-.page--home .recommendations .recommendations__photo img {
-  margin-bottom: 0;
+  &--home .recommendations .recommendations__photo img {
+    margin-bottom: 0;
+  }
 }
 
 @include media("<=site-700") {

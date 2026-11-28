@@ -1,18 +1,19 @@
 @use "abstracts" as *;
 
 /* Home: follow us */
+.follow {
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: var(--card-space);
 
-.follow__row {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: var(--card-space);
-}
-
-.follow__row a {
-  display: flex;
-  gap: 0.9375rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-green-mid-a5b29e);
+    a {
+      display: flex;
+      gap: 0.9375rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--color-green-mid-a5b29e);
+    }
+  }
 }
 
 @include media("<=site-700") {
@@ -30,39 +31,43 @@
 }
 
 /* social icons before the names */
-.follow__icon {
-  flex: none;
-  width: .85em;
-  height: .85em;
-  margin-right: -.2em;
-}
+.follow {
+  &__icon {
+    flex: none;
+    width: .85em;
+    height: .85em;
+    margin-right: -.2em;
+  }
 
-.follow__row b .arrow {
-  margin: 0;
-  vertical-align: middle;
-}
+  &__row {
+    b .arrow {
+      margin: 0;
+      vertical-align: middle;
+    }
 
-.follow__row b {
-  display: flex;
-  align-items: center;
-  margin-left: auto;
-  font-weight: 400;
-}
+    b {
+      display: flex;
+      align-items: center;
+      margin-left: auto;
+      font-weight: 400;
+    }
 
-.follow__row b img.arrow {
-  margin: 0 !important;
-  vertical-align: middle;
-}
+    b img.arrow {
+      margin: 0 !important;
+      vertical-align: middle;
+    }
 
-/* "Find us in between": 50px icons on the web; icon and arrow centred on the cap height of Josefin Sans
+    /* "Find us in between": 50px icons on the web; icon and arrow centred on the cap height of Josefin Sans
    (its line box sits low, so the box centre is ~0.11em below the visual centre of the letters) */
-.follow__row a {
-  align-items: center;
-}
+    a {
+      align-items: center;
+    }
 
-.follow__row a>.follow__icon,
-.follow__row a>b {
-  transform: translateY(-.11em);
+    a>.follow__icon,
+    a>b {
+      transform: translateY(-.11em);
+    }
+  }
 }
 
 @include media(">=site-701") {

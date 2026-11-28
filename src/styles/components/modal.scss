@@ -6,30 +6,30 @@
   max-width: 35rem;
   padding: 3rem;
   border: 0;
+
+  &[open] {
+    animation: modal-in .35s var(--ease-lift);
+  }
+
+  &__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    font: 400 1.5rem/1 var(--sans);
+    color: var(--ink);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: background-color .3s ease,color .3s ease,border-color .3s ease;
+  }
 }
 
-.modal[open] {
-  animation: modal-in .35s var(--ease-lift);
-}
-
-.modal__close {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  padding: 0;
-  font: 400 1.5rem/1 var(--sans);
-  color: var(--ink);
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition: background-color .3s ease,color .3s ease,border-color .3s ease;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .modal__close:hover {
     color: var(--color-white);
     background: var(--color-olive);
@@ -37,45 +37,49 @@
   }
 }
 
-.modal .modal__title {
-  margin: 0 2.5rem 1.5rem 0;
-  color: var(--ink);
-  text-wrap: balance;
-}
+.modal {
+  .modal__title {
+    margin: 0 2.5rem 1.5rem 0;
+    color: var(--ink);
+    text-wrap: balance;
+  }
 
-.modal__text {
-  margin: 0;
-  font: 400 1rem/1.5 var(--sans);
-  color: var(--ink);
-}
+  &__text {
+    margin: 0;
+    font: 400 1rem/1.5 var(--sans);
+    color: var(--ink);
+  }
 
-.modal__note {
-  margin: 1rem 0 0;
-  font: 400 .875rem/1.5 var(--sans);
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
+  &__note {
+    margin: 1rem 0 0;
+    font: 400 .875rem/1.5 var(--sans);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
 
-.modal__actions {
-  gap: 1rem;
-  margin-top: 1.5rem;
+  &__actions {
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
 }
 
 /* receipt: one line per thing bought, then the total */
-.receipt__line,
-.receipt__sum {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  justify-content: space-between;
-  padding-block: 1rem;
-  margin: 0;
-  font: 400 .875rem/1.5 var(--sans);
-  border-top: 1px solid var(--line);
-}
+.receipt {
+  &__line,
+  &__sum {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    margin: 0;
+    font: 400 .875rem/1.5 var(--sans);
+    border-top: 1px solid var(--line);
+  }
 
-.receipt__sum .title {
-  color: var(--ink);
+  &__sum .title {
+    color: var(--ink);
+  }
 }
 
 @keyframes modal-in {
@@ -92,16 +96,16 @@
 @include media("<=site-700") {
   .modal {
     padding: 32px var(--page-side-phone);
-  }
 
-  .modal .modal__title {
-    margin-top: 40px;
-    margin-right: 0;
-  }
+    .modal__title {
+      margin-top: 40px;
+      margin-right: 0;
+    }
 
-  .modal__actions {
-    flex-direction: column;
-    gap: 12px;
-    align-items: stretch;
+    &__actions {
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
   }
 }

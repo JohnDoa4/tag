@@ -1,7 +1,6 @@
 @use "abstracts" as *;
 
 /* Home: about */
-
 .split {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -19,36 +18,38 @@
   }
 }
 
-.home-about__quote {
-  margin-top: 1.5625rem;
-  font-size: 2rem;
-  color: var(--muted);
-}
+.home-about {
+  &__quote {
+    margin-top: 1.5625rem;
+    font-size: 2rem;
+    color: var(--muted);
+  }
 
-/* About: stacked photos cross-fading in place. */
-.home-about__image {
-  position: relative;
-  aspect-ratio: 4/5;
-  overflow: hidden;
-}
+  /* About: stacked photos cross-fading in place. */
+  &__image {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
 
-.home-about__image img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity .5s ease;
-}
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .5s ease;
+    }
 
-.home-about__image img.is-active {
-  opacity: 1;
-}
+    img.is-active {
+      opacity: 1;
+    }
 
-.home-about__image .image-button__label {
-  z-index: 1;
+    .image-button__label {
+      z-index: 1;
+    }
+  }
 }
 
 @include media("<=site-700") {

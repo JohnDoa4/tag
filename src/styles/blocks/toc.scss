@@ -9,38 +9,38 @@
   flex-direction: column;
   border-left: 1px solid var(--line);
   transition: top .32s var(--ease-glide);
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: .75rem 0 .75rem 1.25rem;
+    font: 400 1rem/1.25 var(--sans);
+    color: var(--ink);
+
+    /* the bar of the part in view */
+    &::before {
+      position: absolute;
+      inset: 0 auto 0 -1px;
+      width: 2px;
+      content: '';
+      background: var(--color-olive);
+      opacity: 0;
+      transition: opacity .3s var(--ease-soft);
+    }
+
+    &[aria-current] {
+      font-weight: 600;
+    }
+
+    &[aria-current]::before {
+      opacity: 1;
+    }
+  }
 }
 
-.toc__link {
-  position: relative;
-  display: flex;
-  align-items: center;
-  min-height: 2.5rem;
-  padding: .75rem 0 .75rem 1.25rem;
-  font: 400 1rem/1.25 var(--sans);
-  color: var(--ink);
-}
-
-/* the bar of the part in view */
-.toc__link::before {
-  position: absolute;
-  inset: 0 auto 0 -1px;
-  width: 2px;
-  content: '';
-  background: var(--color-olive);
-  opacity: 0;
-  transition: opacity .3s var(--ease-soft);
-}
-
-.toc__link[aria-current] {
-  font-weight: 600;
-}
-
-.toc__link[aria-current]::before {
-  opacity: 1;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .toc__link:hover {
     color: var(--color-terracotta);
   }

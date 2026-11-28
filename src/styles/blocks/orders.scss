@@ -5,119 +5,123 @@
   width: 100%;
   text-align: left;
   border-collapse: collapse;
-}
 
-.orders__label {
-  padding: 0 2rem .75rem 0;
-  font: 600 .75rem/1 var(--sans);
-  color: var(--muted);
-  text-align: left;
-  text-transform: uppercase;
-  letter-spacing: .125rem;
-  border-bottom: 1px solid var(--ink);
-}
+  &__label {
+    padding: 0 2rem .75rem 0;
+    font: 600 .75rem/1 var(--sans);
+    color: var(--muted);
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .125rem;
+    border-bottom: 1px solid var(--ink);
+  }
 
-.orders__cell {
-  padding: 1.5rem 2rem 1.5rem 0;
-  vertical-align: middle;
-  border-bottom: 1px solid var(--line);
-}
+  &__cell {
+    padding: 1.5rem 2rem 1.5rem 0;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--line);
 
-.orders__cell:last-child {
-  padding-right: 0;
-  text-align: right;
-}
+    &:last-child {
+      padding-right: 0;
+      text-align: right;
+    }
 
-.orders__cell--date {
-  width: 4rem;
-}
+    &--date {
+      width: 4rem;
+    }
 
-.orders__cell--receipt {
-  white-space: nowrap;
-}
+    &--receipt {
+      white-space: nowrap;
+    }
 
-.orders__cell .title {
-  margin: 0 0 .5rem;
-  color: var(--ink);
-  text-wrap: balance;
-}
+    .title {
+      margin: 0 0 .5rem;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+  }
 
-.orders__number {
-  margin: 0;
-  font: 400 .875rem/1.5 var(--sans);
-  color: var(--muted);
+  &__number {
+    margin: 0;
+    font: 400 .875rem/1.5 var(--sans);
+    color: var(--muted);
+  }
 }
 
 /* a narrower table keeps room for the names */
 @include media("<=site-1320") {
-  .orders__label,
-  .orders__cell {
-    padding-right: 1.5rem;
-  }
+  .orders {
+    &__label,
+    &__cell {
+      padding-right: 1.5rem;
+    }
 
-  .orders__cell:last-child {
-    padding-right: 0;
+    &__cell:last-child {
+      padding-right: 0;
+    }
   }
 }
 
 @include media("<=site-1100") {
-  .orders,
-  .orders tbody {
-    display: block;
-  }
+  .orders {
+    &,
+    tbody {
+      display: block;
+    }
 
-  .orders__head {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
+    &__head {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
 
-  .orders__row {
-    display: grid;
-    grid-template-areas: "date item item" "date status total" "date receipt receipt";
-    grid-template-columns: auto minmax(0,1fr) auto;
-    gap: .75rem 1rem;
-    align-items: center;
-    padding-block: 1.5rem;
-    border-bottom: 1px solid var(--line);
-  }
+    &__row {
+      display: grid;
+      grid-template-areas: "date item item" "date status total" "date receipt receipt";
+      grid-template-columns: auto minmax(0,1fr) auto;
+      gap: .75rem 1rem;
+      align-items: center;
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--line);
 
-  .orders__row:first-child {
-    border-top: 1px solid var(--ink);
-  }
+      &:first-child {
+        border-top: 1px solid var(--ink);
+      }
+    }
 
-  .orders__cell {
-    padding: 0;
-    border: 0;
-  }
+    &__cell {
+      padding: 0;
+      border: 0;
 
-  .orders__cell--date {
-    grid-area: date;
-    align-self: start;
-    width: auto;
-  }
+      &--date {
+        grid-area: date;
+        align-self: start;
+        width: auto;
+      }
 
-  .orders__cell--item {
-    grid-area: item;
-  }
+      &--item {
+        grid-area: item;
+      }
 
-  .orders__cell--status {
-    grid-area: status;
-  }
+      &--status {
+        grid-area: status;
+      }
 
-  .orders__cell--total {
-    grid-area: total;
-    text-align: right;
-  }
+      &--total {
+        grid-area: total;
+        text-align: right;
+      }
 
-  .orders__cell--receipt {
-    grid-area: receipt;
-    text-align: right;
-  }
+      &--receipt {
+        grid-area: receipt;
+        text-align: right;
+      }
 
-  .orders__cell--receipt:empty {
-    display: none;
+      &--receipt:empty {
+        display: none;
+      }
+    }
   }
 }

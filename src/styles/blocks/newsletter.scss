@@ -1,42 +1,41 @@
 @use "abstracts" as *;
 
 /* Newsletter block */
-
 .newsletter {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 5rem;
   align-items: end;
-}
 
-.newsletter h2 {
-  margin: var(--label-space) 0;
-}
+  h2 {
+    margin: var(--label-space) 0;
+  }
 
-.newsletter>div>p:last-child {
-  font-size: 0.75rem;
-}
+  &>div>p:last-child {
+    font-size: 0.75rem;
+  }
 
-.newsletter form>label {
-  font-size: .75rem;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-}
+  form>label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+  }
 
-.newsletter__email {
-  display: flex;
-  margin: 0.5rem 0 1.25rem;
-  border-bottom: 1px solid var(--ink);
-}
+  &__email {
+    display: flex;
+    margin: 0.5rem 0 1.25rem;
+    border-bottom: 1px solid var(--ink);
 
-.newsletter__email input {
-  width: 100%;
-  min-width: 0;
-  padding: 0.875rem 0;
-  font-size: 1rem;
-  color: var(--ink);
-  background: none;
-  border: 0;
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 0.875rem 0;
+      font-size: 1rem;
+      color: var(--ink);
+      background: none;
+      border: 0;
+    }
+  }
 }
 
 .checkbox {
@@ -46,11 +45,11 @@
   font-size: .75rem !important;
   text-transform: none !important;
   letter-spacing: 0 !important;
-}
 
-.checkbox input {
-  margin-top: 0.3125rem;
-  accent-color: var(--accent);
+  input {
+    margin-top: 0.3125rem;
+    accent-color: var(--accent);
+  }
 }
 
 @include media("<=site-1050") {
@@ -60,12 +59,14 @@
 }
 
 @include media("<=site-700") {
-  .newsletter form>label {
-    margin: 0;
-  }
+  .newsletter {
+    form>label {
+      margin: 0;
+    }
 
-  .newsletter__email {
-    margin: 12px 0 0;
+    &__email {
+      margin: 12px 0 0;
+    }
   }
 
   .checkbox {
@@ -73,30 +74,34 @@
   }
 }
 
-.newsletter__email button .arrow {
-  margin: 0;
-  vertical-align: middle;
-}
+.newsletter {
+  &__email {
+    button .arrow {
+      margin: 0;
+      vertical-align: middle;
+    }
 
-.newsletter__email button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.3125rem 0.875rem;
-  font-size: 1.75rem;
-  background: transparent;
-  border: 0;
-}
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.3125rem 0.875rem;
+      font-size: 1.75rem;
+      background: transparent;
+      border: 0;
+    }
 
-.newsletter__email button img.arrow {
-  margin: 0 !important;
-  vertical-align: middle;
-}
+    button img.arrow {
+      margin: 0 !important;
+      vertical-align: middle;
+    }
+  }
 
-.newsletter>div>p:not(.eyebrow) {
-  font-size: 1rem;
-  line-height: 1.7 !important;
-  color: var(--color-ink);
+  &>div>p:not(.eyebrow) {
+    font-size: 1rem;
+    line-height: 1.7 !important;
+    color: var(--color-ink);
+  }
 }
 
 @include media(">=site-701") {
@@ -121,48 +126,48 @@
   .newsletter {
     grid-template-columns: 1fr;
     gap: 40px;
-  }
 
-  .newsletter>div>p:not(.eyebrow) {
-    font-size: 16px;
-    line-height: 1.5 !important;
-  }
+    &>div>p:not(.eyebrow) {
+      font-size: 16px;
+      line-height: 1.5 !important;
+    }
 
-  .newsletter .newsletter__email {
-    margin: 8px 0 0;
-  }
+    .newsletter__email {
+      margin: 8px 0 0;
+    }
 
-  .newsletter .checkbox {
-    gap: 10px;
-    padding: 16px 0 0;
-    margin: 0;
-    font-size: 12px;
-  }
+    .checkbox {
+      gap: 10px;
+      padding: 16px 0 0;
+      margin: 0;
+      font-size: 12px;
+    }
 
-  .newsletter .checkbox span {
-    font-size: 12px;
-    line-height: 1.5 !important;
-  }
+    .checkbox span {
+      font-size: 12px;
+      line-height: 1.5 !important;
+    }
 
-  .newsletter form>label:not(.checkbox) {
-    display: block;
-    font-size: 12px;
-    line-height: 1 !important;
-    letter-spacing: 2px;
-  }
+    form>label:not(.checkbox) {
+      display: block;
+      font-size: 12px;
+      line-height: 1 !important;
+      letter-spacing: 2px;
+    }
 
-  .newsletter .newsletter__email input {
-    height: 44px;
-    min-height: 0;
-    padding-block: 0;
-    font-size: 16px;
-    line-height: 1;
-  }
+    .newsletter__email input {
+      height: 44px;
+      min-height: 0;
+      padding-block: 0;
+      font-size: 16px;
+      line-height: 1;
+    }
 
-  .newsletter .newsletter__email button {
-    height: 44px;
-    padding: 0 14px;
-    line-height: 1 !important;
+    .newsletter__email button {
+      height: 44px;
+      padding: 0 14px;
+      line-height: 1 !important;
+    }
   }
 
   .page--home .newsletter__form .newsletter__email+.checkbox {
@@ -200,24 +205,26 @@
 }
 
 /* the same as .field: white while typing, no frame, the line stays */
-.newsletter__email {
-  transition: background-color .2s var(--ease-soft);
-}
+.newsletter {
+  &__email {
+    transition: background-color .2s var(--ease-soft);
+  }
 
-.newsletter .newsletter__email:focus-within {
-  padding-inline: .75rem;
-  margin-inline: -.75rem;
-  background: var(--color-white);
-}
+  .newsletter__email:focus-within {
+    padding-inline: .75rem;
+    margin-inline: -.75rem;
+    background: var(--color-white);
+  }
 
-.newsletter__email .newsletter__input:focus,
-.newsletter__email .newsletter__input:focus-visible {
-  outline: none;
-}
+  &__email .newsletter__input:focus,
+  &__email .newsletter__input:focus-visible {
+    outline: none;
+  }
 
-/* the empty answer takes no room (it stays in the page, so screen readers hear it when it is filled) */
-.newsletter .newsletter__status:empty {
-  position: absolute;
-  min-height: 0;
-  margin: 0;
+  /* the empty answer takes no room (it stays in the page, so screen readers hear it when it is filled) */
+  .newsletter__status:empty {
+    position: absolute;
+    min-height: 0;
+    margin: 0;
+  }
 }

@@ -1,7 +1,6 @@
 @use "abstracts" as *;
 
 /* Three steps with arches */
-
 .steps__number {
   font: 1.5625rem var(--display);
   font-style: normal;
@@ -26,168 +25,174 @@
   overflow: hidden;
   background: var(--color-sand);
   isolation: isolate;
-}
 
-.steps__edge {
-  position: absolute;
-  left: 0;
-  z-index: 1;
-  width: 100%;
-  height: var(--torn-edge);
-  pointer-events: none;
-}
+  &__edge {
+    position: absolute;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: var(--torn-edge);
+    pointer-events: none;
 
-.steps__edge--top {
-  top: 0;
-}
+    &--top {
+      top: 0;
+    }
 
-.steps__edge--bottom {
-  bottom: 0;
-}
+    &--bottom {
+      bottom: 0;
+    }
+  }
 
-.steps__inner {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
-  gap: 5rem;
-  align-items: start;
-  max-width: 112.5rem;
-  padding-inline: var(--gutter);
-}
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 5rem;
+    align-items: start;
+    max-width: 112.5rem;
+    padding-inline: var(--gutter);
+  }
 
-.steps__text {
-  display: flex;
-  flex-direction: column;
-  gap: var(--head-space);
-  min-width: 0;
-}
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--head-space);
+    min-width: 0;
+  }
 
-.steps h2 {
-  margin: 0;
-}
+  h2 {
+    margin: 0;
+  }
 
-.steps__list {
-  display: flex;
-  flex-direction: column;
-  gap: 2.5rem;
-  width: min(100%,40rem);
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: min(100%,40rem);
+    padding: 0;
+    margin: 0;
+    list-style: none;
 
-.steps__list li {
-  display: flex;
-  gap: .5rem;
-  align-items: flex-start;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--color-sand-mid-beb990);
-}
+    li {
+      display: flex;
+      gap: .5rem;
+      align-items: flex-start;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--color-sand-mid-beb990);
+    }
 
-.steps__list .steps__number {
-  flex: 0 0 6.25rem;
-  font: 350 6rem/1 var(--display);
-  color: var(--muted);
-  letter-spacing: -.02em;
-}
+    .steps__number {
+      flex: 0 0 6.25rem;
+      font: 350 6rem/1 var(--display);
+      color: var(--muted);
+      letter-spacing: -.02em;
+    }
 
-.steps__list h3 {
-  margin: 0 0 .5rem;
-}
+    h3 {
+      margin: 0 0 .5rem;
+    }
 
-.steps__list p {
-  max-width: 25.6875rem;
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
+    p {
+      max-width: 25.6875rem;
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+  }
 
-.steps__arches {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 608/545;
-}
+  &__arches {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 608/545;
+  }
 
-.steps__arch {
-  position: absolute;
-  display: block;
-  width: 29.6053%;
-  height: auto;
-  transform: translate3d(0,var(--py,0),0);
-  will-change: transform;
-}
+  &__arch {
+    position: absolute;
+    display: block;
+    width: 29.6053%;
+    height: auto;
+    transform: translate3d(0,var(--py,0),0);
+    will-change: transform;
 
-.steps__arch--1 {
-  top: 0;
-  left: 0;
-}
+    &--1 {
+      top: 0;
+      left: 0;
+    }
 
-.steps__arch--2 {
-  top: 45.1376%;
-  left: 34.2105%;
-}
+    &--2 {
+      top: 45.1376%;
+      left: 34.2105%;
+    }
 
-.steps__arch--3 {
-  top: 22.5688%;
-  left: 70.3947%;
+    &--3 {
+      top: 22.5688%;
+      left: 70.3947%;
+    }
+  }
 }
 
 @include media("<=site-900") {
-  .steps__inner {
-    grid-template-columns: 1fr;
-    gap: 3rem;
-  }
+  .steps {
+    &__inner {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
 
-  .steps__arches {
-    width: min(100%,38rem);
-    margin-inline: auto;
+    &__arches {
+      width: min(100%,38rem);
+      margin-inline: auto;
+    }
   }
 }
 
 @include media("<=site-700") {
-  .steps__inner {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
+  .steps {
+    &__inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
 
-  .steps__list {
-    gap: 0;
-    width: 100%;
-  }
+    &__list {
+      gap: 0;
+      width: 100%;
 
-  .steps__list li {
-    gap: .5rem;
-    padding-block: 1rem;
-  }
+      li {
+        gap: .5rem;
+        padding-block: 1rem;
+      }
 
-  .steps__list .steps__number {
-    flex: 0 0 3.5rem;
-    font-size: 2.25rem;
-  }
+      .steps__number {
+        flex: 0 0 3.5rem;
+        font-size: 2.25rem;
+      }
 
-  .steps__list h3 {
-    margin: 0 0 .5rem;
-  }
+      h3 {
+        margin: 0 0 .5rem;
+      }
 
-  .steps__list p {
-    max-width: none;
-  }
+      p {
+        max-width: none;
+      }
+    }
 
-  .steps__arches {
-    width: 100%;
-    aspect-ratio: 331/310;
-  }
+    &__arches {
+      width: 100%;
+      aspect-ratio: 331/310;
+    }
 
-  .steps__arch--1 {
-    top: .3%;
-  }
+    &__arch {
+      &--1 {
+        top: .3%;
+      }
 
-  .steps__arch--2 {
-    top: 43.5%;
-  }
+      &--2 {
+        top: 43.5%;
+      }
 
-  .steps__arch--3 {
-    top: 21.9%;
+      &--3 {
+        top: 21.9%;
+      }
+    }
   }
 }
 

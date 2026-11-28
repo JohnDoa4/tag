@@ -8,26 +8,26 @@
   white-space: nowrap;
   border: 1px solid var(--line);
   border-radius: 999px;
-}
 
-.status[hidden] {
-  display: none;
-}
+  &[hidden] {
+    display: none;
+  }
 
-.status--confirmed {
-  color: var(--color-confirmed-dark);
-  background: var(--color-confirmed-soft);
-  border-color: var(--color-confirmed-line);
-}
+  &--confirmed {
+    color: var(--color-confirmed-dark);
+    background: var(--color-confirmed-soft);
+    border-color: var(--color-confirmed-line);
+  }
 
-.status--paid {
-  color: var(--color-paid-dark);
-  background: var(--color-paid-soft);
-  border-color: var(--color-paid-line);
-}
+  &--paid {
+    color: var(--color-paid-dark);
+    background: var(--color-paid-soft);
+    border-color: var(--color-paid-line);
+  }
 
-.status--waiting {
-  color: var(--color-waiting-dark);
-  background: var(--color-waiting-soft);
-  border-color: var(--color-waiting-line);
+  &--waiting {
+    color: var(--color-waiting-dark);
+    background: var(--color-waiting-soft);
+    border-color: var(--color-waiting-line);
+  }
 }

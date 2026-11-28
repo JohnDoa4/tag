@@ -1,7 +1,6 @@
 @use "abstracts" as *;
 
 /* Reset, elements, shared utilities */
-
 * {
   box-sizing: border-box;
 }
@@ -79,10 +78,10 @@ figure {
   padding: 0.625rem;
   color: white;
   background: var(--ink);
-}
 
-.skip-link:focus {
-  top: 0.75rem;
+  &:focus {
+    top: 0.75rem;
+  }
 }
 
 .wrap>.eyebrow {
@@ -108,7 +107,7 @@ figure {
   }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion:reduce) {
   html {
     scroll-behavior: auto;
   }
@@ -191,15 +190,17 @@ body.page {
   overflow-x: clip;
 }
 
-.page :where(a,button,input,select,textarea,summary):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
+.page {
+  :where(a,button,input,select,textarea,summary):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 
-.page h2,
-.page h3 {
-  font-family: var(--display);
-  text-wrap: balance;
+  h2,
+  h3 {
+    font-family: var(--display);
+    text-wrap: balance;
+  }
 }
 
 .sr-only {
@@ -213,19 +214,21 @@ body.page {
 }
 
 /* ---------- reveal on scroll (only when JS is on) ---------- */
-.has-js .reveal {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity .45s var(--ease),transform .45s var(--ease);
-  transition-delay: calc(var(--d,0) * 60ms);
+.has-js {
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .45s var(--ease),transform .45s var(--ease);
+    transition-delay: calc(var(--d,0) * 60ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.has-js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion:reduce) {
   .has-js .reveal {
     transform: none;
     transition: opacity .2s ease;
@@ -233,14 +236,16 @@ body.page {
 }
 
 /* ---------- additions ---------- */
-.page [hidden] {
-  display: none;
-}
+.page {
+  [hidden] {
+    display: none;
+  }
 
-/* Calendar page, made from Figma 742:330 / hero 906:4413. Loads after styles-v4.css and pages-v1.css. */
-.page--calendar,
-.page--inner:where(.has-calendar) {
-  --hh: 6.25rem;
+  /* Calendar page, made from Figma 742:330 / hero 906:4413. Loads after styles-v4.css and pages-v1.css. */
+  &--calendar,
+  &--inner:where(.has-calendar) {
+    --hh: 6.25rem;
+  }
 }
 
 @include media("<=site-700") {
@@ -254,7 +259,7 @@ body.page {
   animation: cal-view .45s var(--ease-out-quint) backwards;
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion:reduce) {
   :is(.page--calendar,.has-month) .is-entering {
     animation: none;
   }

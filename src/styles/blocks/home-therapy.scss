@@ -1,7 +1,6 @@
 @use "abstracts" as *;
 
 /* Home: psychotherapy */
-
 .therapy-section {
   padding-block: var(--section-space);
 }
@@ -11,10 +10,10 @@
   grid-template-columns: 1fr 1fr;
   gap: 4.375rem;
   align-items: center;
-}
 
-.therapy h2 {
-  margin-top: var(--label-space);
+  h2 {
+    margin-top: var(--label-space);
+  }
 }
 
 @include media("<=site-700") {

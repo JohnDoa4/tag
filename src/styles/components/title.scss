@@ -10,52 +10,52 @@
   font-synthesis: none;
   line-height: var(--title-leading);
   letter-spacing: var(--title-tracking);
-}
 
-.title--page {
-  font-size: var(--title-page);
-}
+  &--page {
+    font-size: var(--title-page);
+  }
 
-.title--large {
-  font-size: var(--title-large);
-}
+  &--large {
+    font-size: var(--title-large);
+  }
 
-.title--medium {
-  font-size: var(--title-medium);
-}
+  &--medium {
+    font-size: var(--title-medium);
+  }
 
-.title--small {
-  font-size: var(--title-small);
-}
+  &--small {
+    font-size: var(--title-small);
+  }
 
-.title--block {
-  font-size: var(--title-block);
-}
+  &--block {
+    font-size: var(--title-block);
+  }
 
-.title--card {
-  font-size: var(--title-card);
-}
+  &--card {
+    font-size: var(--title-card);
+  }
 
-.title--minor {
-  font-size: var(--title-minor);
-}
+  &--minor {
+    font-size: var(--title-minor);
+  }
 
-.title--photo {
-  font-weight: var(--title-weight-photo);
-}
+  &--photo {
+    font-weight: var(--title-weight-photo);
+  }
 
-/* the italic words of a title */
-.title__accent {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: var(--title-accent-weight);
-  font-synthesis: none;
-  letter-spacing: var(--title-tracking);
-}
+  /* the italic words of a title */
+  &__accent {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: var(--title-accent-weight);
+    font-synthesis: none;
+    letter-spacing: var(--title-tracking);
+  }
 
-.title--photo .title__accent {
-  font-size: var(--title-accent-size-photo);
-  font-weight: var(--title-accent-weight-photo);
+  &--photo .title__accent {
+    font-size: var(--title-accent-size-photo);
+    font-weight: var(--title-accent-weight-photo);
+  }
 }
 
 /* The small caps line above a large title, set like the header menu: <p class="eyebrow">Ways to join</p>.

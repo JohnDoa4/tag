@@ -1,8 +1,7 @@
 @use "abstracts" as *;
 
 /* Buttons and links */
-
-@media(hover:hover) {
+@media (hover:hover) {
   .text-link:hover {
     color: var(--color-terracotta);
   }
@@ -28,12 +27,12 @@
   background: transparent;
   border: 1px solid var(--line);
   border-radius: 50%;
-}
 
-.round-link img.arrow {
-  display: block !important;
-  margin: 0 !important;
-  vertical-align: middle;
+  img.arrow {
+    display: block !important;
+    margin: 0 !important;
+    vertical-align: middle;
+  }
 }
 
 /* page buttons and text links: 13px (web and mobile; dialog "Got it" unchanged) */
@@ -53,7 +52,7 @@
   }
 }
 
-@media(hover:hover) {
+@media (hover:hover) {
   /* arrows: white arrow on the green fill on hover (event links and the photo viewer) */
   .round-link:hover img.arrow {
     filter: brightness(0) invert(1) !important;
@@ -73,19 +72,19 @@
   background: none;
   border: 0;
   border-bottom: 1px solid var(--color-moss-grey);
+
+  &[hidden] {
+    display: none;
+  }
+
+  img.arrow {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+  }
 }
 
-.arrow-link[hidden] {
-  display: none;
-}
-
-.arrow-link img.arrow {
-  width: 1rem;
-  height: 1rem;
-  margin: 0;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .arrow-link:hover {
     color: var(--color-terracotta);
   }
@@ -110,14 +109,14 @@
   background: var(--color-olive);
   border: 1px solid var(--color-olive);
   transition: background-color .3s ease;
+
+  span {
+    display: block;
+    text-box: trim-both cap alphabetic;
+  }
 }
 
-.btn-solid span {
-  display: block;
-  text-box: trim-both cap alphabetic;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .btn-solid:hover {
     color: var(--color-white);
     background: var(--color-pine);
@@ -134,64 +133,68 @@
   border: 1px solid var(--line);
   border-radius: 50%;
   transition: background-color .5s ease,border-color .5s ease;
+
+  img.arrow {
+    margin: 0 !important;
+    transform: scaleX(-1);
+    transition: filter .5s ease;
+  }
 }
 
-.back-button img.arrow {
-  margin: 0 !important;
-  transform: scaleX(-1);
-  transition: filter .5s ease;
-}
-
-@media(hover:hover) {
+@media (hover:hover) {
   .back-button:hover {
     background: var(--color-olive);
     border-color: var(--color-olive);
   }
 }
 
-@media(hover:hover) {
+@media (hover:hover) {
   .back-button:hover img.arrow {
     filter: brightness(0) invert(1) !important;
   }
 }
 
-.btn-solid[hidden] {
-  display: none;
-}
-
-/* 40px high: forms and the order buttons */
-.btn-solid--compact {
-  min-height: 2.5rem;
-}
-
-.btn-solid--wide {
-  width: 100%;
-}
-
-/* outlined: the second choice beside a solid button, or a quiet action on a card */
-.btn-solid--outline {
-  color: var(--ink);
-  background: transparent;
-  border-color: var(--ink);
-}
-
-/* the choice that removes something */
-.btn-solid--outline.btn-solid--danger {
-  color: var(--color-cocoa);
-  border-color: var(--color-cocoa);
-}
-
-@media(hover:hover) {
-  .btn-solid--outline:hover {
-    color: var(--color-white);
-    background: var(--color-olive);
-    border-color: var(--color-olive);
+.btn-solid {
+  &[hidden] {
+    display: none;
   }
 
-  .btn-solid--outline.btn-solid--danger:hover {
-    color: var(--color-white);
-    background: var(--color-cocoa);
+  /* 40px high: forms and the order buttons */
+  &--compact {
+    min-height: 2.5rem;
+  }
+
+  &--wide {
+    width: 100%;
+  }
+
+  /* outlined: the second choice beside a solid button, or a quiet action on a card */
+  &--outline {
+    color: var(--ink);
+    background: transparent;
+    border-color: var(--ink);
+  }
+
+  /* the choice that removes something */
+  &--outline.btn-solid--danger {
+    color: var(--color-cocoa);
     border-color: var(--color-cocoa);
+  }
+}
+
+@media (hover:hover) {
+  .btn-solid {
+    &--outline:hover {
+      color: var(--color-white);
+      background: var(--color-olive);
+      border-color: var(--color-olive);
+    }
+
+    &--outline.btn-solid--danger:hover {
+      color: var(--color-white);
+      background: var(--color-cocoa);
+      border-color: var(--color-cocoa);
+    }
   }
 }
 
@@ -208,8 +211,8 @@
   flex-wrap: wrap;
   gap: 1.5rem;
   align-items: center;
-}
 
-.action-row--center {
-  justify-content: center;
+  &--center {
+    justify-content: center;
+  }
 }

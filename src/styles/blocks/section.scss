@@ -1,22 +1,23 @@
 @use "abstracts" as *;
 
 /* Sections and section titles */
-
 .text-large {
   max-width: 36em;
   margin: 1.625rem 0 1.125rem;
 }
 
-.section__heading {
-  display: flex;
-  gap: 1.875rem;
-  align-items: end;
-  justify-content: space-between;
-  margin-bottom: var(--head-space);
-}
+.section {
+  &__heading {
+    display: flex;
+    gap: 1.875rem;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: var(--head-space);
+  }
 
-.section--tinted {
-  background: var(--tint);
+  &--tinted {
+    background: var(--tint);
+  }
 }
 
 @include media("<=site-700") {
@@ -24,16 +25,18 @@
     margin: 16px 0 0;
   }
 
-  .section__heading {
-    display: block;
-  }
+  .section {
+    &__heading {
+      display: block;
 
-  .section__heading>.section__copy--short {
-    margin-top: 8px;
-  }
+      &>.section__copy--short {
+        margin-top: 8px;
+      }
 
-  .section__heading>.arrow-link {
-    margin-top: 12px;
+      &>.arrow-link {
+        margin-top: 12px;
+      }
+    }
   }
 }
 
@@ -77,10 +80,10 @@
   flex-direction: column;
   gap: var(--label-space);
   color: var(--ink);
-}
 
-.block-head .eyebrow {
-  margin: 0;
+  .eyebrow {
+    margin: 0;
+  }
 }
 
 .page .block-head h2 {
@@ -95,10 +98,10 @@
   max-width: 112.5rem;
   padding: var(--section-space) var(--page-side);
   margin-inline: auto;
-}
 
-.sec-block--team {
-  padding: var(--section-space) var(--gutter);
+  &--team {
+    padding: var(--section-space) var(--gutter);
+  }
 }
 
 @include media("<=site-1100") {
@@ -111,10 +114,10 @@
 @include media("<=site-700") {
   .sec-block {
     padding: var(--section-space-phone) var(--page-side-phone);
-  }
 
-  .sec-block--team {
-    padding: var(--section-space-phone) var(--page-side-phone);
+    &--team {
+      padding: var(--section-space-phone) var(--page-side-phone);
+    }
   }
 }
 
@@ -123,11 +126,11 @@
   max-width: 112.5rem;
   padding: var(--section-space) 10rem;
   margin-inline: auto;
-}
 
-/* the block below brings its own space */
-.lead-block--tight {
-  padding-bottom: 0;
+  /* the block below brings its own space */
+  &--tight {
+    padding-bottom: 0;
+  }
 }
 
 .block-head--center {
