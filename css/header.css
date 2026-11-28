@@ -240,17 +240,18 @@
 
 /* v2 navigation content, with v3 branding. */
 /* ===== v4: smart header (Claude Code) =====
-   Sticky, 90% paper colour with a 20px blur of whatever scrolls beneath it. Hides while scrolling down, slides back on scroll up. */
+   Sticky, 80% paper colour with a 50px blur of whatever scrolls beneath it. Hides while scrolling down, slides back on scroll up. */
 /* Header v4: no bottom rule; menu type a little larger (12px -> 13px, tools 11px -> 12px, button 12px -> 13px at 1440). */
 .header {
   gap: 1.5rem;
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(247,247,240,.9);
-  background: color-mix(in srgb,var(--paper) 90%,transparent);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  /* one look on every page and screen: 80% paper, 50px blur of what is beneath */
+  background: rgba(244,243,225,.8);
+  background: color-mix(in srgb,var(--paper) 80%,transparent);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
   transition: transform .32s var(--ease-glide);
   border-bottom: 0;
 }
@@ -283,8 +284,6 @@
   .header {
     height: 5.5rem;
     justify-content: space-between;
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
   }
   .header .burger {
     display: flex;
@@ -493,9 +492,6 @@
 
 .page--photo .header {
   height: var(--header-h);
-  background: rgba(244,243,225,.7);
-  -webkit-backdrop-filter: blur(50px);
-  backdrop-filter: blur(50px);
 }
 
 /* ===== v3 home: load intro (class set in index.html, started by hero-v3.has-js once the photo is ready) =====
