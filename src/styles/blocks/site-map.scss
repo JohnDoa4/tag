@@ -92,12 +92,21 @@
   &__link:focus-visible .site-map__name {
     color: var(--color-terracotta);
   }
-}
 
-@media (hover:hover) {
-  .site-map__top:hover .site-map__title,
-  .site-map__link:hover .site-map__name {
-    color: var(--color-terracotta);
+  &__top {
+    @include hover-focus {
+      .site-map__title {
+        color: var(--color-terracotta);
+      }
+    }
+  }
+
+  &__link {
+    @include hover-focus {
+      .site-map__name {
+        color: var(--color-terracotta);
+      }
+    }
   }
 }
 

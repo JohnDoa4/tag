@@ -9,22 +9,24 @@
   &>a>span:last-child {
     font-size: 1.5rem;
   }
-}
 
-@media (hover:hover) {
-  .ways>a:hover h3 {
-    color: var(--color-terracotta);
+  &>a {
+    @include hover-focus {
+      h3 {
+        color: var(--color-terracotta);
+      }
+    }
   }
-}
 
-/* Remove decorative numbering while retaining the event dates. */
-.ways>a {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.875rem;
-  gap: 1.5625rem;
-  align-items: center;
-  padding: 1.5625rem 0;
-  border-top: 1px solid var(--color-grey-mid-bbc7b7);
+  /* Remove decorative numbering while retaining the event dates. */
+  &>a {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.875rem;
+    gap: 1.5625rem;
+    align-items: center;
+    padding: 1.5625rem 0;
+    border-top: 1px solid var(--color-grey-mid-bbc7b7);
+  }
 }
 
 @include media("<=site-700") {

@@ -56,11 +56,11 @@
     font: 400 .75rem/1 var(--sans);
     color: var(--muted);
   }
-}
 
-@media (hover:hover) {
-  .account-nav__link:hover {
-    background: var(--color-sand);
+  &__link {
+    @include hover-focus {
+      background: var(--color-sand);
+    }
   }
 }
 
@@ -268,11 +268,11 @@
     border: 0;
     border-bottom: 1px solid currentcolor;
   }
-}
 
-@media (hover:hover) {
-  .profile__delete:hover {
-    color: var(--color-error-dark);
+  &__delete {
+    @include hover-focus {
+      color: var(--color-error-dark);
+    }
   }
 }
 

@@ -26,11 +26,11 @@
       border-bottom-color: var(--ink);
     }
   }
-}
 
-@media (hover:hover) {
-  .tabs__tab:hover {
-    color: var(--color-terracotta);
+  &__tab {
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
   }
 }
 

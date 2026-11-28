@@ -1,20 +1,22 @@
 @use "abstracts" as *;
 
 /* Buttons and links */
-@media (hover:hover) {
-  .text-link:hover {
+.text-link {
+  @include hover-focus {
     color: var(--color-terracotta);
-  }
-
-  .round-link:hover {
-    color: white;
-    background: var(--accent);
   }
 }
 
-.round-link .arrow {
-  margin: 0;
-  vertical-align: middle;
+.round-link {
+  @include hover-focus {
+    color: white;
+    background: var(--accent);
+  }
+
+  .arrow {
+    margin: 0;
+    vertical-align: middle;
+  }
 }
 
 .round-link {
@@ -52,10 +54,12 @@
   }
 }
 
-@media (hover:hover) {
-  /* arrows: white arrow on the green fill on hover (event links and the photo viewer) */
-  .round-link:hover img.arrow {
-    filter: brightness(0) invert(1) !important;
+/* arrows: white arrow on the green fill on hover (event links and the photo viewer) */
+.round-link {
+  @include hover-focus {
+    img.arrow {
+      filter: brightness(0) invert(1) !important;
+    }
   }
 }
 
@@ -84,8 +88,8 @@
   }
 }
 
-@media (hover:hover) {
-  .arrow-link:hover {
+.arrow-link {
+  @include hover-focus {
     color: var(--color-terracotta);
   }
 }
@@ -116,8 +120,8 @@
   }
 }
 
-@media (hover:hover) {
-  .btn-solid:hover {
+.btn-solid {
+  @include hover-focus {
     color: var(--color-white);
     background: var(--color-pine);
   }
@@ -141,16 +145,18 @@
   }
 }
 
-@media (hover:hover) {
-  .back-button:hover {
+.back-button {
+  @include hover-focus {
     background: var(--color-olive);
     border-color: var(--color-olive);
   }
 }
 
-@media (hover:hover) {
-  .back-button:hover img.arrow {
-    filter: brightness(0) invert(1) !important;
+.back-button {
+  @include hover-focus {
+    img.arrow {
+      filter: brightness(0) invert(1) !important;
+    }
   }
 }
 
@@ -180,17 +186,17 @@
     color: var(--color-cocoa);
     border-color: var(--color-cocoa);
   }
-}
 
-@media (hover:hover) {
-  .btn-solid {
-    &--outline:hover {
+  &--outline {
+    @include hover-focus {
       color: var(--color-white);
       background: var(--color-olive);
       border-color: var(--color-olive);
     }
+  }
 
-    &--outline.btn-solid--danger:hover {
+  &--outline.btn-solid--danger {
+    @include hover-focus {
       color: var(--color-white);
       background: var(--color-cocoa);
       border-color: var(--color-cocoa);

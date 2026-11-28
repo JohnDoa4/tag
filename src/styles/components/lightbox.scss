@@ -81,12 +81,12 @@ dialog::backdrop {
     border: 1px solid var(--ink);
     border-radius: 50%;
   }
-}
 
-@media (hover:hover) {
-  .lightbox__close:hover {
-    color: var(--paper);
-    background: var(--ink);
+  &__close {
+    @include hover-focus {
+      color: var(--paper);
+      background: var(--ink);
+    }
   }
 }
 

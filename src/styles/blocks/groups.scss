@@ -140,13 +140,19 @@
   }
 }
 
-@media (hover:hover) {
-  .group-row:hover .group-row__photo img {
-    transform: scale(1.06);
+.group-row {
+  @include hover-focus {
+    .group-row__photo img {
+      transform: scale(1.06);
+    }
   }
+}
 
-  .page .group-row:hover h3 {
-    color: var(--color-terracotta);
+.page .group-row {
+  @include hover-focus {
+    h3 {
+      color: var(--color-terracotta);
+    }
   }
 }
 
@@ -288,19 +294,27 @@
   }
 }
 
-@media (width <=700px) and (hover:hover) {
+@include media("<=site-700") {
   .group-row {
-    &:hover {
+    @include hover-focus {
       background: var(--color-ivory);
     }
+  }
 
-    &:hover .event-go {
-      background: var(--color-olive);
-      border-color: var(--color-olive);
+  .group-row {
+    @include hover-focus {
+      .event-go {
+        background: var(--color-olive);
+        border-color: var(--color-olive);
+      }
     }
+  }
 
-    &:hover .event-go img.arrow {
-      filter: brightness(0) invert(1) !important;
+  .group-row {
+    @include hover-focus {
+      .event-go img.arrow {
+        filter: brightness(0) invert(1) !important;
+      }
     }
   }
 }

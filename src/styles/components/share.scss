@@ -42,16 +42,14 @@
     width: 1.5rem;
     height: 1.5rem;
   }
-}
 
-@media (hover:hover) {
-  .share__button:hover {
-    background: var(--color-white);
-    border-color: var(--ink);
+  &__button {
+    @include hover-focus {
+      background: var(--color-white);
+      border-color: var(--ink);
+    }
   }
-}
 
-.share {
   &__status {
     margin: 0;
     font: 400 .875rem/1.5 var(--sans);

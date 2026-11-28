@@ -53,11 +53,11 @@
     background: none;
     border: 0;
   }
-}
 
-@media (hover:hover) {
-  .field__toggle:hover {
-    color: var(--color-terracotta);
+  &__toggle {
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
   }
 }
 

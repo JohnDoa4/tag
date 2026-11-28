@@ -54,8 +54,8 @@ html.is-intro-running .basket-chip {
   animation-delay: .9s;
 }
 
-@media (hover:hover) {
-  .basket-chip:hover {
+.basket-chip {
+  @include hover-focus {
     translate: 0 -2px;
   }
 }

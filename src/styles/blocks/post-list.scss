@@ -75,14 +75,14 @@
 }
 
 @media (hover:hover) {
-  .post-feature {
-    &:hover .post-feature__image {
-      transform: scale(1.04);
-    }
+  .post-feature:hover .post-feature__image {
+    transform: scale(1.04);
+  }
+}
 
-    &__title a:hover {
-      color: var(--color-terracotta);
-    }
+.post-feature__title a {
+  @include hover-focus {
+    color: var(--color-terracotta);
   }
 }
 
@@ -149,16 +149,16 @@
       opacity: .35;
     }
   }
-}
 
-@media (hover:hover) {
-  .pagination {
-    &__link:hover,
-    &__arrow[href]:hover {
+  &__link,
+  &__arrow[href] {
+    @include hover-focus {
       border-color: var(--line);
     }
+  }
 
-    &__link[aria-current]:hover {
+  &__link[aria-current] {
+    @include hover-focus {
       border-color: var(--color-olive);
     }
   }

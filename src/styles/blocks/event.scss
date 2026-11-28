@@ -351,9 +351,11 @@
   transform: scale(1.06);
 }
 
-@media (hover:hover) {
-  .event-card:hover .event-card__photo img {
-    transform: scale(1.06);
+.event-card {
+  @include hover-focus {
+    .event-card__photo img {
+      transform: scale(1.06);
+    }
   }
 }
 

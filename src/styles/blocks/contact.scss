@@ -84,13 +84,17 @@
   }
 }
 
-@media (hover:hover) {
-  .channel {
-    &:hover .channel__title {
+.channel {
+  @include hover-focus {
+    .channel__title {
       color: var(--color-terracotta);
     }
+  }
+}
 
-    &:hover .channel__arrow {
+.channel {
+  @include hover-focus {
+    .channel__arrow {
       translate: .25rem 0;
     }
   }

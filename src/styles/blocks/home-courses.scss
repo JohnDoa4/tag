@@ -48,9 +48,11 @@
   }
 }
 
-@media (hover:hover) {
-  .image-button:hover img {
-    filter: brightness(.95);
+.image-button {
+  @include hover-focus {
+    img {
+      filter: brightness(.95);
+    }
   }
 }
 
@@ -115,12 +117,14 @@
 }
 
 @media (hover:hover) {
-  .page {
-    &--home :is(.home-course:hover .image-button img,.product:hover .product__photo,.moments figure:hover img,.recommendations article:hover .recommendations__photo img) {
-      transform: scale(1.06);
-    }
+  .page--home :is(.home-course:hover .image-button img,.product:hover .product__photo,.moments figure:hover img,.recommendations article:hover .recommendations__photo img) {
+    transform: scale(1.06);
+  }
+}
 
-    &--home .image-button:hover img {
+.page--home .image-button {
+  @include hover-focus {
+    img {
       filter: none;
     }
   }

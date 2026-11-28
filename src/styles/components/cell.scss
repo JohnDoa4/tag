@@ -32,13 +32,15 @@
   }
 }
 
-@media (hover:hover) {
-  .cell {
-    &:hover {
-      background: var(--color-ivory);
-    }
+.cell {
+  @include hover-focus {
+    background: var(--color-ivory);
+  }
+}
 
-    &:hover .cell__image {
+.cell {
+  @include hover-focus {
+    .cell__image {
       transform: scale(1.06);
     }
   }

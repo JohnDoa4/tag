@@ -30,8 +30,8 @@
   display: none;
 }
 
-@media (hover:hover) {
-  .header a:hover {
+.header a {
+  @include hover-focus {
     color: var(--color-terracotta);
   }
 }
@@ -243,18 +243,18 @@
       text-decoration: none;
     }
   }
-}
 
-@media (hover:hover) {
-  .header a.header__login:hover {
-    color: var(--color-white);
-    background: var(--color-red-dark-664843);
-    border-color: var(--color-red-dark-664843);
+  a.header__login {
+    @include hover-focus {
+      color: var(--color-white);
+      background: var(--color-red-dark-664843);
+      border-color: var(--color-red-dark-664843);
+    }
   }
-}
 
-.header.is-hidden {
-  transform: translateY(-100%);
+  &.is-hidden {
+    transform: translateY(-100%);
+  }
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -696,8 +696,8 @@ html.is-intro-running .page--photo .header {
   }
 }
 
-@media (hover:hover) {
-  .header .header__more li a:hover {
+.header .header__more li a {
+  @include hover-focus {
     color: var(--color-terracotta);
   }
 }

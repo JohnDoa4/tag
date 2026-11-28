@@ -38,11 +38,11 @@
       opacity: 1;
     }
   }
-}
 
-@media (hover:hover) {
-  .toc__link:hover {
-    color: var(--color-terracotta);
+  &__link {
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
   }
 }
 

@@ -27,17 +27,15 @@
     border-radius: 50%;
     transition: background-color .3s ease,color .3s ease,border-color .3s ease;
   }
-}
 
-@media (hover:hover) {
-  .modal__close:hover {
-    color: var(--color-white);
-    background: var(--color-olive);
-    border-color: var(--color-olive);
+  &__close {
+    @include hover-focus {
+      color: var(--color-white);
+      background: var(--color-olive);
+      border-color: var(--color-olive);
+    }
   }
-}
 
-.modal {
   .modal__title {
     margin: 0 2.5rem 1.5rem 0;
     color: var(--ink);

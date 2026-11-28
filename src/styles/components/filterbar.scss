@@ -28,8 +28,8 @@
   }
 }
 
-@media (hover:hover) {
-  .filter-chip:hover {
+.filter-chip {
+  @include hover-focus {
     border-color: var(--ink);
   }
 }

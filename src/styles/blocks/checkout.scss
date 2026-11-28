@@ -93,15 +93,13 @@
     background: none;
     border: 0;
   }
-}
 
-@media (hover:hover) {
-  .summary__apply:hover {
-    color: var(--color-terracotta);
+  &__apply {
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
   }
-}
 
-.summary {
   &__totals {
     display: flex;
     flex-direction: column;

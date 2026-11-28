@@ -1,3 +1,5 @@
+@use "abstracts" as *;
+
 /* Quantity stepper: minus, number, plus. */
 .quantity {
   display: inline-flex;
@@ -21,10 +23,10 @@
     color: var(--ink);
     text-align: center;
   }
-}
 
-@media (hover:hover) {
-  .quantity__step:hover {
-    color: var(--color-terracotta);
+  &__step {
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
   }
 }

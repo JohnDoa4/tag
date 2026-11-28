@@ -115,15 +115,15 @@
     outline: 2px solid var(--color-white);
     outline-offset: 3px;
   }
-}
 
-@media (hover:hover) {
-  .hero {
-    &__button:hover {
+  &__button {
+    @include hover-focus {
       background: var(--color-cream);
     }
+  }
 
-    &__link:hover {
+  &__link {
+    @include hover-focus {
       border-bottom-width: 2px;
     }
   }
@@ -464,11 +464,11 @@ html.is-intro-running .hero__copy.hero__copy--plate {
     border-bottom: 1px solid transparent;
     transition: border-color .18s ease;
   }
-}
 
-@media (hover:hover) {
-  .crumbs a:hover {
-    border-color: var(--muted);
+  a {
+    @include hover-focus {
+      border-color: var(--muted);
+    }
   }
 }
 
