@@ -46,6 +46,7 @@
 .confirm__eyebrow {
   margin: 0;
   color: var(--muted);
+  margin-bottom: calc(var(--label-space) - 1.5rem);
 }
 
 .confirm .confirm__title {
@@ -179,5 +180,12 @@ html.is-intro-running .confirm__card {
 
   .ticket--receipt .ticket__value--sum {
     font-size: 20px;
+  }
+}
+
+@media(max-width:700px) {
+  /* the card has 16px between its parts here, the same as the label space */
+  .confirm__eyebrow {
+    margin-bottom: 0;
   }
 }

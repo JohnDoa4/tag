@@ -6,9 +6,9 @@
   <meta name="description" content="Every page of the Terapi Gibi Akademi site, in one place.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=Josefin+Sans:wght@300..500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css?v=49">
+  <link rel="stylesheet" href="css/main.css?v=65">
   <script>document.documentElement.classList.add('has-js');try{if(sessionStorage.getItem('tga-user'))document.documentElement.classList.add('is-auth')}catch(e){}</script>
-  <script type="module" src="js/main.js?v=26"></script>
+  <script type="module" src="js/main.js?v=29"></script>
   <script>/* hide the first screen until the hero module starts the intro; the timer shows it anyway if that script never runs */
   (function(d){if(location.hash||(/[?&]motion=system/.test(location.search)&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;d.classList.add('is-intro');setTimeout(function(){d.classList.remove('is-intro')},4000)})(document.documentElement)</script>
 </head>
@@ -22,7 +22,7 @@
     <li><a href="groups.html">Groups &amp; workshops</a></li>
     <li><a href="courses.html">Courses</a></li>
     <li><a href="shop.html">Shop</a></li>
-    <li><a href="#">Blog</a></li>
+    <li><a href="blog.html">Blog</a></li>
     <li class="header__more-item"><details class="header__more" data-more><summary>More</summary><ul><li><a href="calendar.html">Calendar</a></li><li><a href="psychotherapy.html">Psychotherapy</a></li><li><a href="read.html">Read with us</a></li><li><a href="contact.html">Contact</a></li></ul></details></li>
     <li class="header__extra"><a href="calendar.html">Calendar</a></li>
     <li class="header__extra"><a href="psychotherapy.html">Psychotherapy</a></li>
@@ -32,7 +32,7 @@
   <div class="header__tools"><span class="header__languages" role="group" aria-label="Language"><a href="?lang=en" lang="en" data-lang="en" aria-current="true">EN</a> / <a href="?lang=tr" lang="tr" data-lang="tr">TR</a></span><a class="arrow-link header__logout" href="index.html" data-logout hidden>Log out</a><a class="header__login" href="login.html" data-account-link>Log in</a></div></nav>
 </header>
 <main class="page__main" id="main">
-<div class="page-head page-head--spaced" data-intro>
+<div class="page-head" data-intro>
   <nav class="page-head__nav" aria-label="Breadcrumb"><ol class="crumbs page-head__crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Site map</li></ol></nav>
   <div class="page-head__title"><h1 class="page-head__heading title title--large" id="sitemap-title">Site map</h1></div>
 </div>
@@ -79,12 +79,17 @@
     </li>
     <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="read.html"><span class="site-map__number">07</span><h2 class="site-map__title title title--card">Read with us</h2><span class="site-map__note">Books, films, ideas, podcasts and music</span></a>
     </li>
-    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="contact.html"><span class="site-map__number">08</span><h2 class="site-map__title title title--card">Contact</h2><span class="site-map__note">Write to us, other channels</span></a>
+    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="blog.html"><span class="site-map__number">08</span><h2 class="site-map__title title title--card">Blog</h2><span class="site-map__note">Essays, research, interviews and notes</span></a>
+      <ul class="site-map__pages">
+        <li class="site-map__item"><a class="site-map__link" href="article.html"><span class="site-map__name">Article page</span><span class="site-map__note">The text, the authors, sharing and reviews</span></a></li>
+      </ul>
+    </li>
+    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="contact.html"><span class="site-map__number">09</span><h2 class="site-map__title title title--card">Contact</h2><span class="site-map__note">Write to us, other channels</span></a>
       <ul class="site-map__pages">
         <li class="site-map__item"><a class="site-map__link" href="contact.html#newsletter"><span class="site-map__name">Newsletter</span><span class="site-map__note">Letters from the Akademi</span></a></li>
       </ul>
     </li>
-    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="login.html"><span class="site-map__number">09</span><h2 class="site-map__title title title--card">Log in &amp; sign up</h2><span class="site-map__note">Your account starts here</span></a>
+    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="login.html"><span class="site-map__number">10</span><h2 class="site-map__title title title--card">Log in &amp; sign up</h2><span class="site-map__note">Your account starts here</span></a>
       <ul class="site-map__pages">
         <li class="site-map__item"><a class="site-map__link" href="login.html#login"><span class="site-map__name">Log in</span></a></li>
         <li class="site-map__item"><a class="site-map__link" href="login.html#login-error"><span class="site-map__name">Wrong password</span><span class="site-map__note">The message under the title</span></a></li>
@@ -95,7 +100,7 @@
         <li class="site-map__item"><a class="site-map__link" href="login.html#required"><span class="site-map__name">Please log in</span><span class="site-map__note">Shown instead of a page that needs an account</span></a></li>
       </ul>
     </li>
-    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="account.html"><span class="site-map__number">10</span><h2 class="site-map__title title title--card">My account</h2><span class="site-map__note">After you log in</span></a>
+    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="account.html"><span class="site-map__number">11</span><h2 class="site-map__title title title--card">My account</h2><span class="site-map__note">After you log in</span></a>
       <ul class="site-map__pages">
         <li class="site-map__item"><a class="site-map__link" href="account.html#overview"><span class="site-map__name">Overview</span></a></li>
         <li class="site-map__item"><a class="site-map__link" href="account.html#upcoming"><span class="site-map__name">Upcoming</span><span class="site-map__note">Your places, cancel a place</span></a></li>
@@ -109,14 +114,14 @@
         <li class="site-map__item"><a class="site-map__link" href="account.html#delete"><span class="site-map__name">Delete account</span><span class="site-map__note">The window</span></a></li>
       </ul>
     </li>
-    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="legal.html"><span class="site-map__number">11</span><h2 class="site-map__title title title--card">Legal</h2><span class="site-map__note">The small print</span></a>
+    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="legal.html"><span class="site-map__number">12</span><h2 class="site-map__title title title--card">Legal</h2><span class="site-map__note">The small print</span></a>
       <ul class="site-map__pages">
         <li class="site-map__item"><a class="site-map__link" href="legal.html#privacy"><span class="site-map__name">Privacy notice (KVKK)</span></a></li>
         <li class="site-map__item"><a class="site-map__link" href="legal.html#cookies"><span class="site-map__name">Cookies</span></a></li>
         <li class="site-map__item"><a class="site-map__link" href="legal.html#terms"><span class="site-map__name">Terms and refunds</span></a></li>
       </ul>
     </li>
-    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="sitemap.html"><span class="site-map__number">12</span><h2 class="site-map__title title title--card">Site map</h2><span class="site-map__note">This page</span></a>
+    <li class="site-map__group reveal" data-reveal><a class="site-map__top" href="sitemap.html"><span class="site-map__number">13</span><h2 class="site-map__title title title--card">Site map</h2><span class="site-map__note">This page</span></a>
       <ul class="site-map__pages">
         <li class="site-map__item"><a class="site-map__link" href="404.html"><span class="site-map__name">Page not found</span><span class="site-map__note">The 404 page</span></a></li>
       </ul>

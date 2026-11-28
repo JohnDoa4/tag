@@ -10,7 +10,7 @@
   justify-content: space-between;
   gap: 1.875rem;
   align-items: end;
-  margin-bottom: 3rem;
+  margin-bottom: var(--head-space);
 }
 
 .section--tinted {
@@ -23,7 +23,6 @@
   }
   .section__heading {
     display: block;
-    margin-bottom: 40px;
   }
   .section__heading>.section__copy--short {
     margin-top: 8px;
@@ -71,7 +70,7 @@
 .block-head {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--label-space);
   color: var(--ink);
 }
 
@@ -87,14 +86,14 @@
 .sec-block {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: var(--head-space);
   max-width: 112.5rem;
   margin-inline: auto;
   padding: var(--section-space) var(--page-side);
 }
 
 .sec-block--team {
-  padding: 5rem 4.5rem;
+  padding: var(--section-space) var(--gutter);
 }
 
 @media(max-width:1100px) {
@@ -106,14 +105,10 @@
 
 @media(max-width:700px) {
   .sec-block {
-    gap: 24px;
     padding: var(--section-space-phone) var(--page-side-phone);
   }
   .sec-block--team {
-    padding: 0 22px;
-  }
-  .block-head {
-    gap: 8px;
+    padding: var(--section-space-phone) var(--page-side-phone);
   }
 }
 

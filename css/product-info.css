@@ -2,7 +2,7 @@
 .product-info {
   max-width: 112.5rem;
   margin-inline: auto;
-  padding: 2.5rem 10rem;
+  padding: var(--section-space) 10rem;
 }
 
 .product-info__item {
@@ -30,7 +30,7 @@
 
 @media(max-width:700px) {
   .product-info {
-    padding: 32px var(--page-side-phone);
+    padding: var(--section-space-phone) var(--page-side-phone);
   }
 
   .product-info__item {

@@ -65,7 +65,7 @@ const initAuth = (auth) => {
   const say = (form, message, kind, email = '') => showNotice(noticeOf(form), message, kind, email);
 
   const clear = (form) => {
-    noticeOf(form).hidden = true;
+    if (noticeOf(form)) noticeOf(form).hidden = true;
     form.querySelectorAll('[aria-invalid]').forEach((input) => input.removeAttribute('aria-invalid'));
   };
 
@@ -76,7 +76,7 @@ const initAuth = (auth) => {
   };
 
   const paintTexts = () => {
-    forms.map(noticeOf).filter((notice) => !notice.hidden).forEach(paintNotice);
+    forms.map(noticeOf).filter((notice) => notice && !notice.hidden).forEach(paintNotice);
     if (sentText) sentText.textContent = fill(MESSAGES.signupSent, sentTo);
   };
 
@@ -165,7 +165,9 @@ const initAuth = (auth) => {
       if (!consent.checked) return reject(form, consent, MESSAGES.noConsent);
 
       saveUser({ name: name.value.trim(), email: address, news: news.checked, lang: 'English' });
-      auth.querySelector('[data-auth-name]').textContent = name.value.trim().split(/\s+/)[0];
+      const greeting = auth.querySelector('[data-auth-name]');
+
+      if (greeting) greeting.textContent = name.value.trim().split(/\s+/)[0];
       sentTo = address;
       paintTexts();
       form.reset();
@@ -200,7 +202,7 @@ const initAuth = (auth) => {
     // a correction removes the message
     form.addEventListener('input', (e) => {
       e.target.removeAttribute('aria-invalid');
-      noticeOf(form).hidden = true;
+      if (noticeOf(form)) noticeOf(form).hidden = true;
     });
   });
 

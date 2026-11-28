@@ -84,7 +84,7 @@ figure {
 }
 
 .wrap>.eyebrow {
-  margin-bottom: 1.375rem;
+  margin-bottom: var(--label-space);
 }
 
 .image-button img {
@@ -255,16 +255,10 @@ body.page {
   }
 }
 
-/* same side margins as the calendar: 80px (22px on phones), no max width */
+/* the side margin of every page (--gutter), no max width */
 .page--inner:where(.has-calendar) main .wrap {
-  padding-inline: var(--page-side);
+  padding-inline: var(--gutter);
   max-width: none;
-}
-
-@media(max-width:700px) {
-  .page--inner:where(.has-calendar) main .wrap {
-    padding-inline: 1.375rem;
-  }
 }
 
 /* List <-> Month: the content that appears fades in with a small lift */

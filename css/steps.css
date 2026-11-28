@@ -23,15 +23,14 @@
   isolation: isolate;
   overflow: hidden;
   background: var(--color-sand);
-  padding: calc(var(--section-space) + var(--section-space-phone)) 0;
+  padding: var(--torn-space) 0;
 }
 
 .steps__edge {
   position: absolute;
   left: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1440/70;
+  height: var(--torn-edge);
   z-index: 1;
   pointer-events: none;
 }
@@ -46,7 +45,7 @@
 
 .steps__inner {
   max-width: 112.5rem;
-  padding-inline: 4.5rem;
+  padding-inline: var(--gutter);
   display: grid;
   grid-template-columns: minmax(0,1fr) minmax(0,1fr);
   gap: 5rem;
@@ -56,7 +55,7 @@
 .steps__text {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--head-space);
   min-width: 0;
 }
 
@@ -101,14 +100,6 @@
   max-width: 25.6875rem;
 }
 
-@media(max-width:700px) {
-  .steps__edge {
-    height: 2.1875rem;
-    aspect-ratio: auto;
-    object-fit: cover;
-  }
-}
-
 .steps__arches {
   position: relative;
   width: 100%;
@@ -150,21 +141,10 @@
   }
 }
 
-@media(min-width:701px) {
-  .steps {
-    padding-block: calc(6.25rem + 100vw*70/1440);
-  }
-}
-
 @media(max-width:700px) {
-  .steps {
-    padding: var(--section-space) 0;
-    padding-block: calc(35px + 2.5rem);
-  }
   .steps__inner {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-    padding-inline: 1.375rem;
   }
   .steps__list {
     width: 100%;

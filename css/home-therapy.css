@@ -1,7 +1,7 @@
 /* Home: psychotherapy */
 
 .therapy-section {
-  padding-block: 4.375rem;
+  padding-block: var(--section-space);
 }
 
 .therapy {
@@ -12,12 +12,12 @@
 }
 
 .therapy h2 {
-  margin-top: 1.25rem;
+  margin-top: var(--label-space);
 }
 
 @media(max-width:700px) {
   .therapy-section {
-    padding-block: 40px;
+    padding-block: var(--section-space-phone);
   }
   .therapy {
     grid-template-columns: 1fr;
@@ -42,7 +42,7 @@
 
 @media(min-width:701px) {
   #psychotherapy {
-    padding-block: 6.25rem;
+    padding-block: var(--section-space);
   }
 }
 

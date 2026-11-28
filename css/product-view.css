@@ -94,7 +94,7 @@
     grid-template-columns: minmax(0,1fr);
     grid-template-areas: 'photo' 'thumbs' 'side';
     gap: 24px;
-    padding: 24px var(--page-side-phone) 0;
+    padding: 0 var(--page-side-phone) var(--section-space-phone);
   }
 
   .product-view__thumbs {

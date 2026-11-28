@@ -1,7 +1,7 @@
 /*
   Phone filters window. Its radio options mirror the toolbar selects, so the filters stay in one place.
   Markup: [data-filter-open] button, [data-filter-panel] dialog, [data-filter-toolbar] with select[data-k];
-  inside the panel [data-filter-close], [data-filter-clear], [data-filter-apply] and input[type=radio][data-k].
+  inside the panel input[type=radio][data-k] and, if wanted, [data-filter-close], [data-filter-clear], [data-filter-apply].
 */
 import eventManager from '../utils/eventManager.js';
 import { LANGUAGE_EVENT, t } from '../utils/translate.js';
@@ -20,7 +20,9 @@ export default (root = document) => {
   const label = () => {
     const active = selects.filter((select) => select.value !== 'all').length;
 
-    opener.querySelector('.toolbar__filters-text').textContent = t('Filters') + (active ? ` (${active})` : '');
+    const text = opener.querySelector('.toolbar__filters-text');
+
+    if (text) text.textContent = t('Filters') + (active ? ` (${active})` : '');
     opener.classList.toggle('is-filtered', active > 0);
   };
 
@@ -46,7 +48,7 @@ export default (root = document) => {
   const show = () => {
     sync();
     setOpen(true);
-    panel.querySelector('[data-filter-close]').focus();
+    panel.querySelector('[data-filter-close]')?.focus();
   };
 
   const hide = () => {
@@ -65,13 +67,13 @@ export default (root = document) => {
     });
   });
 
-  panel.querySelector('[data-filter-clear]').addEventListener('click', () => {
+  panel.querySelector('[data-filter-clear]')?.addEventListener('click', () => {
     selects.forEach((select) => setSelect(select, 'all'));
     sync();
   });
   opener.addEventListener('click', show);
-  panel.querySelector('[data-filter-close]').addEventListener('click', hide);
-  panel.querySelector('[data-filter-apply]').addEventListener('click', hide);
+  panel.querySelector('[data-filter-close]')?.addEventListener('click', hide);
+  panel.querySelector('[data-filter-apply]')?.addEventListener('click', hide);
 
   eventManager.register('keydown', (e) => {
     if (e.key === 'Escape') hide();

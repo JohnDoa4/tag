@@ -10,6 +10,12 @@ const CONTENT_TIME = 700; // longer than the fade in the stylesheet
 const running = new WeakMap();
 
 export default (block, change) => {
+  // no block to animate: just make the change
+  if (!block) {
+    change();
+    return;
+  }
+
   // measured before the last run is stopped: switching again half-way starts from the height on screen
   const from = block.getBoundingClientRect().height;
   const last = running.get(block);

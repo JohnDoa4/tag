@@ -4,7 +4,7 @@
 .faq {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--head-space);
   padding: var(--section-space) 16rem;
 }
 
@@ -104,7 +104,6 @@
 
 @media(max-width:700px) {
   .faq {
-    gap: 16px;
     padding: var(--section-space-phone) var(--page-side-phone);
   }
   .faq .faq__item {

@@ -20,46 +20,37 @@ import hashViews from './modules/hashViews.js';
 import hero from './modules/hero.js';
 import i18n from './modules/i18n.js';
 import lightbox from './modules/lightbox.js';
+import likes from './modules/likes.js';
 import modal from './modules/modal.js';
 import passwordToggle from './modules/passwordToggle.js';
 import photoFit from './modules/photoFit.js';
 import productView from './modules/productView.js';
 import reveal from './modules/reveal.js';
+import revealMore from './modules/revealMore.js';
+import share from './modules/share.js';
 import shelf from './modules/shelf.js';
 import slideshow from './modules/slideshow.js';
+import stickyFit from './modules/stickyFit.js';
 import toc from './modules/toc.js';
 
+// in this order: translations first, the other modules create texts in the current language
+const MODULES = {
+  i18n, accountLink, header, hero, reveal, filters, calendarViews, filterPanel, daySheet, accordion, demoForm,
+  formCheck, checkout, archParallax, aboutPhotos, lightbox, photoFit, shelf, productView, basket, auth,
+  passwordToggle, modal, account, hashViews, flyIn, slideshow, cardLinks, toc, likes, share, revealMore,
+  stickyFit,
+};
+
 const init = () => {
-  // translations first: the other modules create texts in the current language
-  i18n();
-  accountLink();
-  header();
-  hero();
-  reveal();
-  filters();
-  calendarViews();
-  filterPanel();
-  daySheet();
-  accordion();
-  demoForm();
-  formCheck();
-  checkout();
-  archParallax();
-  aboutPhotos();
-  lightbox();
-  photoFit();
-  shelf();
-  productView();
-  basket();
-  auth();
-  passwordToggle();
-  modal();
-  account();
-  hashViews();
-  flyIn();
-  slideshow();
-  cardLinks();
-  toc();
+  Object.entries(MODULES).forEach(([name, start]) => {
+    // a broken block must not stop the others; the reason stays in the console
+    try {
+      start();
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error(`Module "${name}" failed to start:`, error);
+    }
+  });
 };
 
 if (document.readyState === 'loading') {

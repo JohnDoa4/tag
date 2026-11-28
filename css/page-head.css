@@ -1,4 +1,5 @@
 /* Title block of a page without a photo: breadcrumbs (with an optional back button), small label, title, lead.
+   A section space above and below the title; the block after it adds no room of its own.
    <div class="page-head" data-intro>: the header and this block arrive with the same timings as on photo pages. */
 .page--plain {
   --header-h: 6.25rem;
@@ -28,8 +29,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-  padding: 0 var(--page-side) var(--section-space-phone);
+  gap: var(--label-space);
+  padding: var(--section-space) var(--page-side);
   text-align: center;
 }
 
@@ -56,26 +57,6 @@
   padding-block: 1rem;
 }
 
-/* the same air above and below the title (a section space), for a page whose text starts right under it */
-.page-head--spaced .page-head__nav {
-  min-height: 0;
-  padding-bottom: 0;
-}
-
-.page-head--spaced .page-head__title {
-  padding-block: var(--section-space);
-}
-
-@media(max-width:700px) {
-  .page-head--spaced .page-head__title {
-    padding-block: var(--section-space-phone);
-  }
-
-  /* the breadcrumbs are hidden on phones, so without a back button their row takes no room */
-  .page-head--spaced:not(.page-head--back) .page-head__nav {
-    padding-top: 0;
-  }
-}
 
 html.is-intro .page--plain .header,
 html.is-intro .page--plain .page__main {
@@ -110,9 +91,11 @@ html.is-intro-running .page--plain .page__main>:not(.page-head) {
     --header-h: 88px;
   }
 
+  /* phones: the same room above and below the title on every such page. The breadcrumbs are hidden, so without a
+     back button their row takes no room, and the block after the title adds no room of its own. */
   .page-head__nav {
     min-height: 0;
-    padding: 16px var(--page-side-phone) 0;
+    padding: 0 var(--page-side-phone);
   }
 
   .page-head--back .page-head__nav {
@@ -121,8 +104,7 @@ html.is-intro-running .page--plain .page__main>:not(.page-head) {
   }
 
   .page-head__title {
-    gap: 8px;
-    padding: 8px var(--page-side-phone) 0;
+    padding: var(--section-space-phone) var(--page-side-phone);
   }
 
   .page-head__lead {

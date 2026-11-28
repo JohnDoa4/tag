@@ -75,6 +75,6 @@
 
 @media(min-width:701px) {
   #join {
-    padding-block: 6.25rem;
+    padding-block: var(--section-space);
   }
 }

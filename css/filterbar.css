@@ -39,7 +39,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1.5rem var(--page-side);
+  padding: var(--strip-space) var(--page-side);
   border-block: 1px solid var(--color-sage-200);
   background: var(--paper);
   transition: top .32s var(--ease-glide);
@@ -63,7 +63,7 @@
     min-height: 40px;
   }
   .filterbar {
-    padding: 12px var(--page-side-phone);
+    padding: var(--strip-space) var(--page-side-phone);
     gap: 0;
   }
   .filterbar__label {
@@ -76,7 +76,7 @@
   .filterbar__chips {
     flex-wrap: nowrap;
     overflow-x: auto;
-    margin-inline: -22px;
+    margin-inline: calc(var(--page-side-phone)*-1);
     padding-inline: var(--page-side-phone);
     scrollbar-width: none;
   }
@@ -107,5 +107,21 @@
   }
   .filterbar__chips::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* chips in the middle of the bar, without the word "Browse" (it stays for screen readers): blog */
+.filterbar--center .filterbar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media(min-width:701px) {
+  .filterbar--center {
+    justify-content: center;
+    gap: 0;
   }
 }

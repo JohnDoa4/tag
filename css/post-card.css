@@ -1,0 +1,114 @@
+/* Blog note card: <article class="post-card cell" data-cat="…">
+     .post-card__media (--landscape | --square | --portrait) > img.post-card__image.cell__image, time.event-date--badge
+     .post-card__copy > p.card-kind.post-card__kind, h2 | h3.title.title--card > a.post-card__link,
+     .post-card__foot > p.byline, .reactions
+   The title link covers the whole card; the reactions stay clickable above it. The frame and the hover: cell.css. */
+.post-card {
+  position: relative;
+  gap: 1.5rem;
+  color: var(--ink);
+}
+
+.post-card__media {
+  position: relative;
+  overflow: hidden;
+}
+
+.post-card__media--landscape {
+  aspect-ratio: 4/3;
+}
+
+.post-card__media--square {
+  aspect-ratio: 1;
+}
+
+.post-card__media--portrait {
+  aspect-ratio: 3/4;
+}
+
+.post-card__image {
+  position: absolute;
+  inset: 0;
+}
+
+.post-card__date {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.post-card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* "Essay · 6 min": two words of the admin panel, the dot comes from here */
+.post-card__kind {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.post-card__kind span+span::before {
+  content: '·';
+  margin-inline: .5em;
+}
+
+.post-card__title {
+  margin: 0;
+}
+
+.post-card__link {
+  color: inherit;
+}
+
+.post-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.post-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+
+/* who wrote it: small round portrait and the name */
+.byline {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.byline__photo {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: var(--focus,50% 25%);
+}
+
+.byline__name {
+  font: 350 1.25rem/1.1 var(--display);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+@media(max-width:700px) {
+  .post-card {
+    gap: 16px;
+  }
+  .post-card__copy {
+    gap: 12px;
+  }
+  .byline__name {
+    font-size: 18px;
+  }
+}

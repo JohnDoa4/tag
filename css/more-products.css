@@ -4,8 +4,8 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
-  padding: calc(var(--section-space) + var(--section-space-phone)) var(--page-side);
+  gap: var(--head-space);
+  padding: var(--torn-space) var(--page-side);
   background: var(--color-sand);
 }
 
@@ -13,8 +13,7 @@
   position: absolute;
   left: 0;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1440/70;
+  height: var(--torn-edge);
   pointer-events: none;
 }
 
@@ -36,7 +35,7 @@
 .more-products__list {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 2.5rem 5rem;
+  gap: var(--card-space);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -49,14 +48,12 @@
 
   .more-products__list {
     grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 2.5rem;
   }
 }
 
 @media(max-width:700px) {
   .more-products {
-    gap: 24px;
-    padding: calc(var(--section-space-phone) + 20px) var(--page-side-phone);
+    padding: var(--torn-space) var(--page-side-phone);
   }
 
   .more-products__head {
@@ -65,9 +62,9 @@
     gap: 12px;
   }
 
+  /* the same row as the shop on the home page: 150px cards, name 12px under the picture, link 20px under the name */
   .more-products__list {
     display: flex;
-    gap: 40px;
     margin-inline: calc(var(--page-side-phone) * -1);
     padding-inline: var(--page-side-phone);
     overflow-x: auto;
@@ -81,8 +78,13 @@
     display: none;
   }
 
+  .more-products .product-card__body {
+    gap: 20px;
+    padding-top: 12px;
+  }
+
   .more-products__item {
-    flex: 0 0 260px;
+    flex: 0 0 150px;
     min-width: 0;
     scroll-snap-align: start;
   }

@@ -34,7 +34,7 @@ const initForm = (form) => {
     const wrong = required.find((field) => !field.closest('[hidden]') && problemOf(field));
 
     if (wrong) {
-      wrong.closest('[data-notice-anchor]')?.before(notice);
+      if (notice) wrong.closest('[data-notice-anchor]')?.before(notice);
       showNotice(notice, problemOf(wrong), 'error');
       wrong.setAttribute('aria-invalid', 'true');
       wrong.focus();
@@ -54,11 +54,11 @@ const initForm = (form) => {
   // a correction removes the message
   form.addEventListener('input', (e) => {
     e.target.removeAttribute('aria-invalid');
-    notice.hidden = true;
+    if (notice) notice.hidden = true;
   });
 
   document.addEventListener(LANGUAGE_EVENT, () => {
-    if (!notice.hidden) paintNotice(notice);
+    if (notice && !notice.hidden) paintNotice(notice);
   });
 };
 

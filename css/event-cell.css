@@ -3,7 +3,7 @@
 .event-grid {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 2.5rem;
+  gap: var(--card-space);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -101,9 +101,6 @@
 }
 
 @media(max-width:1320px) {
-  .event-grid {
-    gap: 1.5rem;
-  }
   .event-cell--card {
     min-height: 0;
   }
@@ -266,7 +263,6 @@ main .tag.tag>.tag__logo {
   }
   .event-grid {
     grid-template-columns: minmax(0,1fr);
-    gap: 16px;
   }
   .event-cell--card .event-cell__copy {
     flex: 0 0 auto;
@@ -309,4 +305,24 @@ main .tag.tag>.tag__logo {
 
 .event-date--compact strong {
   font-size: var(--title-block);
+}
+
+/* the same element as a tag lying on a picture: blog cards ("14 NOV 15:24") */
+.event-date.event-date--badge {
+  flex: none;
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  gap: .25rem;
+  padding: .5rem;
+  background: var(--color-olive);
+  color: var(--color-cream);
+}
+
+.event-date.event-date--badge strong {
+  font-size: var(--title-minor);
+}
+
+.event-date.event-date--badge span {
+  font-weight: 600;
 }

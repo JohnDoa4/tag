@@ -151,7 +151,7 @@
 
 @media(max-width:700px) {
   .checkout {
-    gap: 32px;
+    gap: calc(var(--section-space-phone)*2);
     padding: 0 var(--page-side-phone) var(--section-space-phone);
   }
 

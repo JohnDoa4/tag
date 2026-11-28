@@ -73,9 +73,12 @@ const initAccount = (account) => {
     all('[data-account-next]').forEach((item) => {
       item.hidden = empty || item.dataset.accountNext !== live[0];
     });
-    account.querySelector('[data-account-next-empty]').hidden = !empty;
-    account.querySelector('[data-account-upcoming]').hidden = empty;
-    account.querySelector('[data-account-upcoming-empty]').hidden = !empty;
+    all('[data-account-next-empty], [data-account-upcoming-empty]').forEach((item) => {
+      item.hidden = !empty;
+    });
+    all('[data-account-upcoming]').forEach((item) => {
+      item.hidden = empty;
+    });
     all('[data-account-count]').forEach((count) => {
       count.textContent = empty ? 0 : live.length;
     });
@@ -120,20 +123,25 @@ const initAccount = (account) => {
       change();
     }
 
+    // openModal does nothing when the page has no such window
     if (preview?.[1]) openModal(document.getElementById(preview[1]));
   };
 
   const fillUser = () => {
-    const { elements } = profile;
+    // every field of the profile may be left out of the page
+    const field = (name) => profile?.elements.namedItem(name);
+    const fill = (name, key, value) => {
+      if (field(name)) field(name)[key] = value;
+    };
 
-    elements.namedItem('name').defaultValue = user.name;
-    elements.namedItem('email').defaultValue = user.email;
-    elements.namedItem('dob').defaultValue = user.dob || '';
-    elements.namedItem('news').defaultChecked = !!user.news;
-    Array.from(elements.namedItem('lang').options).forEach((option) => {
+    fill('name', 'defaultValue', user.name);
+    fill('email', 'defaultValue', user.email);
+    fill('dob', 'defaultValue', user.dob || '');
+    fill('news', 'defaultChecked', !!user.news);
+    Array.from(field('lang')?.options || []).forEach((option) => {
       option.defaultSelected = option.value === (user.lang || 'English');
     });
-    profile.reset();
+    profile?.reset();
     all('[data-account-email]').forEach((item) => {
       item.textContent = user.email;
     });
@@ -150,8 +158,8 @@ const initAccount = (account) => {
       const { elements } = form;
       const nameInput = elements.namedItem('name');
       const emailInput = elements.namedItem('email');
-      const name = nameInput.value.trim();
-      const email = emailInput.value.trim().toLowerCase();
+      const name = nameInput ? nameInput.value.trim() : user.name;
+      const email = emailInput ? emailInput.value.trim().toLowerCase() : user.email;
 
       if (!name) return reject(form, nameInput, 'Please tell us your name.');
       if (!email) return reject(form, emailInput, 'Please enter your email.');
@@ -164,9 +172,9 @@ const initAccount = (account) => {
         ...user,
         name,
         email,
-        dob: elements.namedItem('dob').value,
-        news: elements.namedItem('news').checked,
-        lang: elements.namedItem('lang').value,
+        dob: elements.namedItem('dob')?.value ?? user.dob,
+        news: elements.namedItem('news')?.checked ?? user.news,
+        lang: elements.namedItem('lang')?.value ?? user.lang,
       };
       saveUser(user);
       signIn(user);
@@ -195,7 +203,7 @@ const initAccount = (account) => {
     },
   };
 
-  [profile, password].forEach((form) => {
+  [profile, password].filter(Boolean).forEach((form) => {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       form.querySelectorAll('[aria-invalid]').forEach((input) => input.removeAttribute('aria-invalid'));
@@ -205,11 +213,11 @@ const initAccount = (account) => {
     // a correction removes the message
     form.addEventListener('input', (e) => {
       e.target.removeAttribute('aria-invalid');
-      noticeOf(form).hidden = true;
+      if (noticeOf(form)) noticeOf(form).hidden = true;
     });
   });
 
-  document.querySelector('[data-account-cancel]').addEventListener('click', (e) => {
+  document.querySelector('[data-account-cancel]')?.addEventListener('click', (e) => {
     const dialog = e.currentTarget.closest('dialog');
 
     cancelBooking(dialog.dataset.subject);
@@ -219,7 +227,7 @@ const initAccount = (account) => {
     showNotice(notice, 'Your place is cancelled. We sent a confirmation to your email.', 'ok');
   });
 
-  document.querySelector('[data-account-delete]').addEventListener('click', () => {
+  document.querySelector('[data-account-delete]')?.addEventListener('click', () => {
     removeUser(user.email);
     clearBookings();
     signOut();

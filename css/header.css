@@ -41,7 +41,7 @@
   }
   .header nav {
     gap: 1rem;
-    font-size: 0.625rem;
+    font-size: .75rem;
   }
 }
 
@@ -104,7 +104,7 @@
 
 .header__more summary::after {
   content: ' ▾';
-  font-size: 0.625rem;
+  font-size: .75rem;
 }
 
 .header__more li a {
@@ -347,7 +347,7 @@
     gap: 0;
     height: 80px;
     margin: auto 0 0;
-    padding: 0 22px;
+    padding: 0 var(--page-side-phone);
     border: 0;
     flex: 0 0 auto;
   }
@@ -582,8 +582,7 @@ html.is-intro-running .page--photo .header {
     display: block;
     flex: 0 0 auto;
     margin: 0;
-    padding: 22px;
-    padding-block: 18px;
+    padding: 18px var(--page-side-phone);
   }
   .header nav.is-open .header__tools {
     --i: 9;

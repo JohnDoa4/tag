@@ -14,9 +14,10 @@ import { BASKET_EVENT, getCount, getQuantity } from '../utils/basketStore.js';
 
 const paintChip = (chip, count) => {
   const output = chip.querySelector('[data-basket-count]');
-  const changed = output.textContent !== String(count);
+  // the chip may show no number, only appear and disappear
+  const changed = !!output && output.textContent !== String(count);
 
-  output.textContent = count;
+  if (output) output.textContent = count;
   chip.hidden = count === 0;
 
   // a small bump when the number changes while the chip is already on screen

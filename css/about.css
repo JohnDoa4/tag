@@ -5,7 +5,7 @@
   position: relative;
   max-width: 103.5rem;
   margin: var(--section-space) auto;
-  padding-inline: 4.5rem;
+  padding-inline: var(--gutter);
 }
 
 .about-photos__main {
@@ -26,9 +26,9 @@
 .about-photos__snap {
   position: absolute;
   margin: 0;
-  left: calc(4.5rem + (100% - 9rem)*.0522);
+  left: calc(var(--gutter) + (100% - var(--gutter)*2)*.0522);
   top: 54.2%;
-  width: calc((100% - 9rem)*.4157);
+  width: calc((100% - var(--gutter)*2)*.4157);
   aspect-ratio: 539/359;
   container-type: inline-size;
   rotate: -5deg;
@@ -94,9 +94,6 @@
 
 @media(max-width:1100px) {
   /* narrower screens (no frames in Figma) */
-  .about-photos {
-    padding-inline: var(--gutter);
-  }
   .about-photos__snap {
     left: calc(var(--gutter) + (100% - var(--gutter)*2)*.0522);
     width: calc((100% - var(--gutter)*2)*.4157);
@@ -114,8 +111,10 @@
 }
 
 @media(max-width:700px) {
+  /* the snapshot hangs below the wide photo (56px and a little more for its tilt): the margin leaves a section
+     space between it and the quote */
   .about-photos {
-    margin: var(--section-space-phone) 0 96px;
+    margin: var(--section-space-phone) 0 calc(96px + 3.05vw);
     padding-inline: var(--page-side-phone);
   }
   .about-photos__main {
@@ -131,7 +130,7 @@
   .about-intro {
     grid-template-columns: minmax(0,1fr);
     gap: 24px;
-    padding: 0 var(--page-side-phone) var(--section-space-phone);
+    padding: var(--section-space-phone) var(--page-side-phone);
   }
   .about-intro__quote::before {
     height: 28px;

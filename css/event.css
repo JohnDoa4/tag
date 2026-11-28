@@ -293,8 +293,8 @@
 .event-more {
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
-  padding: 5rem;
+  gap: var(--head-space);
+  padding: var(--section-space) var(--page-side);
   background: var(--color-sand);
 }
 
@@ -305,7 +305,7 @@
 .event-more__cards {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 2.5rem;
+  gap: var(--card-space);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -377,7 +377,7 @@
     padding-block: 0;
   }
   .event__article {
-    padding-block: 3.75rem;
+    padding-block: var(--section-space);
   }
 }
 
@@ -399,6 +399,10 @@
   }
   .event__columns {
     margin-top: 24px;
+  }
+  /* the booking and the text are two blocks, one after the other */
+  .event__side {
+    padding-bottom: var(--section-space-phone);
   }
   .event__article {
     padding-block: var(--section-space-phone);
@@ -431,17 +435,16 @@
   }
   .event-more {
     padding: var(--section-space-phone) var(--page-side-phone);
-    gap: 24px;
   }
-  /* event page, phones: "More ways to join" is a swipe carousel, the same as the card rows on the home page (300px cards, 40px apart) */
+  /* event, course and article pages, phones: "More ways to join" / "More from the blog" is a swipe carousel, like
+     "Read, watch, think" on the home page (300px cards, --card-space apart) */
   .event-more__cards {
     grid-template-columns: minmax(0,1fr);
     display: flex;
-    gap: 40px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: 22px;
-    margin-inline: -22px;
+    scroll-padding-inline: var(--page-side-phone);
+    margin-inline: calc(var(--page-side-phone)*-1);
     padding-inline: var(--page-side-phone);
     scrollbar-width: none;
     overscroll-behavior-x: contain;

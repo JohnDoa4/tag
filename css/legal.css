@@ -68,7 +68,7 @@
   }
 
   .legal__body {
-    gap: var(--section-space-phone);
+    gap: calc(var(--section-space-phone)*2);
   }
 
   .legal__section {

@@ -302,7 +302,7 @@
 
 @media(min-width:701px) {
   #moments {
-    padding-block: 6.25rem;
+    padding-block: var(--section-space);
   }
   /* "Around the table" photo cards, web (Figma 450:352): container 1296x1026, cards placed by % of that frame */
   .moments.moments__mosaic {
@@ -312,7 +312,7 @@
     height: auto;
     aspect-ratio: 1296/1026;
     gap: 0;
-    margin-top: 5rem;
+    margin-top: var(--head-space);
   }
   .moments__mosaic figure,
   .moments__mosaic figure[class] {
@@ -379,15 +379,20 @@
 }
 
 @media(max-width:700px) {
-  /* ===== home, phones: "Around the table" photos fill the text column (22px at both sides), staggered only vertically =====
-   Units are shares of the column width W: gap 4.2, portrait 44.6, square 51.2; the whole group is 149.5 high.
-   `top` is relative to the height, hence the division by 149.5. */
+  /* ===== home, phones: "Around the table" photos fill the text column, staggered only vertically, --card-space apart.
+   --a is the width of a portrait (4:5), --b of a square; the column is the container (#moments). */
+  #moments {
+    container-type: inline-size;
+  }
   .page--home .moments.moments__mosaic {
+    --a: calc((100cqw - var(--card-space)) * .4656);
+    --b: calc((100cqw - var(--card-space)) * .5344);
+    --step: 5.4cqw;
     display: block;
     position: relative;
     width: 100%;
-    height: auto;
-    aspect-ratio: 100/149.5;
+    height: calc(var(--step) + var(--a) * 1.25 + var(--b) + var(--card-space) * 2 + 28.75cqw);
+    aspect-ratio: auto;
     gap: 0;
   }
   .page--home .moments.moments__mosaic figure {
@@ -398,35 +403,35 @@
   }
   .page--home .moments.moments__mosaic .moments__item--one {
     left: 0;
-    top: calc(5.4/149.5*100%);
-    width: 44.6%;
+    top: var(--step);
+    width: var(--a);
     height: auto;
     aspect-ratio: 4/5;
   }
   .page--home .moments.moments__mosaic .moments__item--two {
-    left: 48.8%;
+    left: calc(var(--a) + var(--card-space));
     top: 0;
-    width: 51.2%;
+    width: var(--b);
     height: auto;
     aspect-ratio: 1;
   }
   .page--home .moments.moments__mosaic .moments__item--three {
-    left: 55.4%;
-    top: calc(55.4/149.5*100%);
-    width: 44.6%;
+    left: calc(var(--b) + var(--card-space));
+    top: calc(var(--b) + var(--card-space));
+    width: var(--a);
     height: auto;
     aspect-ratio: 4/5;
   }
   .page--home .moments.moments__mosaic .moments__item--four {
     left: 0;
-    top: calc(65.35/149.5*100%);
-    width: 51.2%;
+    top: calc(var(--step) + var(--a) * 1.25 + var(--card-space));
+    width: var(--b);
     height: auto;
     aspect-ratio: 1;
   }
   .page--home .moments.moments__mosaic .moments__item--five {
     left: 27%;
-    top: calc(120.75/149.5*100%);
+    top: calc(var(--step) + var(--a) * 1.25 + var(--b) + var(--card-space) * 2);
     width: 46%;
     height: auto;
     aspect-ratio: 16/10;

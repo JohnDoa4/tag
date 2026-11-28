@@ -20,7 +20,7 @@
 }
 
 .contact .contact__title {
-  margin: 0;
+  margin: 0 0 calc(var(--head-space) - 1.5rem);
   color: var(--color-olive);
 }
 
@@ -115,7 +115,7 @@
     grid-template-columns: minmax(0,1fr);
     /* as much air above "Reach us here" as above the questions: two section spaces and the padding
        under the last channel */
-    gap: calc(var(--section-space-phone)*2 + 12px);
+    gap: calc(var(--section-space-phone)*2);
     padding: var(--section-space-phone) var(--page-side-phone);
   }
 
@@ -124,6 +124,13 @@
     gap: 16px;
   }
 
+  .contact .contact__title {
+    margin-bottom: calc(var(--head-space) - 16px);
+  }
+  /* the last row ends with the block, so the room under it is the block's own */
+  .channels > li:last-child > .channel {
+    padding-bottom: 0;
+  }
   .channel {
     gap: 12px;
     padding-block: 12px;

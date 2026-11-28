@@ -8,7 +8,7 @@
 }
 
 .home-about h2 {
-  margin-top: 1.125rem;
+  margin-top: var(--label-space);
 }
 
 @media(max-width:1050px) {
@@ -72,6 +72,6 @@
 
 @media(min-width:701px) {
   #about {
-    padding-block: 6.25rem;
+    padding-block: var(--section-space);
   }
 }

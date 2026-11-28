@@ -82,11 +82,11 @@
 .account__list {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--card-space);
 }
 
 .account__block .eyebrow {
-  margin: 0;
+  margin: 0 0 calc(var(--head-space) - var(--card-space));
   color: var(--ink);
 }
 
@@ -105,7 +105,7 @@
 .stats {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 2.5rem;
+  gap: var(--card-space);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -148,7 +148,7 @@
 .account__views {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--head-space);
 }
 
 /* the title stands on the bottom line of the switch, as close to its content as every other block title */
@@ -282,10 +282,6 @@
     padding-inline: var(--gutter);
   }
 
-  .stats {
-    gap: 1.5rem;
-  }
-
   .stat {
     flex-direction: column;
     align-items: flex-start;
@@ -334,7 +330,7 @@
   .account {
     /* a full section space between the row of sections and the content */
     gap: var(--section-space-phone);
-    padding: 24px var(--page-side-phone) var(--section-space-phone);
+    padding: var(--section-space-phone) var(--page-side-phone);
   }
 
   .account-nav {
@@ -354,11 +350,6 @@
     gap: 0;
   }
 
-  .account__block,
-  .account__list,
-  .account__views {
-    gap: 16px;
-  }
 
   .account__list-view {
     gap: 32px;
@@ -366,7 +357,6 @@
 
   .stats {
     grid-template-columns: minmax(0,1fr);
-    gap: 16px;
   }
 
   .stat {

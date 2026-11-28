@@ -5,6 +5,8 @@ export const isEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 
 // the English text stays on the element, so a language switch can repaint it
 export const paintNotice = (notice) => {
+  if (!notice) return;
+
   const { message = '', email = '' } = notice.dataset;
 
   notice.textContent = t(message).replace('{email}', email);
@@ -12,6 +14,9 @@ export const paintNotice = (notice) => {
 
 // kind: 'error' shakes and is announced at once, 'ok' is a quiet status
 export const showNotice = (notice, message, kind, email = '') => {
+  // a form may have no place for messages; the field is still marked and focused
+  if (!notice) return;
+
   notice.dataset.message = message;
   notice.dataset.email = email;
   notice.classList.toggle('notice--error', kind === 'error');

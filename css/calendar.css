@@ -7,7 +7,6 @@
 @media(max-width:700px) {
   .page--calendar #cal-list.event-grid {
     margin-top: 16px;
-    gap: 16px;
   }
 }
 
@@ -17,7 +16,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 1rem 2rem;
-  padding-block: 1.25rem;
+  padding-block: var(--strip-space);
   border-block: 1px solid var(--line);
 }
 
@@ -220,7 +219,7 @@
 
 .page--calendar .toolbar {
   border-block: 1px solid var(--color-sage-200);
-  padding: 1.25rem 0;
+  padding: var(--strip-space) 0;
 }
 
 .page--calendar .toolbar__label {
@@ -246,7 +245,7 @@
 
 @media(max-width:700px) {
   .calendar {
-    padding-inline: 1.375rem;
+    padding-inline: var(--page-side-phone);
   }
 }
 
@@ -324,7 +323,7 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.375rem;
+  padding: 1rem var(--page-side-phone);
 }
 
 .filter-panel__back {
@@ -453,10 +452,6 @@ html.is-locked {
   :is(.page--calendar,.has-month) .segmented {
     padding: 3px;
   }
-  .calendar>div[style] {
-    margin-top: 0 !important;
-    padding-bottom: 2.5rem !important;
-  }
 }
 
 /* list rows: date + picture, then title and chips under the picture */
@@ -474,14 +469,14 @@ html.is-locked {
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
-  padding: 1.5rem 1.375rem;
+  padding: 1.5rem var(--page-side-phone);
   flex: 1 0 auto;
 }
 
 .filter-panel__foot {
   position: sticky;
   bottom: 0;
-  padding: 1rem 1.375rem calc(1rem + env(safe-area-inset-bottom));
+  padding: 1rem var(--page-side-phone) calc(1rem + env(safe-area-inset-bottom));
   background: var(--paper);
 }
 
@@ -543,7 +538,6 @@ html.is-locked {
     box-shadow: 0 0 0 100vmax var(--paper);
     clip-path: inset(0 -100vmax);
     transition: top .32s var(--ease-glide);
-    padding: .75rem 0;
   }
   /* mobile: month title 24px (was 32px) */
   /* ===== Mobile month view: event dots + bottom sheet ===== */
@@ -626,7 +620,7 @@ html.is-locked {
   overscroll-behavior: contain;
   background: var(--paper);
   border-radius: 1.25rem 1.25rem 0 0;
-  padding: .75rem 1.375rem calc(1.5rem + env(safe-area-inset-bottom));
+  padding: .75rem var(--page-side-phone) calc(1.5rem + env(safe-area-inset-bottom));
   animation: dsUp .32s var(--ease-out-quint);
 }
 
@@ -789,4 +783,17 @@ html.is-locked {
 @keyframes dsUp {
   from { transform: translateY(100%); }
   to { transform: none; }
+}
+
+/* the list or the month under the toolbar; a section space below, like every block */
+.calendar__views {
+  margin-top: .5rem;
+  padding-bottom: var(--section-space);
+}
+
+@media(max-width:700px) {
+  .calendar__views {
+    margin-top: 0;
+    padding-bottom: var(--section-space-phone);
+  }
 }
