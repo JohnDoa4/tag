@@ -1,166 +1,125 @@
 @use "abstracts" as *;
 
-/* Buttons and links */
+/*
+  Buttons and links.
+
+  .text-link     a quiet underlined link or button
+  .arrow-link    the same with an arrow:  <a class="arrow-link">Label <img class="arrow" …></a>
+  .btn-solid     the solid button:        <a class="btn-solid"><span class="btn-solid__label">Label</span></a>
+  .round-link    round button with an arrow or a sign
+  .back-button   round "back" button
+  .action-row    a button with a link beside it
+
+  The arrow picture is shared by many blocks and is styled in blocks/misc.scss; its !important there still forces
+  the !important below.
+*/
 .text-link {
+  display: inline-block;
+  padding: 0 0 .1875rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+
+  @include media("<=site-700") {
+    font-size: 13px;
+  }
+
   @include hover-focus {
     color: var(--color-terracotta);
   }
 }
 
 .round-link {
-  @include hover-focus {
-    color: white;
-    background: var(--accent);
-  }
+  @include size(3rem);
 
-  .arrow {
-    margin: 0;
-    vertical-align: middle;
-  }
-}
-
-.round-link {
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
   padding: 0;
   font-size: 1.4375rem;
   background: transparent;
   border: 1px solid var(--line);
   border-radius: 50%;
 
+  .arrow {
+    margin: 0;
+    vertical-align: middle;
+  }
+
   img.arrow {
     display: block !important;
     margin: 0 !important;
     vertical-align: middle;
   }
-}
 
-/* page buttons and text links: 13px (web and mobile; dialog "Got it" unchanged) */
-.text-link {
-  display: inline-block;
-  padding: 0 0 0.1875rem;
-  font-size: .8125rem;
-  line-height: 1.5;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--muted);
-}
-
-@include media("<=site-700") {
-  .text-link {
-    font-size: 13px;
-  }
-}
-
-/* arrows: white arrow on the green fill on hover (event links and the photo viewer) */
-.round-link {
+  /* white arrow on the green fill (event links and the photo viewer) */
   @include hover-focus {
+    color: white;
+    background: var(--accent);
+
     img.arrow {
       filter: brightness(0) invert(1) !important;
     }
   }
 }
 
+/* also fits a button that opens a window */
 .arrow-link {
   display: inline-flex;
   flex-shrink: 0;
   gap: .5rem;
   align-items: center;
-
-  /* also fits a button that opens a window */
   padding: 0 0 .1875rem;
-  font: 400 .875rem/1.125rem var(--sans);
+  font: 400 .875rem / 1.125rem var(--sans);
   color: var(--ink);
   background: none;
   border: 0;
   border-bottom: 1px solid var(--color-moss-grey);
+
+  @include media("<=site-700") {
+    font-size: 13px;
+  }
 
   &[hidden] {
     display: none;
   }
 
   img.arrow {
-    width: 1rem;
-    height: 1rem;
+    @include size(1rem);
+
     margin: 0;
   }
-}
 
-.arrow-link {
   @include hover-focus {
     color: var(--color-terracotta);
   }
 }
 
-@include media("<=site-700") {
-  .arrow-link {
-    font-size: 13px;
-  }
-}
-
-/* solid green button, one element for the site: <a class="btn-solid"><span>Label</span></a> */
+/* one solid green button for the whole site */
 .btn-solid {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
   padding: 0 1.5rem;
-  font: 400 .75rem/1 var(--display);
+  font: 400 .75rem / 1 var(--display);
   color: var(--color-white);
   text-transform: uppercase;
   background: var(--color-olive);
   border: 1px solid var(--color-olive);
   transition: background-color .3s ease;
 
-  span {
+  &__label {
     display: block;
     text-box: trim-both cap alphabetic;
   }
-}
 
-.btn-solid {
   @include hover-focus {
     color: var(--color-white);
     background: var(--color-pine);
   }
-}
 
-/* round "back" button, on photo pages and on plain ones */
-.back-button {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  background: var(--color-cream);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transition: background-color .5s ease,border-color .5s ease;
-
-  img.arrow {
-    margin: 0 !important;
-    transform: scaleX(-1);
-    transition: filter .5s ease;
-  }
-}
-
-.back-button {
-  @include hover-focus {
-    background: var(--color-olive);
-    border-color: var(--color-olive);
-  }
-}
-
-.back-button {
-  @include hover-focus {
-    img.arrow {
-      filter: brightness(0) invert(1) !important;
-    }
-  }
-}
-
-.btn-solid {
   &[hidden] {
     display: none;
   }
@@ -172,6 +131,13 @@
 
   &--wide {
     width: 100%;
+  }
+
+  /* full width on phones only */
+  &--wide-phone {
+    @include media("<=site-700") {
+      width: 100%;
+    }
   }
 
   /* outlined: the second choice beside a solid button, or a quiet action on a card */
@@ -204,14 +170,32 @@
   }
 }
 
-/* full width on phones only */
-@include media("<=site-700") {
-  .btn-solid--wide-phone {
-    width: 100%;
+.back-button {
+  @include size(3rem);
+
+  display: grid;
+  place-items: center;
+  background: var(--color-cream);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color .5s ease, border-color .5s ease;
+
+  img.arrow {
+    margin: 0 !important;
+    transform: scaleX(-1);
+    transition: filter .5s ease;
+  }
+
+  @include hover-focus {
+    background: var(--color-olive);
+    border-color: var(--color-olive);
+
+    img.arrow {
+      filter: brightness(0) invert(1) !important;
+    }
   }
 }
 
-/* a button with a link beside it */
 .action-row {
   display: flex;
   flex-wrap: wrap;

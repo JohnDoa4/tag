@@ -31,7 +31,7 @@
         <div class="field"><label class="field__label" for="login-email">Email</label><div class="field__control"><input class="field__input" id="login-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
         <div class="field"><label class="field__label" for="login-password">Password</label><div class="field__control"><input class="field__input" id="login-password" name="password" type="password" autocomplete="current-password"><button class="field__toggle" type="button" aria-pressed="false" data-password-toggle>Show</button></div></div>
         <p class="auth__aside" data-auth-part="login"><a class="arrow-link" href="#reset" data-auth-go>Forgot your password?</a></p>
-        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Log in</span></button>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span class="btn-solid__label">Log in</span></button>
       </form>
       <p class="auth__switch" data-auth-part="login"><span>New here?</span><a class="arrow-link" href="#signup" data-auth-go>Create an account</a></p>
 
@@ -43,7 +43,7 @@
         <div class="field"><label class="field__label" for="signup-email">Email</label><div class="field__control"><input class="field__input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
         <label class="check"><input class="check__box" type="checkbox" name="consent"><span class="check__text">I agree to the <a class="check__link" href="legal.html#privacy">Privacy notice (KVKK)</a></span></label>
         <label class="check"><input class="check__box" type="checkbox" name="news"><span class="check__text">I would like to receive news and event announcements from the Akademi.</span></label>
-        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Create account</span></button>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span class="btn-solid__label">Create account</span></button>
       </form>
       <p class="auth__switch" data-auth-part="signup" hidden><span>Already have an account?</span><a class="arrow-link" href="#login" data-auth-go>Log in</a></p>
 
@@ -52,7 +52,7 @@
       <form class="auth__form" data-auth-form="reset" data-auth-part="reset" novalidate hidden>
         <p class="notice" data-auth-notice data-no-i18n hidden></p>
         <div class="field"><label class="field__label" for="reset-email">Email</label><div class="field__control"><input class="field__input" id="reset-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div></div>
-        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span>Send reset link</span></button>
+        <button class="btn-solid btn-solid--compact btn-solid--wide" type="submit"><span class="btn-solid__label">Send reset link</span></button>
       </form>
       <p class="auth__switch" data-auth-part="reset" hidden><a class="arrow-link" href="#login" data-auth-go>Back to log in</a></p>
 
@@ -60,7 +60,7 @@
       <div class="auth__head" data-auth-part="required" hidden>
         <h1 class="auth__title title title--small" tabindex="-1">Please <em class="title__accent">log in.</em></h1>
         <p class="auth__text auth__text--muted">Sign in to see your bookings, courses and orders.</p>
-        <div class="action-row"><a class="btn-solid btn-solid--compact" href="#login" data-auth-go><span>Log in</span></a><a class="arrow-link" href="#signup" data-auth-go>Create an account <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
+        <div class="action-row"><a class="btn-solid btn-solid--compact" href="#login" data-auth-go><span class="btn-solid__label">Log in</span></a><a class="arrow-link" href="#signup" data-auth-go>Create an account <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></a></div>
       </div>
     </div>
   </div>
