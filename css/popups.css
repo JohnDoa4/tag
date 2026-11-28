@@ -1,9 +1,0 @@
-/* Sign in, account menu, notices */
-
-@keyframes shake {
-  0%,100% { transform: none; }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(5px); }
-  60% { transform: translateX(-3px); }
-  80% { transform: translateX(2px); }
-}
