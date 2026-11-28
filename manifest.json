@@ -1,9 +1,13 @@
 {
-  "_main-BVbS86qS.js": {
-    "file": "assets/main-BVbS86qS.js",
+  "_main-BlGK2jFA.css": {
+    "file": "assets/main-BlGK2jFA.css",
+    "src": "_main-BlGK2jFA.css"
+  },
+  "_main-y0n7JDSa.js": {
+    "file": "assets/main-y0n7JDSa.js",
     "name": "main",
     "css": [
-      "assets/main-DgzEVmQG.css"
+      "assets/main-BlGK2jFA.css"
     ],
     "assets": [
       "images/hero-garden-DTBkXN7M.jpg",
@@ -23,10 +27,6 @@
       "images/paper-2-DY6Ae-Xa.png",
       "images/botanical-branch-v1-aZh3fCAJ.jpg"
     ]
-  },
-  "_main-DgzEVmQG.css": {
-    "file": "assets/main-DgzEVmQG.css",
-    "src": "_main-DgzEVmQG.css"
   },
   "src/images/about-group.jpg": {
     "file": "images/about-group--vDrzNwx.jpg",
