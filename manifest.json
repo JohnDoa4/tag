@@ -1,15 +1,17 @@
 {
-  "_main-BlGK2jFA.css": {
-    "file": "assets/main-BlGK2jFA.css",
-    "src": "_main-BlGK2jFA.css"
-  },
-  "_main-y0n7JDSa.js": {
-    "file": "assets/main-y0n7JDSa.js",
+  "_main-Bbxq8_HT.js": {
+    "file": "assets/main-Bbxq8_HT.js",
     "name": "main",
     "css": [
-      "assets/main-BlGK2jFA.css"
+      "assets/main-BwrfPpQF.css"
     ],
     "assets": [
+      "fonts/CormorantGaramond-Italic-500-700-latin-ext-PWzi_-0y.woff2",
+      "fonts/CormorantGaramond-Italic-500-700-latin-C-nL33vl.woff2",
+      "fonts/JosefinSans-300-500-latin-ext-D7uTKLaj.woff2",
+      "fonts/JosefinSans-300-500-latin-Y7p7x_b-.woff2",
+      "fonts/Manrope-400-600-latin-ext-C-cYlMBm.woff2",
+      "fonts/Manrope-400-600-latin-B6Sd7_ZV.woff2",
       "images/hero-garden-DTBkXN7M.jpg",
       "images/hero-flare-CAffB8I3.png",
       "images/hero-arches-D43RdjwC.jpg",
@@ -27,6 +29,34 @@
       "images/paper-2-DY6Ae-Xa.png",
       "images/botanical-branch-v1-aZh3fCAJ.jpg"
     ]
+  },
+  "_main-BwrfPpQF.css": {
+    "file": "assets/main-BwrfPpQF.css",
+    "src": "_main-BwrfPpQF.css"
+  },
+  "src/fonts/CormorantGaramond-Italic-500-700-latin-ext.woff2": {
+    "file": "fonts/CormorantGaramond-Italic-500-700-latin-ext-PWzi_-0y.woff2",
+    "src": "src/fonts/CormorantGaramond-Italic-500-700-latin-ext.woff2"
+  },
+  "src/fonts/CormorantGaramond-Italic-500-700-latin.woff2": {
+    "file": "fonts/CormorantGaramond-Italic-500-700-latin-C-nL33vl.woff2",
+    "src": "src/fonts/CormorantGaramond-Italic-500-700-latin.woff2"
+  },
+  "src/fonts/JosefinSans-300-500-latin-ext.woff2": {
+    "file": "fonts/JosefinSans-300-500-latin-ext-D7uTKLaj.woff2",
+    "src": "src/fonts/JosefinSans-300-500-latin-ext.woff2"
+  },
+  "src/fonts/JosefinSans-300-500-latin.woff2": {
+    "file": "fonts/JosefinSans-300-500-latin-Y7p7x_b-.woff2",
+    "src": "src/fonts/JosefinSans-300-500-latin.woff2"
+  },
+  "src/fonts/Manrope-400-600-latin-ext.woff2": {
+    "file": "fonts/Manrope-400-600-latin-ext-C-cYlMBm.woff2",
+    "src": "src/fonts/Manrope-400-600-latin-ext.woff2"
+  },
+  "src/fonts/Manrope-400-600-latin.woff2": {
+    "file": "fonts/Manrope-400-600-latin-B6Sd7_ZV.woff2",
+    "src": "src/fonts/Manrope-400-600-latin.woff2"
   },
   "src/images/about-group.jpg": {
     "file": "images/about-group--vDrzNwx.jpg",
@@ -107,6 +137,10 @@
   "src/images/course-teapot.jpg": {
     "file": "images/course-teapot-CHhzVo50.jpg",
     "src": "src/images/course-teapot.jpg"
+  },
+  "src/images/favicon.png": {
+    "file": "images/favicon-CpdvPHWE.png",
+    "src": "src/images/favicon.png"
   },
   "src/images/hero-404.jpg": {
     "file": "images/hero-404-DLPjIMUa.jpg",
