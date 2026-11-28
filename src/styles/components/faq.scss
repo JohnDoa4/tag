@@ -1,246 +1,179 @@
 @use "abstracts" as *;
 
-/* Questions and answers */
+/*
+  Questions and answers.
 
-/* questions and answers: wrap <details class="acc"> items in <section class="faq"> */
+  <section class="faq">
+    <h2 class="faq__title title title--medium">…</h2>
+    <div>
+      <details class="faq__item" data-accordion>
+        <summary class="faq__question title title--card">…</summary>
+        <div class="faq__answer"><p class="faq__text">… <a class="faq__link">…</a></p></div>
+      </details>
+    </div>
+  </section>
+
+  js/modules/accordion.js animates the height of an item and sets on it:
+  is-closing (on the way to closed), is-moving (while the height changes), is-measuring (no transitions).
+*/
 .faq {
   display: flex;
   flex-direction: column;
   gap: var(--head-space);
   padding: var(--section-space) 16rem;
-}
 
-.page .faq h2 {
-  margin: 0;
-  color: var(--ink);
-}
-
-.faq .faq__item {
-  position: relative;
-  padding-right: 5.5rem;
-  border-top: 1px solid var(--line);
-}
-
-.faq .faq__item:last-of-type {
-  border-bottom: 1px solid var(--line);
-}
-
-.faq .faq__item summary {
-  display: block;
-  min-height: 0;
-  padding: 1.9rem 0;
-  color: var(--ink);
-  text-wrap: balance;
-  cursor: pointer;
-}
-
-.faq .faq__item[open]:not(.is-closing) summary {
-  padding: 1.5rem 0 .5rem;
-}
-
-/* the round arrow: circle and arrow are separate so only the arrow turns white */
-.faq .faq__item summary::before,
-.faq .faq__item summary::after {
-  position: absolute;
-  top: 50%;
-  margin: 0;
-  content: '';
-  transition: transform .3s ease,background-color .5s ease,border-color .5s ease,filter .5s ease;
-}
-
-.faq .faq__item summary::before {
-  right: 0;
-  width: 3rem;
-  height: 3rem;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  transform: translateY(-50%);
-}
-
-.faq .faq__item summary::after {
-  right: 1rem;
-  width: 1rem;
-  height: 1rem;
-  background: url("../../images/arrow.png") center/contain no-repeat;
-  transform: translateY(-50%);
-}
-
-.faq .faq__item[open]:not(.is-closing) summary::after {
-  transform: translateY(-50%) rotate(90deg);
-}
-
-.faq .faq__item>div {
-  max-width: none;
-  padding: 0 0 1.5rem;
-}
-
-.faq .faq__item>div p {
-  margin: 0;
-  font: 400 1rem/1.5 var(--sans);
-  color: var(--color-moss-grey);
-  text-wrap: pretty;
-}
-
-.faq .faq__item>div a {
-  border-bottom: 1px solid currentcolor;
-}
-
-@media(hover:hover) {
-  .faq .faq__item summary:hover {
-    color: var(--ink);
-  }
-
-  .faq .faq__item summary:hover::before {
-    background: var(--color-olive);
-    border-color: var(--color-olive);
-  }
-
-  .faq .faq__item summary:hover::after {
-    filter: brightness(0) invert(1);
-  }
-}
-
-@include media("<=site-1100") {
-  .faq {
+  @include media("<=site-1100") {
     padding-inline: var(--gutter);
   }
-}
 
-@include media("<=site-700") {
-  .faq {
+  @include media("<=site-700") {
     padding: var(--section-space-phone) var(--page-side-phone);
   }
 
-  .faq .faq__item {
-    padding-right: 56px;
+  &__title {
+    margin: 0;
+    color: var(--ink);
   }
 
-  .faq .faq__item summary {
-    padding: 22px 0;
+  &__item {
+    position: relative;
+    padding-right: 5.5rem;
+    border-top: 1px solid var(--line);
+
+    @include media("<=site-700") {
+      padding-right: 56px;
+    }
+
+    &:last-of-type {
+      border-bottom: 1px solid var(--line);
+    }
+
+    &.is-moving {
+      overflow: clip;
+    }
   }
 
-  .faq .faq__item[open]:not(.is-closing) summary {
-    padding: 16px 0 8px;
+  &__question {
+    display: block;
+    padding: 1.9rem 0;
+    color: var(--ink);
+    text-wrap: balance;
+    cursor: pointer;
+    list-style: none;
+    transition: padding .3s var(--ease-lift);
+
+    @include media("<=site-700") {
+      padding: 22px 0;
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // the round arrow: circle and arrow are separate, so only the arrow turns white
+    &::before,
+    &::after {
+      position: absolute;
+      top: 50%;
+      content: '';
+      transform: translateY(-50%);
+      transition: transform .3s ease, background-color .5s ease, border-color .5s ease, filter .5s ease;
+    }
+
+    &::before {
+      @include size(3rem);
+
+      right: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+
+      @include media("<=site-700") {
+        @include size(40px);
+      }
+    }
+
+    &::after {
+      @include size(1rem);
+
+      right: 1rem;
+      background: url("../../images/arrow.png") center / contain no-repeat;
+
+      @include media("<=site-700") {
+        @include size(16px);
+
+        right: 12px;
+      }
+    }
+
+    @include hover-focus {
+      &::before {
+        background: var(--color-olive);
+        border-color: var(--color-olive);
+      }
+
+      &::after {
+        filter: brightness(0) invert(1);
+      }
+    }
   }
 
-  .faq .faq__item>div {
-    padding-bottom: 16px;
+  &__answer {
+    padding: 0 0 1.5rem;
+    transition: opacity .3s ease;
+
+    @include media("<=site-700") {
+      padding-bottom: 16px;
+    }
   }
 
-  .faq .faq__item>div p {
-    font-size: 14px;
+  &__text {
+    margin: 0;
+    font: 400 1rem / 1.5 var(--sans);
+    color: var(--color-moss-grey);
+    text-wrap: pretty;
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 
-  .faq .faq__item summary::before {
-    width: 40px;
-    height: 40px;
-  }
-
-  .faq .faq__item summary::after {
-    right: 12px;
-    width: 16px;
-    height: 16px;
+  &__link {
+    border-bottom: 1px solid currentcolor;
   }
 }
 
-/* opening and closing a question (pages-v1.has-js animates the height): quick and smooth, text and arrow move along */
-.faq .faq__item summary {
-  transition: padding .3s var(--ease-lift);
+// open item (while it closes the script keeps it open and adds is-closing)
+.faq__item[open] {
+  // as before: on the way to closed the arrow loses its vertical centring
+  &.is-closing .faq__question::after {
+    transform: rotate(45deg);
+  }
+
+  &:not(.is-closing) {
+    .faq__question {
+      padding: 1.5rem 0 .5rem;
+
+      @include media("<=site-700") {
+        padding: 16px 0 8px;
+      }
+
+      &::after {
+        transform: translateY(-50%) rotate(90deg);
+      }
+    }
+  }
 }
 
-.faq .faq__item>div {
-  transition: opacity .3s ease;
-  animation: none;
-}
-
-.faq .faq__item.is-closing>div {
+.faq__item.is-closing .faq__answer {
   opacity: 0;
 }
 
-.faq .faq__item.is-moving {
-  overflow: clip;
-}
-
-.faq .faq__item.is-measuring *,
-.faq .faq__item.is-measuring summary::before,
-.faq .faq__item.is-measuring summary::after {
-  transition: none !important;
-}
-
-.is-still .faq .faq__item *,
-.is-still .faq .faq__item summary::before,
-.is-still .faq .faq__item summary::after {
-  transition: none;
-}
-
-/* ---------- accordion ---------- */
-.faq__item {
-  border-top: 1px solid var(--line);
-}
-
-.faq__item:last-of-type {
-  border-bottom: 1px solid var(--line);
-}
-
-.faq__item summary {
-  display: flex;
-  gap: 1.5rem;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3.5rem;
-  padding: 1.375rem 0;
-  cursor: pointer;
-  list-style: none;
-}
-
-.faq__item summary::-webkit-details-marker {
-  display: none;
-}
-
-.faq__item summary::after {
-  flex: none;
-  width: .875rem;
-  height: .875rem;
-  content: '';
-  background: linear-gradient(var(--ink),var(--ink)) center/100% 1px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1px 100% no-repeat;
-  transition: transform .25s var(--ease);
-}
-
-.faq__item[open] summary::after {
-  transform: rotate(45deg);
-}
-
-.faq__item>div {
-  max-width: 40rem;
-  padding: 0 0 1.5rem;
-  animation: acc-in .25s var(--ease);
-}
-
-.faq__item>div p {
-  margin: 0 0 1rem;
-  color: var(--ink);
-}
-
-@media(hover:hover) {
-  .faq__item summary:hover {
-    color: var(--terra);
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  .faq__item>div {
-    animation: none;
-  }
-}
-
-@keyframes acc-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
+// no transitions while the script measures an item, and when motion is switched off
+.faq__item.is-measuring,
+.is-still .faq__item {
+  *,
+  .faq__question::before,
+  .faq__question::after {
+    transition: none;
   }
 }
