@@ -47,6 +47,12 @@
         grid-area: receipt;
         text-align: right;
       }
+
+      &:empty {
+        @include media("<=site-1100") {
+          display: none;
+        }
+      }
     }
 
     .title {
@@ -54,12 +60,60 @@
       color: var(--ink);
       text-wrap: balance;
     }
+
+    &--item {
+      @include media("<=site-1100") {
+        grid-area: item;
+      }
+    }
+
+    &--status {
+      @include media("<=site-1100") {
+        grid-area: status;
+      }
+    }
+
+    &--total {
+      @include media("<=site-1100") {
+        grid-area: total;
+        text-align: right;
+      }
+    }
   }
 
   &__number {
     margin: 0;
     font: 400 .875rem/1.5 var(--sans);
     color: var(--muted);
+  }
+
+  &__head {
+    @include media("<=site-1100") {
+      position: absolute;
+
+      @include size(1px);
+
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  &__row {
+    @include media("<=site-1100") {
+      display: grid;
+      grid-template-areas: "date item item" "date status total" "date receipt receipt";
+      grid-template-columns: auto minmax(0,1fr) auto;
+      gap: .75rem 1rem;
+      align-items: center;
+      padding-block: 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    &:first-child {
+      @include media("<=site-1100") {
+        border-top: 1px solid var(--ink);
+      }
+    }
   }
 }
 
@@ -80,48 +134,9 @@
       display: block;
     }
 
-    &__head {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-
-    &__row {
-      display: grid;
-      grid-template-areas: "date item item" "date status total" "date receipt receipt";
-      grid-template-columns: auto minmax(0,1fr) auto;
-      gap: .75rem 1rem;
-      align-items: center;
-      padding-block: 1.5rem;
-      border-bottom: 1px solid var(--line);
-
-      &:first-child {
-        border-top: 1px solid var(--ink);
-      }
-    }
-
     &__cell {
       padding: 0;
       border: 0;
-
-      &--item {
-        grid-area: item;
-      }
-
-      &--status {
-        grid-area: status;
-      }
-
-      &--total {
-        grid-area: total;
-        text-align: right;
-      }
-
-      &--receipt:empty {
-        display: none;
-      }
     }
   }
 }

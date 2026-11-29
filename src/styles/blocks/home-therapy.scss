@@ -23,23 +23,19 @@
   &__title {
     margin-top: var(--label-space);
   }
-}
 
-/* Psychotherapy block: warm tint, room before the link */
-.section--tinted.therapy-section {
-  background: var(--color-brown-light-eee3cd);
-
-  @include media(">=site-701") {
-    padding-block: var(--section-space);
-  }
-}
-
-.therapy {
   .text-link {
     margin-top: 1.125rem;
 
     @include media("<=site-700") {
       margin-top: 16px;
+    }
+
+    .arrow {
+      @include media("<=site-700") {
+        /* as before: on phones the arrow of the link here stands without its gap */
+        margin-left: 0;
+      }
     }
   }
 
@@ -60,9 +56,11 @@
   }
 }
 
-@include media("<=site-700") {
-  /* as before: on phones the arrow of the link here stands without its gap */
-  .therapy .text-link .arrow {
-    margin-left: 0;
+/* Psychotherapy block: warm tint, room before the link */
+.section--tinted.therapy-section {
+  background: var(--color-brown-light-eee3cd);
+
+  @include media(">=site-701") {
+    padding-block: var(--section-space);
   }
 }

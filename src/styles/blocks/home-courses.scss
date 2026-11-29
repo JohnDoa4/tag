@@ -14,7 +14,9 @@
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
+
+    /* courses, shop, recommendations: horizontal scrollers */
+    @include hide-scrollbar;
   }
 }
 
@@ -36,6 +38,12 @@
     font-size: .75rem;
     letter-spacing: .12em;
     background: var(--paper);
+  }
+
+  @include hover-focus {
+    .image-button__image {
+      filter: brightness(.95);
+    }
   }
 }
 
@@ -71,36 +79,19 @@
       margin-top: 12px;
     }
   }
-}
 
-.image-button {
-  @include hover-focus {
-    .image-button__image {
-      filter: brightness(.95);
-    }
-  }
-}
-
-@include media("<=site-700") {
-  /* courses, shop, recommendations: horizontal scrollers */
-  .home-courses {
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  .home-course {
-    .image-button__image {
+  .image-button__image {
+    @include media("<=site-700") {
       width: 100%;
       height: auto;
       max-height: none;
       aspect-ratio: 300/220;
     }
   }
-}
 
-.home-course__price {
-  font-size: .875rem;
+  &__price {
+    font-size: .875rem;
+  }
 }
 
 /* 17, #1F3026: section lead texts */
@@ -118,18 +109,24 @@
   &--home :is(.home-course:has(:focus-visible) .image-button__image,.product:has(:focus-visible) .product__photo,.moments__item:has(:focus-visible) .moments__image,.recommendations__item:has(:focus-visible) .recommendations__image) {
     transform: scale(1.06);
   }
-}
 
-@media (hover:hover) {
-  .page--home :is(.home-course:hover .image-button__image,.product:hover .product__photo,.moments__item:hover .moments__image,.recommendations__item:hover .recommendations__image) {
-    transform: scale(1.06);
+  &--home :is(.home-course:hover .image-button__image,.product:hover .product__photo,.moments__item:hover .moments__image,.recommendations__item:hover .recommendations__image) {
+    @media (hover:hover) {
+      transform: scale(1.06);
+    }
   }
-}
 
-.page--home .image-button {
-  @include hover-focus {
-    .image-button__image {
-      filter: none;
+  &--home .home-course__break {
+    @include media("<=site-700") {
+      display: none;
+    }
+  }
+
+  &--home .image-button {
+    @include hover-focus {
+      .image-button__image {
+        filter: none;
+      }
     }
   }
 }
@@ -138,10 +135,4 @@
 html.is-still .page--home :is(.home-course:hover .image-button__image,.product:hover .product__photo,.moments__item:hover .moments__image,.recommendations__item:hover .recommendations__image) {
   transform: none;
   transition: none;
-}
-
-@include media("<=site-700") {
-  .page--home .home-course__break {
-    display: none;
-  }
 }

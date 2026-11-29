@@ -54,8 +54,8 @@
   }
 
   &__image {
-    width: 100%;
-    height: 100%;
+    @include size(100%);
+
     object-fit: cover;
     transition: transform .8s var(--ease-soft);
   }
@@ -98,17 +98,17 @@
     align-self: stretch;
     margin-top: auto;
   }
-}
 
-@media (hover:hover) {
-  .post-feature:hover .post-feature__image {
-    transform: scale(1.04);
+  &:hover .post-feature__image {
+    @media (hover:hover) {
+      transform: scale(1.04);
+    }
   }
-}
 
-.post-feature__title a {
-  @include hover-focus {
-    color: var(--color-terracotta);
+  &__title a {
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
   }
 }
 
@@ -152,8 +152,9 @@
   &__arrow {
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+
+    @include size(2.5rem);
+
     font: 400 .75rem/1 var(--display);
     color: var(--ink);
     border: 1px solid transparent;

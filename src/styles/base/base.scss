@@ -148,8 +148,9 @@ img[src$="/books.jpg"] {
   /* ===== v4 mobile: aligned with the Figma mobile layout (node 460:2) =====
    Sizes, spacing, hidden descriptions, horizontal scrollers, hero scene and the staggered gallery follow the design. */
 
-  /* body text; titles keep their own line height (css/title.css) */
-  main :is(p,a,span,label,button,summary,li):where(:not(.title,.title *,.eyebrow)) {
+  /* body text; titles keep their own line height (components/title.scss), and so does an element marked
+     .own-leading: its block sets the phone line height itself */
+  main :is(p,a,span,label,button,summary,li):where(:not(.title,.title *,.eyebrow,.own-leading)) {
     line-height: 1.366 !important;
   }
 }
@@ -174,8 +175,9 @@ img[src$="/books.jpg"] {
   }
 
   /* phones: left-aligned titles and texts use the whole line. "Balanced" and "pretty" wrapping broke lines early in the
-   narrow column; only the centred titles in the photo heroes stay balanced. Forced breaks in course titles are dropped. */
-  body main :is(h1,h2,h3,h4,p,li,dd,blockquote) {
+   narrow column; only the centred texts in the photo heroes (marked .own-wrap) stay balanced. Forced breaks in course
+   titles are dropped. */
+  body main :is(h1,h2,h3,h4,p,li,dd,blockquote):where(:not(.own-wrap)) {
     text-wrap: wrap !important;
   }
 }
@@ -205,8 +207,9 @@ body.page {
 
 .sr-only {
   position: absolute;
-  width: 1px;
-  height: 1px;
+
+@include size(1px);
+
   margin: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -239,19 +242,6 @@ body.page {
 .page {
   [hidden] {
     display: none;
-  }
-
-  /* Calendar page, made from Figma 742:330 / hero 906:4413. Loads after styles-v4.css and pages-v1.css. */
-  &--calendar,
-  &--inner:where(.has-calendar) {
-    --hh: 6.25rem;
-  }
-}
-
-@include media("<=site-700") {
-  .page--calendar,
-  .page--inner:where(.has-calendar) {
-    --hh: 5.5rem;
   }
 }
 

@@ -46,9 +46,7 @@
 
     @include media("<=site-700") {
       font-size: 16px;
-
-      /* beats the line height base.scss gives all text on phones; the same below */
-      line-height: 1.5 !important;
+      line-height: 1.5;
     }
   }
 
@@ -61,7 +59,7 @@
       display: block;
       margin: 0;
       font-size: 12px;
-      line-height: 1 !important;
+      line-height: 1;
       letter-spacing: 2px;
     }
   }
@@ -124,7 +122,7 @@
     @include media("<=site-700") {
       height: 44px;
       padding: 0 14px;
-      line-height: 1 !important;
+      line-height: 1;
     }
   }
 
@@ -166,7 +164,7 @@
   &__text {
     @include media("<=site-700") {
       font-size: 12px;
-      line-height: 1.5 !important;
+      line-height: 1.5;
     }
   }
 }

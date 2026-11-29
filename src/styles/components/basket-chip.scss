@@ -31,8 +31,7 @@
   }
 
   &__icon {
-    width: 1rem;
-    height: 1rem;
+    @include size(1rem);
   }
 
   &__count {
@@ -50,6 +49,23 @@
   &.is-bumped .basket-chip__count {
     animation: basket-chip-bump .35s var(--ease-soft);
   }
+
+  &__label {
+    @include media("<=site-700") {
+      /* phones: bag and number only, so the chip does not cover the page title */
+      position: absolute;
+
+      @include size(1px);
+
+      overflow: hidden;
+      white-space: nowrap;
+      clip-path: inset(50%);
+    }
+  }
+
+  @include hover-focus {
+    translate: 0 -2px;
+  }
 }
 
 html.is-intro .basket-chip {
@@ -59,26 +75,6 @@ html.is-intro .basket-chip {
 
 html.is-intro-running .basket-chip {
   animation-delay: .9s;
-}
-
-.basket-chip {
-  @include hover-focus {
-    translate: 0 -2px;
-  }
-}
-
-@include media("<=site-700") {
-  .basket-chip {
-    /* phones: bag and number only, so the chip does not cover the page title */
-    &__label {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      white-space: nowrap;
-      clip-path: inset(50%);
-    }
-  }
 }
 
 @keyframes basket-chip-in {

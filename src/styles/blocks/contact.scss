@@ -52,6 +52,13 @@
   padding: 0;
   margin: 0;
   list-style: none;
+
+  &__item:last-child>.channel {
+    @include media("<=site-700") {
+      /* the last row ends with the block, so the room under it is the block's own */
+      padding-bottom: 0;
+    }
+  }
 }
 
 .channel {
@@ -68,13 +75,13 @@
 
   &__icon {
     flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
+
+    @include size(2.5rem);
+
     border-radius: 50%;
 
     @include media("<=site-700") {
-      width: 40px;
-      height: 40px;
+      @include size(40px);
     }
 
     /* a sign without its own circle sits on a white one */
@@ -111,30 +118,26 @@
 
   &__arrow {
     flex: none;
-    width: 1rem;
-    height: 1rem;
+
+    @include size(1rem);
+
     transition: translate .3s var(--ease-lift);
 
     @include media("<=site-700") {
-      width: 16px;
-      height: 16px;
+      @include size(16px);
     }
   }
 
   &:focus-visible .channel__title {
     color: var(--color-terracotta);
   }
-}
 
-.channel {
   @include hover-focus {
     .channel__title {
       color: var(--color-terracotta);
     }
   }
-}
 
-.channel {
   @include hover-focus {
     .channel__arrow {
       translate: .25rem 0;
@@ -155,10 +158,5 @@
     &__form {
       gap: 16px;
     }
-  }
-
-  /* the last row ends with the block, so the room under it is the block's own */
-  .channels__item:last-child > .channel {
-    padding-bottom: 0;
   }
 }

@@ -32,6 +32,97 @@
     gap: var(--section-space-phone);
     padding: var(--section-space-phone) var(--page-side-phone);
   }
+
+  &__panels {
+    min-width: 0;
+  }
+
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  &__block,
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-space);
+  }
+
+  &__block .eyebrow {
+    margin: 0 0 calc(var(--head-space) - var(--card-space));
+    color: var(--ink);
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--color-olive);
+  }
+
+  &__hint {
+    margin: 0;
+    font: 400 .875rem/1.5 var(--sans);
+    color: var(--muted);
+  }
+
+  /* the overview as a list or as the month of all gatherings (the grid and the switch: calendar.css) */
+  &__views {
+    display: flex;
+    flex-direction: column;
+    gap: var(--head-space);
+  }
+
+  /* the title stands on the bottom line of the switch, as close to its content as every other block title */
+  &__views-head {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    .eyebrow {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .eyebrow[hidden] {
+      display: none;
+    }
+  }
+
+  &__views-switch {
+    margin-left: auto;
+  }
+
+  &__list-view {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+
+    @include media("<=site-700") {
+      gap: 32px;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  /* profile: three parts divided by lines */
+  &__panel--profile {
+    gap: 0;
+  }
+
+  /* change of section: the block resizes (js/utils/switchBlock.js) and the new one comes through */
+  &__panels {
+    &.is-switching {
+      overflow: hidden;
+    }
+
+    &.is-switching .account__panel {
+      animation: auth-part-in .5s .1s var(--ease-soft) backwards;
+    }
+  }
 }
 
 .account-nav {
@@ -121,47 +212,10 @@
   }
 }
 
-.account {
-  &__panels {
-    min-width: 0;
-  }
-
-  &__panel {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-}
-
 .account__panel[hidden],
 .account__list[hidden],
 .empty-note[hidden] {
   display: none;
-}
-
-.account {
-  &__block,
-  &__list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--card-space);
-  }
-
-  &__block .eyebrow {
-    margin: 0 0 calc(var(--head-space) - var(--card-space));
-    color: var(--ink);
-  }
-
-  &__title {
-    margin: 0;
-    color: var(--color-olive);
-  }
-
-  &__hint {
-    margin: 0;
-    font: 400 .875rem/1.5 var(--sans);
-    color: var(--muted);
-  }
 }
 
 /* three numbers at the top of the overview, a branch behind each */
@@ -197,8 +251,9 @@
     display: grid;
     flex: none;
     place-items: center;
-    width: 5rem;
-    height: 5rem;
+
+    @include size(5rem);
+
     font: var(--title-weight) 6rem/1 var(--display);
     font-variant-numeric: tabular-nums;
     color: var(--color-pine);
@@ -206,8 +261,8 @@
     background: url("../../images/branch-mark.png") 50% 50%/contain no-repeat;
 
     @include media("<=site-700") {
-      width: 64px;
-      height: 64px;
+      @include size(64px);
+
       font-size: 64px;
     }
   }
@@ -228,50 +283,6 @@
     margin: 0;
     color: var(--ink);
     text-wrap: balance;
-  }
-}
-
-/* the overview as a list or as the month of all gatherings (the grid and the switch: calendar.css) */
-.account {
-  &__views {
-    display: flex;
-    flex-direction: column;
-    gap: var(--head-space);
-  }
-
-  /* the title stands on the bottom line of the switch, as close to its content as every other block title */
-  &__views-head {
-    display: flex;
-    gap: 1rem;
-    align-items: flex-end;
-    justify-content: space-between;
-
-    .eyebrow {
-      margin: 0;
-      color: var(--ink);
-    }
-
-    .eyebrow[hidden] {
-      display: none;
-    }
-  }
-
-  &__views-switch {
-    margin-left: auto;
-  }
-
-  &__list-view {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-
-    @include media("<=site-700") {
-      gap: 32px;
-    }
-
-    &[hidden] {
-      display: none;
-    }
   }
 }
 
@@ -299,11 +310,6 @@
     font: 400 .875rem/1.5 var(--sans);
     color: var(--muted);
   }
-}
-
-/* profile: three parts divided by lines */
-.account__panel--profile {
-  gap: 0;
 }
 
 .profile {
@@ -370,19 +376,6 @@
   &__delete {
     @include hover-focus {
       color: var(--color-error-dark);
-    }
-  }
-}
-
-/* change of section: the block resizes (js/utils/switchBlock.js) and the new one comes through */
-.account {
-  &__panels {
-    &.is-switching {
-      overflow: hidden;
-    }
-
-    &.is-switching .account__panel {
-      animation: auth-part-in .5s .1s var(--ease-soft) backwards;
     }
   }
 }

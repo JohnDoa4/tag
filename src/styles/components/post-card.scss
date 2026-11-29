@@ -97,8 +97,9 @@
 
   &__photo {
     flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
+
+    @include size(2.5rem);
+
     object-fit: cover;
     object-position: var(--focus,50% 25%);
     border-radius: 50%;

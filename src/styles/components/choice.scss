@@ -38,8 +38,9 @@
 
   &__radio {
     flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
+
+    @include size(1.25rem);
+
     margin: 0;
     appearance: none;
     cursor: pointer;
@@ -69,10 +70,10 @@
     font: 400 .875rem/1.25 var(--sans);
     color: var(--muted);
   }
-}
 
-@media (hover:hover) {
-  .choice:hover {
-    border-color: var(--color-olive);
+  &:hover {
+    @media (hover:hover) {
+      border-color: var(--color-olive);
+    }
   }
 }

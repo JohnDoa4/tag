@@ -30,9 +30,7 @@
     background: var(--color-olive);
     border-color: var(--color-olive);
   }
-}
 
-.filter-chip {
   @include hover-focus {
     border-color: var(--ink);
   }
@@ -67,8 +65,9 @@
 
     @include media("<=site-700") {
       position: absolute;
-      width: 1px;
-      height: 1px;
+
+      @include size(1px);
+
       overflow: hidden;
       clip-path: inset(50%);
     }
@@ -84,57 +83,40 @@
       padding-inline: var(--page-side-phone);
       margin-inline: calc(var(--page-side-phone) * -1);
       overflow-x: auto;
-      scrollbar-width: none;
+
+      @include hide-scrollbar;
     }
 
     @include media("<=site-1100") {
       flex-wrap: nowrap;
       min-width: 0;
       overflow-x: auto;
-      scrollbar-width: none;
+
+      /* tablets and narrow desktops: the chips stay in one line and scroll sideways, so the sticky bar stays low */
+      @include hide-scrollbar;
     }
   }
-}
 
-@include media("<=site-700") {
-  .filterbar {
-    &__chips {
-      &::-webkit-scrollbar {
-        display: none;
-      }
+  &--center {
+    @include media(">=site-701") {
+      gap: 0;
+      justify-content: center;
     }
+  }
+
+  /* chips in the middle of the bar, without the word "Browse" (it stays for screen readers): blog */
+  &--center .filterbar__label {
+    position: absolute;
+
+    @include size(1px);
+
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
 @include media("<=site-700") {
   .filterbar {
     padding-inline: var(--page-side-phone);
-  }
-}
-
-@include media("<=site-1100") {
-  /* tablets and narrow desktops: the chips stay in one line and scroll sideways, so the sticky bar stays low */
-  .filterbar {
-    &__chips {
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-  }
-}
-
-/* chips in the middle of the bar, without the word "Browse" (it stays for screen readers): blog */
-.filterbar--center .filterbar__label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
-@include media(">=site-701") {
-  .filterbar--center {
-    gap: 0;
-    justify-content: center;
   }
 }

@@ -1,29 +1,6 @@
 @use "abstracts" as *;
 
 /* Home: shop */
-
-/* Five physical product categories; the logo is drawn into each photo, which fills a fixed 4:5 frame. */
-.shop__grid {
-  display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: var(--card-space);
-
-  @include media("<=site-1050") {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-  }
-
-  @include media("<=site-700") {
-    display: flex;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    padding-inline: var(--gutter);
-    margin-inline: calc(var(--gutter) * -1);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-  }
-}
-
 .product {
   @include media("<=site-700") {
     flex: 0 0 300px;
@@ -45,8 +22,9 @@
   &__photo {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+
+    @include size(100%);
+
     object-fit: cover;
     object-position: center;
   }
@@ -58,18 +36,9 @@
       margin-top: 12px;
     }
   }
-}
 
-@include media("<=site-700") {
-  /* vertical rhythm */
-  .shop {
-    &__grid::-webkit-scrollbar {
-      display: none;
-    }
-  }
-
-  .product {
-    .text-link {
+  .text-link {
+    @include media("<=site-700") {
       margin-top: 12px;
     }
   }
@@ -108,5 +77,29 @@
   &::after {
     bottom: 0;
     background-image: url("../../images/paper-2.png");
+  }
+
+  /* Five physical product categories; the logo is drawn into each photo, which fills a fixed 4:5 frame. */
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: var(--card-space);
+
+    @include media("<=site-1050") {
+      grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    @include media("<=site-700") {
+      display: flex;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      padding-inline: var(--gutter);
+      margin-inline: calc(var(--gutter) * -1);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+
+      /* vertical rhythm */
+      @include hide-scrollbar;
+    }
   }
 }

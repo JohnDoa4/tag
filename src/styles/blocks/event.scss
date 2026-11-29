@@ -31,6 +31,13 @@
     &+& {
       border-left: 1px solid var(--color-sage-200);
     }
+
+    &:nth-child(odd) {
+      @include media("<=site-700") {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
   }
 
   &__columns {
@@ -80,10 +87,8 @@
     margin: 0;
     color: var(--ink);
   }
-}
 
-/* the text the editor writes: plain paragraphs and lists, so they are styled by tag */
-.event {
+  /* the text the editor writes: plain paragraphs and lists, so they are styled by tag */
   &__article {
     p {
       max-width: 50rem;
@@ -103,6 +108,39 @@
       padding-left: 1.5rem;
       margin: 0;
     }
+  }
+
+  /* the ticket stays in view while the article scrolls */
+  &__side {
+    position: sticky;
+    top: 1.25rem;
+    padding-block: var(--section-space);
+
+    @include media("<=site-1100") {
+      position: static;
+      justify-self: center;
+      order: -1;
+      width: 100%;
+      max-width: 30rem;
+      padding-block: 0;
+    }
+
+    @include media("<=site-700") {
+      /* the booking and the text are two blocks, one after the other */
+      padding-bottom: var(--section-space-phone);
+    }
+  }
+
+  &__photo {
+    aspect-ratio: 5/3;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  &__image {
+    @include size(100%);
+
+    object-fit: cover;
   }
 }
 
@@ -144,6 +182,72 @@
     margin: 0;
     color: var(--ink);
   }
+
+  &--course .programme__body {
+    @include media("<=site-700") {
+      grid-column: 2;
+    }
+  }
+
+  /* course programme: number, date, subject. Today's meeting is <li class="is-current">, meetings already held "is-past" */
+  &--course &__item {
+    grid-template-columns: 4rem 5.625rem minmax(0,1fr);
+    gap: 1.5rem;
+
+    @include media("<=site-700") {
+      grid-template-columns: 40px minmax(0,1fr);
+      gap: 8px 12px;
+      padding: 12px 8px 12px 0;
+    }
+  }
+
+  &--course .programme__number {
+    align-self: center;
+    font: 300 3.5rem/.8 var(--display);
+    color: var(--color-pine);
+    text-align: center;
+    letter-spacing: -.02em;
+
+    @include media("<=site-700") {
+      grid-row: 1/span 2;
+      font-size: 40px;
+    }
+  }
+
+  &--course &__time {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+
+    @include media("<=site-700") {
+      flex-direction: row;
+      grid-column: 2;
+      gap: 8px;
+      align-items: baseline;
+    }
+  }
+
+  &--course &__day {
+    font-weight: inherit;
+  }
+
+  &--course &__hours {
+    font: 400 .75rem/1 var(--sans);
+    color: var(--ink);
+    letter-spacing: 0;
+  }
+
+  &--course .is-past &__day {
+    color: var(--ink);
+  }
+
+  &--course .is-current {
+    background: var(--color-sand);
+  }
+
+  &--course .programme__text {
+    line-height: 1.1;
+  }
 }
 
 .event-host {
@@ -159,16 +263,17 @@
    A particular photo can move it with style="--focus:50% 40%". */
   .event-host__photo {
     flex: 0 0 10rem;
-    width: 10rem;
-    height: 10rem;
+
+    @include size(10rem);
+
     object-fit: cover;
     object-position: var(--focus,50% 25%);
     border-radius: 50%;
 
     @include media("<=site-700") {
       flex-basis: 120px;
-      width: 120px;
-      height: 120px;
+
+      @include size(120px);
     }
   }
 
@@ -186,27 +291,6 @@
   &__name {
     margin: 0;
     color: var(--ink);
-  }
-}
-
-/* the ticket stays in view while the article scrolls */
-.event__side {
-  position: sticky;
-  top: 1.25rem;
-  padding-block: var(--section-space);
-
-  @include media("<=site-1100") {
-    position: static;
-    justify-self: center;
-    order: -1;
-    width: 100%;
-    max-width: 30rem;
-    padding-block: 0;
-  }
-
-  @include media("<=site-700") {
-    /* the booking and the text are two blocks, one after the other */
-    padding-bottom: var(--section-space-phone);
   }
 }
 
@@ -299,8 +383,9 @@
     &::after {
       position: absolute;
       top: 0;
-      width: 1.25rem;
-      height: 1.25rem;
+
+      @include size(1.25rem);
+
       content: '';
       background: var(--color-cream);
       border: 1px solid var(--color-sage-200);
@@ -337,8 +422,8 @@
   }
 
   &__seat {
-    width: .75rem;
-    height: .75rem;
+    @include size(.75rem);
+
     border: 1px solid var(--color-olive);
     border-radius: 50%;
 
@@ -401,7 +486,18 @@
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scroll-padding-inline: var(--page-side-phone);
-      scrollbar-width: none;
+
+      /* event, course and article pages, phones: "More ways to join" / "More from the blog" is a swipe carousel, like
+     "Read, watch, think" on the home page (300px cards, --card-space apart) */
+      @include hide-scrollbar;
+    }
+  }
+
+  &__item {
+    @include media("<=site-700") {
+      flex: 0 0 300px;
+      min-width: 0;
+      scroll-snap-align: start;
     }
   }
 }
@@ -419,8 +515,8 @@
   }
 
   &__image {
-    width: 100%;
-    height: 100%;
+    @include size(100%);
+
     object-fit: cover;
     transition: transform .8s var(--ease-soft);
   }
@@ -435,9 +531,7 @@
     justify-content: space-between;
     margin: 0;
   }
-}
 
-.event-card {
   @include hover-focus {
     .event-card__image {
       transform: scale(1.06);
@@ -461,120 +555,15 @@
 @include media("<=site-700") {
   .event {
     padding-inline: var(--page-side-phone);
-
-    &__fact {
-      &:nth-child(odd) {
-        padding-left: 0;
-        border-left: 0;
-      }
-    }
   }
 
   .event-more {
     padding: var(--section-space-phone) var(--page-side-phone);
-
-    /* event, course and article pages, phones: "More ways to join" / "More from the blog" is a swipe carousel, like
-     "Read, watch, think" on the home page (300px cards, --card-space apart) */
-    &__cards {
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    &__item {
-      flex: 0 0 300px;
-      min-width: 0;
-      scroll-snap-align: start;
-    }
   }
 
   /* no scroll-in fade here, so the next card peeks from the edge */
   .has-js .event-more__item.reveal {
     opacity: 1;
     transform: none;
-  }
-}
-
-/* course programme: number, date, subject. Today's meeting is <li class="is-current">, meetings already held "is-past" */
-.programme {
-  &--course &__item {
-    grid-template-columns: 4rem 5.625rem minmax(0,1fr);
-    gap: 1.5rem;
-
-    @include media("<=site-700") {
-      grid-template-columns: 40px minmax(0,1fr);
-      gap: 8px 12px;
-      padding: 12px 8px 12px 0;
-    }
-  }
-
-  &--course .programme__number {
-    align-self: center;
-    font: 300 3.5rem/.8 var(--display);
-    color: var(--color-pine);
-    text-align: center;
-    letter-spacing: -.02em;
-
-    @include media("<=site-700") {
-      grid-row: 1/span 2;
-      font-size: 40px;
-    }
-  }
-
-  &--course &__time {
-    display: flex;
-    flex-direction: column;
-    gap: .375rem;
-
-    @include media("<=site-700") {
-      flex-direction: row;
-      grid-column: 2;
-      gap: 8px;
-      align-items: baseline;
-    }
-  }
-
-  &--course &__day {
-    font-weight: inherit;
-  }
-
-  &--course &__hours {
-    font: 400 .75rem/1 var(--sans);
-    color: var(--ink);
-    letter-spacing: 0;
-  }
-
-  &--course .is-past &__day {
-    color: var(--ink);
-  }
-
-  &--course .is-current {
-    background: var(--color-sand);
-  }
-
-  &--course .programme__text {
-    line-height: 1.1;
-  }
-}
-
-.event {
-  &__photo {
-    aspect-ratio: 5/3;
-    margin: 0;
-    overflow: hidden;
-  }
-
-  &__image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-}
-
-@include media("<=site-700") {
-  .programme {
-    &--course &__body {
-      grid-column: 2;
-    }
   }
 }

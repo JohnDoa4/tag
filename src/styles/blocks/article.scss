@@ -1,38 +1,35 @@
 @use "abstracts" as *;
 
 /* Blog article: the event page layout (event.css) with a long text and the authors beside it. */
-.event__facts .article__reactions {
-  justify-content: center;
+.event {
+  &__facts .article__reactions {
+    justify-content: center;
 
-  @include media("<=site-1100") {
-    padding-inline: 8px 0;
+    @include media("<=site-1100") {
+      padding-inline: 8px 0;
+    }
   }
-}
 
-.article__reaction {
-  font: inherit;
-}
+  &__article {
+    .article-body__lead {
+      font-size: 1.25rem;
 
-.event__article .article-body__lead {
-  font-size: 1.25rem;
+      @include media("<=site-700") {
+        font-size: 16px;
+      }
+    }
 
-  @include media("<=site-700") {
-    font-size: 16px;
+    .article-body__quote .title {
+      font-size: var(--title-medium);
+      color: var(--color-olive);
+    }
+
+    .article-body__caption {
+      @include media("<=site-700") {
+        font-size: 12px;
+      }
+    }
   }
-}
-
-.article-body__quote {
-  padding-block: 2rem;
-  margin: 0;
-
-  @include media("<=site-700") {
-    padding-block: 8px;
-  }
-}
-
-.event__article .article-body__quote .title {
-  font-size: var(--title-medium);
-  color: var(--color-olive);
 }
 
 .article-body {
@@ -49,6 +46,15 @@
 
   &__caption {
     font-size: .875rem;
+  }
+
+  &__quote {
+    padding-block: 2rem;
+    margin: 0;
+
+    @include media("<=site-700") {
+      padding-block: 8px;
+    }
   }
 }
 
@@ -100,6 +106,36 @@
     margin: 0;
     list-style: none;
   }
+
+  &__side {
+    &.is-compact .article__authors {
+      @include media(">=site-1101") {
+        gap: .5rem;
+      }
+    }
+
+    &.is-compact .author {
+      @include media(">=site-1101") {
+        gap: 1rem;
+      }
+
+      &__photo {
+        @include media(">=site-1101") {
+          @include size(4rem);
+        }
+      }
+
+      &__body {
+        @include media(">=site-1101") {
+          gap: .25rem;
+        }
+      }
+    }
+  }
+
+  &__reaction {
+    font: inherit;
+  }
 }
 
 .author {
@@ -114,15 +150,15 @@
   /* any proportions fill the circle; the crop leans to the top, where faces are (style="--focus:50% 40%" moves it) */
   &__photo {
     flex: none;
-    width: 7.5rem;
-    height: 7.5rem;
+
+    @include size(7.5rem);
+
     object-fit: cover;
     object-position: var(--focus,50% 25%);
     border-radius: 50%;
 
     @include media("<=site-700") {
-      width: 80px;
-      height: 80px;
+      @include size(80px);
     }
   }
 
@@ -149,34 +185,5 @@
   .event__side.article__side.is-compact,
   .article__side.is-compact .article__block {
     gap: 1rem;
-  }
-
-  .article {
-    &__side {
-      &.is-compact .article__authors {
-        gap: .5rem;
-      }
-
-      &.is-compact .author {
-        gap: 1rem;
-      }
-
-      &.is-compact .author__photo {
-        width: 4rem;
-        height: 4rem;
-      }
-
-      &.is-compact .author__body {
-        gap: .25rem;
-      }
-    }
-  }
-}
-
-@include media("<=site-700") {
-  .event {
-    &__article .article-body__caption {
-      font-size: 12px;
-    }
   }
 }

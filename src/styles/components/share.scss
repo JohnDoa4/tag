@@ -33,8 +33,9 @@
   &__button {
     display: grid;
     place-items: center;
-    width: 3.125rem;
-    height: 3.125rem;
+
+    @include size(3.125rem);
+
     padding: 0;
     cursor: pointer;
     background: transparent;
@@ -43,14 +44,12 @@
     transition: background-color .3s ease,border-color .3s ease;
 
     @include media("<=site-700") {
-      width: 48px;
-      height: 48px;
+      @include size(48px);
     }
   }
 
   &__icon {
-    width: 1.5rem;
-    height: 1.5rem;
+    @include size(1.5rem);
   }
 
   &__button {

@@ -43,26 +43,32 @@
     &--three .moments__image {
       aspect-ratio: 3/4;
     }
-  }
 
-  &__caption {
-    margin-top: 0.75rem;
-  }
-}
-
-@include media("<=site-700") {
-  .moments {
-    &__item {
-      &--one {
+    &--one {
+      @include media("<=site-700") {
         grid-column: 1/-1;
         max-width: 90%;
       }
     }
   }
-}
 
-/* Large, staggered, five-image mosaic following the v2 twelve-column layout. */
-.moments {
+  &__caption {
+    margin-top: 0.75rem;
+  }
+
+  &.moments__mosaic {
+    @include media(">=site-701") {
+      position: relative;
+      display: block;
+      gap: 0;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1296/1026;
+      margin-top: var(--head-space);
+    }
+  }
+
+  /* Large, staggered, five-image mosaic following the v2 twelve-column layout. */
   &__mosaic {
     grid-template-columns: repeat(12,minmax(0,1fr));
     gap: clamp(1.125rem,2.5vw,2.5rem);
@@ -83,8 +89,8 @@
       object-fit: cover;
 
       @include media(">=site-701") {
-        width: 100%;
-        height: 100%;
+        @include size(100%);
+
         aspect-ratio: auto;
         object-fit: cover;
       }
@@ -201,10 +207,15 @@
     .moments__item--five .moments__image {
       aspect-ratio: 16/10;
     }
-  }
-}
 
-.moments {
+    .moments__open {
+      @include media(">=site-701") {
+        display: block;
+        height: 100%;
+      }
+    }
+  }
+
   &__item--two .moments__image,
   &__mosaic .moments__item--two .moments__image {
     object-fit: cover;
@@ -264,6 +275,64 @@
       display: none;
     }
   }
+
+  /* Seminar photos: caption inside the frame, shown on hover; click opens the viewer. */
+  .moments__item {
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+
+    @include media("<=site-700") {
+      position: absolute;
+      max-width: none;
+      margin: 0;
+    }
+
+    &--one {
+      @include media("<=site-700") {
+        top: 20px;
+        left: -22px;
+        width: 158px;
+        height: 200px;
+      }
+    }
+
+    &--two {
+      @include media("<=site-700") {
+        top: 0;
+        left: 152px;
+
+        @include size(180px);
+      }
+    }
+
+    &--three {
+      @include media("<=site-700") {
+        top: 194px;
+        left: 195px;
+        width: 158px;
+        height: 200px;
+      }
+    }
+
+    &--four {
+      @include media("<=site-700") {
+        top: 236px;
+        left: 0;
+
+        @include size(180px);
+      }
+    }
+
+    &--five {
+      @include media("<=site-700") {
+        top: 452px;
+        left: 86px;
+        width: 160px;
+        height: 100px;
+      }
+    }
+  }
 }
 
 @media (hover:hover) {
@@ -281,19 +350,6 @@
   }
 }
 
-/* Seminar photos: caption inside the frame, shown on hover; click opens the viewer. */
-.moments .moments__item {
-  position: relative;
-  overflow: hidden;
-  will-change: transform;
-
-  @include media("<=site-700") {
-    position: absolute;
-    max-width: none;
-    margin: 0;
-  }
-}
-
 @include media("<=site-700") {
   /* gallery: the staggered composition from the design (331 x 532) */
   .moments {
@@ -305,44 +361,10 @@
     .moments__open,
     .moments__image {
       display: block;
-      width: 100%;
-      height: 100%;
+
+      @include size(100%);
+
       aspect-ratio: auto;
-    }
-
-    .moments__item--one {
-      top: 20px;
-      left: -22px;
-      width: 158px;
-      height: 200px;
-    }
-
-    .moments__item--two {
-      top: 0;
-      left: 152px;
-      width: 180px;
-      height: 180px;
-    }
-
-    .moments__item--three {
-      top: 194px;
-      left: 195px;
-      width: 158px;
-      height: 200px;
-    }
-
-    .moments__item--four {
-      top: 236px;
-      left: 0;
-      width: 180px;
-      height: 180px;
-    }
-
-    .moments__item--five {
-      top: 452px;
-      left: 86px;
-      width: 160px;
-      height: 100px;
     }
   }
 }
@@ -386,16 +408,6 @@
 @include media(">=site-701") {
   /* "Around the table" photo cards, web (Figma 450:352): container 1296x1026, cards placed by % of that frame */
   .moments {
-    &.moments__mosaic {
-      position: relative;
-      display: block;
-      gap: 0;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 1296/1026;
-      margin-top: var(--head-space);
-    }
-
     &__mosaic {
       .moments__item,
       .moments__item[class] {
@@ -403,11 +415,6 @@
         max-width: none;
         margin: 0;
         overflow: hidden;
-      }
-
-      .moments__open {
-        display: block;
-        height: 100%;
       }
     }
   }
@@ -427,11 +434,9 @@
     outline: 2px solid var(--ink);
     outline-offset: -4px;
   }
-}
 
-@include media("<=site-700") {
-  .page {
-    &--home .moments.moments__mosaic {
+  &--home .moments.moments__mosaic {
+    @include media("<=site-700") {
       --a: calc((100cqw - var(--card-space)) * .4656);
       --b: calc((100cqw - var(--card-space)) * .5344);
       --step: 5.4cqw;
@@ -444,58 +449,75 @@
       aspect-ratio: auto;
     }
 
-    &--home .moments.moments__mosaic .moments__item {
-      position: absolute;
-      max-width: none;
-      margin: 0;
-      overflow: hidden;
-    }
+    .moments__item {
+      @include media("<=site-700") {
+        position: absolute;
+        max-width: none;
+        margin: 0;
+        overflow: hidden;
+      }
 
-    &--home .moments.moments__mosaic .moments__item--one {
-      top: var(--step);
-      left: 0;
-      width: var(--a);
-      height: auto;
-      aspect-ratio: 4/5;
-    }
+      &--one {
+        @include media("<=site-700") {
+          top: var(--step);
+          left: 0;
+          width: var(--a);
+          height: auto;
+          aspect-ratio: 4/5;
+        }
+      }
 
-    &--home .moments.moments__mosaic .moments__item--two {
-      top: 0;
-      left: calc(var(--a) + var(--card-space));
-      width: var(--b);
-      height: auto;
-      aspect-ratio: 1;
-    }
+      &--two {
+        @include media("<=site-700") {
+          top: 0;
+          left: calc(var(--a) + var(--card-space));
+          width: var(--b);
+          height: auto;
+          aspect-ratio: 1;
+        }
+      }
 
-    &--home .moments.moments__mosaic .moments__item--three {
-      top: calc(var(--b) + var(--card-space));
-      left: calc(var(--b) + var(--card-space));
-      width: var(--a);
-      height: auto;
-      aspect-ratio: 4/5;
-    }
+      &--three {
+        @include media("<=site-700") {
+          top: calc(var(--b) + var(--card-space));
+          left: calc(var(--b) + var(--card-space));
+          width: var(--a);
+          height: auto;
+          aspect-ratio: 4/5;
+        }
+      }
 
-    &--home .moments.moments__mosaic .moments__item--four {
-      top: calc(var(--step) + var(--a) * 1.25 + var(--card-space));
-      left: 0;
-      width: var(--b);
-      height: auto;
-      aspect-ratio: 1;
-    }
+      &--four {
+        @include media("<=site-700") {
+          top: calc(var(--step) + var(--a) * 1.25 + var(--card-space));
+          left: 0;
+          width: var(--b);
+          height: auto;
+          aspect-ratio: 1;
+        }
+      }
 
-    &--home .moments.moments__mosaic .moments__item--five {
-      top: calc(var(--step) + var(--a) * 1.25 + var(--b) + var(--card-space) * 2);
-      left: 27%;
-      width: 46%;
-      height: auto;
-      aspect-ratio: 16/10;
+      &--five {
+        @include media("<=site-700") {
+          top: calc(var(--step) + var(--a) * 1.25 + var(--b) + var(--card-space) * 2);
+          left: 27%;
+          width: 46%;
+          height: auto;
+          aspect-ratio: 16/10;
+        }
+      }
     }
+  }
+}
 
+@include media("<=site-700") {
+  .page {
     &--home .moments.moments__mosaic .moments__open,
     &--home .moments.moments__mosaic .moments__image {
       display: block;
-      width: 100%;
-      height: 100%;
+
+      @include size(100%);
+
       aspect-ratio: auto;
       object-fit: cover;
     }

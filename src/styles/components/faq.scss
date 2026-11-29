@@ -140,32 +140,29 @@
   &__link {
     border-bottom: 1px solid currentcolor;
   }
-}
 
-// open item (while it closes the script keeps it open and adds is-closing)
-.faq__item[open] {
-  // as before: on the way to closed the arrow loses its vertical centring
-  &.is-closing .faq__question::after {
-    transform: rotate(45deg);
-  }
+  // open item (while it closes the script keeps it open and adds is-closing: the arrow then turns back)
+  &__item {
+    &[open] {
+      &:not(.is-closing) {
+        .faq__question {
+          padding: 1.5rem 0 .5rem;
 
-  &:not(.is-closing) {
-    .faq__question {
-      padding: 1.5rem 0 .5rem;
+          @include media("<=site-700") {
+            padding: 16px 0 8px;
+          }
 
-      @include media("<=site-700") {
-        padding: 16px 0 8px;
-      }
-
-      &::after {
-        transform: translateY(-50%) rotate(90deg);
+          &::after {
+            transform: translateY(-50%) rotate(90deg);
+          }
+        }
       }
     }
-  }
-}
 
-.faq__item.is-closing .faq__answer {
-  opacity: 0;
+    &.is-closing .faq__answer {
+      opacity: 0;
+    }
+  }
 }
 
 // no transitions while the script measures an item, and when motion is switched off

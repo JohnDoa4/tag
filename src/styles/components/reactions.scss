@@ -28,8 +28,8 @@
   }
 
   &__icon {
-    width: 1.5rem;
-    height: 1.5rem;
+    @include size(1.5rem);
+
     background: center/contain no-repeat;
     transition: transform .3s var(--ease-soft);
 
@@ -87,6 +87,13 @@
       border-color: var(--ink);
     }
   }
+
+  &.reactions--pills {
+    @include media("<=site-1320") {
+      /* in a quarter of a narrow screen or half of a phone both buttons stay side by side */
+      gap: 6px;
+    }
+  }
 }
 
 .is-still .reactions__icon {
@@ -96,14 +103,5 @@
 @include media("<=site-700") {
   .reactions {
     gap: 12px;
-  }
-}
-
-/* in a quarter of a narrow screen or half of a phone both buttons stay side by side */
-@include media("<=site-1320") {
-  .reactions {
-    &.reactions--pills {
-      gap: 6px;
-    }
   }
 }

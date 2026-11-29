@@ -31,14 +31,13 @@
       padding: 12px 0;
     }
   }
-}
 
-/* social icons before the names */
-.follow {
+  /* social icons before the names */
   &__icon {
     flex: none;
-    width: .85em;
-    height: .85em;
+
+    @include size(.85em);
+
     margin-right: -.2em;
   }
 
@@ -64,16 +63,16 @@
 
 @include media(">=site-701") {
   .follow__link>.follow__icon {
-    width: 3.125rem;
-    height: 3.125rem;
+    @include size(3.125rem);
+
     margin-right: 0;
   }
 }
 
 @include media("<=site-700") {
   .follow__link>.follow__icon {
-    width: 32px;
-    height: 32px;
+    @include size(32px);
+
     margin-right: 0;
   }
 }

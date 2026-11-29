@@ -49,9 +49,7 @@
       font-size: 14px;
     }
   }
-}
 
-.group {
   &__title {
     margin: 0;
     color: var(--color-moss-grey);
@@ -141,8 +139,8 @@
   }
 
   &__image {
-    width: 100%;
-    height: 100%;
+    @include size(100%);
+
     object-fit: cover;
     transition: transform .8s var(--ease-soft);
   }
@@ -167,14 +165,36 @@
     text-wrap: balance;
     transition: color .2s ease;
   }
-}
 
-.group-row {
+  &>.event-date {
+    @include media("<=site-700") {
+      grid-area: date;
+    }
+  }
+
+  .group-row__chips {
+    @include media("<=site-700") {
+      grid-area: chips;
+      align-self: center;
+      min-width: 0;
+    }
+  }
+
+  .event-go {
+    @include media(">=site-701") {
+      display: none;
+    }
+  }
+
   &__copy .group-row__text {
     margin: 0;
     font: 400 .875rem/1.5 var(--sans);
     color: var(--color-moss-grey);
     text-wrap: pretty;
+
+    @include media("<=site-700") {
+      grid-area: text;
+    }
   }
 
   &__chips {
@@ -182,9 +202,7 @@
     flex-wrap: wrap;
     gap: .5rem;
   }
-}
 
-.group-row {
   @include hover-focus {
     .group-row__image {
       transform: scale(1.06);
@@ -219,10 +237,6 @@
 @include media("<=site-700") {
   /* Groups, phones: photo with the date on its right (as in the home and Calendar cards), text below, chips left and price right */
   .group-row {
-    &>.event-date {
-      grid-area: date;
-    }
-
     &__copy {
       .group-row__kind {
         grid-area: kind;
@@ -232,16 +246,6 @@
         grid-area: title;
         min-width: 0;
       }
-
-      .group-row__text {
-        grid-area: text;
-      }
-    }
-
-    .group-row__chips {
-      grid-area: chips;
-      align-self: center;
-      min-width: 0;
     }
 
     /* Groups row only: other cards keep their chips on the left */
@@ -249,12 +253,6 @@
       grid-area: price;
       place-self: center end;
     }
-  }
-}
-
-@include media(">=site-701") {
-  .group-row .event-go {
-    display: none;
   }
 }
 
@@ -329,15 +327,11 @@
     gap: .5rem;
     margin-inline: var(--page-side-phone);
     overflow-x: auto;
-    scrollbar-width: none;
+
+    @include hide-scrollbar;
+
     background: var(--paper);
     box-shadow: 0 0 0 100vmax var(--paper);
     clip-path: inset(0 -100vmax);
-  }
-}
-
-@include media("<=site-700") {
-  .page--inner .jumpbar::-webkit-scrollbar {
-    display: none;
   }
 }

@@ -30,9 +30,10 @@ body:has(dialog[open]) {
 .lightbox {
   position: fixed;
   inset: 0;
-  width: 100%;
+
+  @include size(100%);
+
   max-width: none;
-  height: 100%;
   max-height: none;
   padding: 0;
   margin: 0;
@@ -110,8 +111,9 @@ body:has(dialog[open]) {
     z-index: 2;
     display: grid;
     place-items: center;
-    width: 3rem;
-    height: 3rem;
+
+    @include size(3rem);
+
     font-size: 1.75rem;
     line-height: 1;
     color: var(--ink);
@@ -138,8 +140,9 @@ body:has(dialog[open]) {
     @include media("<=site-700") {
       top: auto;
       bottom: .75rem;
-      width: 2.5rem;
-      height: 2.5rem;
+
+      @include size(2.5rem);
+
       transform: none;
     }
 

@@ -36,8 +36,8 @@
   }
 
   &__image {
-    width: 100%;
-    height: 100%;
+    @include size(100%);
+
     object-fit: cover;
     transition: transform .8s var(--ease-soft);
   }
@@ -56,27 +56,21 @@
       font-size: 14px;
     }
   }
-}
 
-@media (hover:hover) {
-  .member:hover .member__image {
-    transform: scale(1.06);
+  &:hover .member__image {
+    @media (hover:hover) {
+      transform: scale(1.06);
+    }
   }
-}
 
-.is-still .member__image {
-  transform: none;
-  transition: none;
-}
-
-/* the tap target of a team card exists on phones only (no viewer on wider screens) */
-.member {
+  /* the tap target of a team card exists on phones only (no viewer on wider screens) */
   &__open {
     position: absolute;
     inset: 0;
     display: none;
-    width: 100%;
-    height: 100%;
+
+    @include size(100%);
+
     padding: 0;
     cursor: pointer;
     background: transparent;
@@ -86,4 +80,9 @@
       display: block;
     }
   }
+}
+
+.is-still .member__image {
+  transform: none;
+  transition: none;
 }

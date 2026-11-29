@@ -178,6 +178,12 @@
     padding-top: 1.25rem;
     border-top: 1px solid var(--ink);
   }
+
+  &__price {
+    @include media("<=site-700") {
+      grid-area: price;
+    }
+  }
 }
 
 @include media("<=site-700") {
@@ -186,12 +192,6 @@
     &__section,
     &__fields {
       gap: 24px;
-    }
-  }
-
-  .summary {
-    &__price {
-      grid-area: price;
     }
   }
 }

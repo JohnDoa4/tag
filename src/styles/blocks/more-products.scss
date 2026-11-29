@@ -67,32 +67,29 @@
       overscroll-behavior-x: contain;
       scroll-snap-type: x mandatory;
       scroll-padding-inline: var(--page-side-phone);
-      scrollbar-width: none;
+
+      /* the same row as the shop on the home page: 150px cards, name 12px under the picture, link 20px under the name */
+      @include hide-scrollbar;
     }
   }
-}
 
-@include media("<=site-700") {
-  .more-products {
-    /* the same row as the shop on the home page: 150px cards, name 12px under the picture, link 20px under the name */
-    &__list {
-      &::-webkit-scrollbar {
-        display: none;
-      }
-    }
-
-    .product-card__body {
+  .product-card__body {
+    @include media("<=site-700") {
       gap: 20px;
       padding-top: 12px;
     }
+  }
 
-    &__item {
+  &__item {
+    @include media("<=site-700") {
       flex: 0 0 150px;
       min-width: 0;
       scroll-snap-align: start;
     }
   }
+}
 
+@include media("<=site-700") {
   /* no scroll-in fade here, so the next card peeks from the edge */
   .has-js .more-products__item.reveal {
     opacity: 1;

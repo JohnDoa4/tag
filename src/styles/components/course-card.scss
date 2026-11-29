@@ -52,8 +52,9 @@
   &__image {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
+
+    @include size(100%);
+
     object-fit: cover;
     transition: transform .8s var(--ease-soft);
   }
@@ -90,8 +91,9 @@
     flex: none;
     align-items: center;
     justify-content: center;
-    width: 5rem;
-    height: 5rem;
+
+    @include size(5rem);
+
     font: 300 6.6667rem/1 var(--display);
     font-variant-numeric: lining-nums;
     color: var(--color-pine);
@@ -99,8 +101,8 @@
     background: url("../../images/branch-mark.png") center/contain no-repeat;
 
     @include media("<=site-700") {
-      width: 56px;
-      height: 56px;
+      @include size(56px);
+
       font-size: 72px;
     }
   }
@@ -156,6 +158,23 @@
       gap: 6px;
       padding: 8px 12px;
     }
+
+    &:first-child {
+      @include media("<=site-700") {
+        flex: 0 0 auto;
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+
+    &:last-child {
+      @include media("<=site-349") {
+        /* very narrow phones: the second fact moves under the first */
+        flex: 1 0 100%;
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
   }
 
   &__buy {
@@ -168,6 +187,12 @@
     @include media("<=site-700") {
       gap: 12px 8px;
     }
+
+    .btn-solid {
+      @include media("<=site-700") {
+        padding: 0 14px;
+      }
+    }
   }
 
   &:focus-within {
@@ -177,16 +202,22 @@
   &:focus-within &__image {
     transform: scale(1.06);
   }
-}
 
-@media (hover:hover) {
-  .course-card {
-    &:hover {
+  &:hover {
+    @media (hover:hover) {
       background: var(--color-ivory);
     }
 
-    &:hover .course-card__image {
-      transform: scale(1.06);
+    .course-card__image {
+      @media (hover:hover) {
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  &__value {
+    @include media("<=site-700") {
+      white-space: nowrap;
     }
   }
 }
@@ -194,37 +225,4 @@
 .is-still .course-card__image {
   transform: none;
   transition: none;
-}
-
-@include media("<=site-700") {
-  .course-card {
-    &__fact {
-      &:first-child {
-        flex: 0 0 auto;
-        padding-left: 0;
-        border-left: 0;
-      }
-    }
-
-    &__value {
-      white-space: nowrap;
-    }
-
-    &__buy {
-      .btn-solid {
-        padding: 0 14px;
-      }
-    }
-  }
-}
-
-@include media("<=site-349") {
-  /* very narrow phones: the second fact moves under the first */
-  .course-card {
-    &__fact:last-child {
-      flex: 1 0 100%;
-      padding-left: 0;
-      border-left: 0;
-    }
-  }
 }

@@ -1,7 +1,6 @@
 @use "abstracts" as *;
 
 /* Hero and breadcrumbs */
-
 .hero {
   --hero-h: max(35rem,min(100svh,66.6667vw));
 
@@ -87,7 +86,7 @@
 
     @include media("<=site-700") {
       font-size: 20px;
-      line-height: 1.2 !important;
+      line-height: 1.2;
       text-wrap: balance;
     }
   }
@@ -143,19 +142,126 @@
       border-bottom-width: 2px;
     }
   }
+
+  &__break {
+    @include media("<=site-700") {
+      display: none;
+    }
+  }
+
+  /* ===== v3 calendar hero (Figma 1024:3890): the home photo hero with breadcrumbs; full screen, then it folds ===== */
+  &--calendar .hero__bg {
+    background-image: url("../../images/hero-arches.jpg");
+  }
+
+  &--inner .hero__copy {
+    padding: 5rem 2.5rem;
+
+    @include media("<=site-700") {
+      padding: 24px 20px 40px;
+    }
+  }
+
+  &--inner .hero__title {
+    max-width: none;
+    color: var(--color-white);
+  }
+
+  &.hero--fold {
+    --hero-h: max(30rem,100svh);
+
+    transition: height 1s var(--ease-fold);
+
+    @include media("<=site-700") {
+      --hero-h: max(480px,100svh);
+    }
+  }
+
+  &.hero--fold.is-compact {
+    --hero-h: max(30rem,min(58.3333vw,calc(100svh - 7.5rem)));
+
+    @include media("<=site-700") {
+      /* phones: after the fold the same strip of content (161px, as on a 667px screen) stays under the hero;
+     whatever a taller screen adds goes to the picture */
+      --hero-h: max(480px,calc(100svh - 161px));
+    }
+  }
+
+  /* ===== v3 Groups & workshops (Figma 654:330): pottery hero, three filter chips, three blocks of events ===== */
+  &--groups .hero__bg {
+    background-image: url("../../images/hero-pottery.jpg");
+  }
+
+  /* ===== v3 event page (Figma 653:330): photo hero with a back button, facts, article + sticky ticket, more events ===== */
+  &--event .hero__bg {
+    background-image: url("../../images/hero-mosaic.jpg");
+  }
+
+  &__back-row .crumbs {
+    gap: .5rem;
+    padding: 0;
+    margin: 0;
+    font-size: inherit;
+    color: inherit;
+    list-style: none;
+  }
+
+  .hero__copy--plate .eyebrow {
+    color: var(--color-moss-grey);
+  }
+
+  /* ===== Courses (Figma 745:330) ===== */
+  &--courses .hero__bg {
+    inset: 0 -5.5556%;
+    background-image: url("../../images/hero-watercolor.jpg");
+  }
+
+  /* ===== course page (Figma 1090:3681): the event page with a numbered, dated programme and a photo ===== */
+  &--course .hero__bg {
+    inset: 0 -5.5556%;
+    background-image: url("../../images/course-reading.jpg");
+  }
+
+  /* ===== About (Figma 659:330) ===== */
+  &--about .hero__bg {
+    inset: 0 -5.5556%;
+    background-image: url("../../images/hero-about.jpg");
+  }
+
+  /* ===== Contact (Figma 1321:27012) ===== */
+  &--contact .hero__bg {
+    inset: 0 -7.1181%;
+    background-image: url("../../images/hero-contact.jpg");
+    background-position: 50% 40%;
+  }
+
+  /* ===== Psychotherapy (Figma 747:330) ===== */
+
+  /* the book on the stump sits a little higher than centre, as in the mockup */
+  &--psychotherapy .hero__bg {
+    inset: 0 -.625%;
+    background-image: url("../../images/hero-psychotherapy.jpg");
+    background-position: 50% 8%;
+  }
+
+  /* ===== Read with us (Figma 661:330) ===== */
+  &--read .hero__bg {
+    inset: 0 -5.5556%;
+    background-image: url("../../images/hero-read.jpg");
+  }
+
+  /* ===== blog article (Figma 1374:9909): the event hero with the back button and the title plate ===== */
+  &--article .hero__bg {
+    inset: 0 -5.5556%;
+    background-image: url("../../images/hero-vases.jpg");
+  }
 }
 
 @include media("<=site-700") {
-  .hero {
-    &__break {
-      display: none;
-    }
-
-    /* beats the plain wrapping base.scss gives all text on phones */
-    &__title,
-    &__text {
-      text-wrap: balance !important;
-    }
+  /* the centred texts stay in balanced lines (they are .own-wrap: base.scss leaves them alone) */
+  .hero__copy .hero__title,
+  .hero__copy .hero__text {
+    text-wrap: balance;
   }
 }
 
@@ -212,11 +318,6 @@ html:not(.is-intro):not(.is-intro-running) .hero {
   background: var(--color-sand-dark-4a4a2c);
 }
 
-/* ===== v3 calendar hero (Figma 1024:3890): the home photo hero with breadcrumbs; full screen, then it folds ===== */
-.hero--calendar .hero__bg {
-  background-image: url("../../images/hero-arches.jpg");
-}
-
 .page {
   &--photo .hero .hero__crumbs {
     position: absolute;
@@ -237,57 +338,19 @@ html:not(.is-intro):not(.is-intro-running) .hero {
   &--photo .hero__crumbs .crumbs__item+.crumbs__item::before {
     color: var(--color-white);
   }
-}
 
-.hero {
-  &--inner .hero__copy {
-    padding: 5rem 2.5rem;
-
+  &--home .hero {
     @include media("<=site-700") {
-      padding: 24px 20px 40px;
-    }
-  }
-
-  &--inner .hero__title {
-    max-width: none;
-    color: var(--color-white);
-  }
-
-  &.hero--fold {
-    --hero-h: max(30rem,100svh);
-
-    transition: height 1s var(--ease-fold);
-
-    @include media("<=site-700") {
-      --hero-h: max(480px,100svh);
-    }
-  }
-
-  &.hero--fold.is-compact {
-    --hero-h: max(30rem,min(58.3333vw,calc(100svh - 7.5rem)));
-
-    @include media("<=site-700") {
-      /* phones: after the fold the same strip of content (161px, as on a 667px screen) stays under the hero;
-     whatever a taller screen adds goes to the picture */
-      --hero-h: max(480px,calc(100svh - 161px));
+      /* home, phones: with the larger title the hero grows on very small screens, so nothing hides under the header */
+      height: auto;
+      min-height: var(--hero-h);
+      padding-top: var(--header-h);
     }
   }
 }
 
 .is-still .hero.hero--fold {
   transition: none;
-}
-
-/* ===== v3 Groups & workshops (Figma 654:330): pottery hero, three filter chips, three blocks of events ===== */
-.hero {
-  &--groups .hero__bg {
-    background-image: url("../../images/hero-pottery.jpg");
-  }
-
-  /* ===== v3 event page (Figma 653:330): photo hero with a back button, facts, article + sticky ticket, more events ===== */
-  &--event .hero__bg {
-    background-image: url("../../images/hero-mosaic.jpg");
-  }
 }
 
 .page--photo .hero .hero__back-row {
@@ -300,15 +363,6 @@ html:not(.is-intro):not(.is-intro-running) .hero {
     top: 104px;
     gap: 12px;
   }
-}
-
-.hero__back-row .crumbs {
-  gap: .5rem;
-  padding: 0;
-  margin: 0;
-  font-size: inherit;
-  color: inherit;
-  list-style: none;
 }
 
 .page {
@@ -342,23 +396,13 @@ html:not(.is-intro):not(.is-intro-running) .hero {
       padding: 2rem 2.5rem;
     }
   }
-}
 
-.hero .hero__copy--plate .eyebrow {
-  color: var(--color-moss-grey);
-}
-
-.page--photo .hero .hero__copy--plate .hero__title {
-  margin: 0;
-  color: var(--color-olive);
-  text-wrap: balance;
-  white-space: normal;
-}
-
-/* ===== Courses (Figma 745:330) ===== */
-.hero--courses .hero__bg {
-  inset: 0 -5.5556%;
-  background-image: url("../../images/hero-watercolor.jpg");
+  &--photo .hero .hero__copy--plate .hero__title {
+    margin: 0;
+    color: var(--color-olive);
+    text-wrap: balance;
+    white-space: normal;
+  }
 }
 
 /* event hero: intro and fold are the same as on every photo hero (same times and curves);
@@ -367,53 +411,12 @@ html.is-intro-running .hero__copy.hero__copy--plate {
   animation-name: intro-rise;
 }
 
-/* ===== course page (Figma 1090:3681): the event page with a numbered, dated programme and a photo ===== */
-.hero--course .hero__bg {
-  inset: 0 -5.5556%;
-  background-image: url("../../images/course-reading.jpg");
-}
-
 .page--photo .hero.hero--course .hero__copy--plate .hero__title {
   max-width: 70rem;
   text-wrap: wrap;
-}
 
-@include media("<=site-700") {
-  /* home, phones: with the larger title the hero grows on very small screens, so nothing hides under the header */
-  .page--home .hero {
-    height: auto;
-    min-height: var(--hero-h);
-    padding-top: var(--header-h);
-  }
-}
-
-/* ===== About (Figma 659:330) ===== */
-.hero {
-  &--about .hero__bg {
-    inset: 0 -5.5556%;
-    background-image: url("../../images/hero-about.jpg");
-  }
-
-  /* ===== Contact (Figma 1321:27012) ===== */
-  &--contact .hero__bg {
-    inset: 0 -7.1181%;
-    background-image: url("../../images/hero-contact.jpg");
-    background-position: 50% 40%;
-  }
-
-  /* ===== Psychotherapy (Figma 747:330) ===== */
-
-  /* the book on the stump sits a little higher than centre, as in the mockup */
-  &--psychotherapy .hero__bg {
-    inset: 0 -.625%;
-    background-image: url("../../images/hero-psychotherapy.jpg");
-    background-position: 50% 8%;
-  }
-
-  /* ===== Read with us (Figma 661:330) ===== */
-  &--read .hero__bg {
-    inset: 0 -5.5556%;
-    background-image: url("../../images/hero-read.jpg");
+  @include media("<=site-700") {
+    text-wrap: balance;
   }
 }
 
@@ -495,10 +498,4 @@ html.is-intro-running .hero__copy.hero__copy--plate {
     opacity: 0;
     translate: 0 2.5rem;
   }
-}
-
-/* ===== blog article (Figma 1374:9909): the event hero with the back button and the title plate ===== */
-.hero--article .hero__bg {
-  inset: 0 -5.5556%;
-  background-image: url("../../images/hero-vases.jpg");
 }

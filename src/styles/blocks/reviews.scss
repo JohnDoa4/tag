@@ -51,6 +51,11 @@
     margin: 0;
     list-style: none;
   }
+
+  &__more {
+    align-self: flex-start;
+    cursor: pointer;
+  }
 }
 
 .review {
@@ -67,14 +72,14 @@
 
   &__photo {
     flex: none;
-    width: 3.5rem;
-    height: 3.5rem;
+
+    @include size(3.5rem);
+
     object-fit: cover;
     border-radius: 50%;
 
     @include media("<=site-700") {
-      width: 40px;
-      height: 40px;
+      @include size(40px);
     }
   }
 
@@ -112,11 +117,6 @@
       font-size: 14px;
     }
   }
-}
-
-.reviews__more {
-  align-self: flex-start;
-  cursor: pointer;
 }
 
 .review-form {

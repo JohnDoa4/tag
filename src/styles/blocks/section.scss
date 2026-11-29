@@ -26,28 +26,33 @@
   &--tinted {
     background: var(--tint);
   }
+
+  /* 16: list descriptions */
+  &__copy--short {
+    max-width: 26rem;
+
+    @include media("<=site-700") {
+      max-width: none;
+    }
+  }
+
+  &__heading>.section__copy--short {
+    font-size: 1rem;
+
+    @include media("<=site-700") {
+      margin-top: 8px;
+      font-size: 16px;
+    }
+  }
 }
 
 @include media("<=site-700") {
   .section {
     &__heading {
-      &>.section__copy--short {
-        margin-top: 8px;
-      }
-
       &>.arrow-link {
         margin-top: 12px;
       }
     }
-  }
-}
-
-/* 16: list descriptions */
-.section__copy--short {
-  max-width: 26rem;
-
-  @include media("<=site-700") {
-    max-width: none;
   }
 }
 
@@ -56,11 +61,6 @@
 .text-large {
   line-height: 1.7;
   color: var(--color-ink);
-
-  @include media("<=site-700") {
-    /* beats the line height base.scss gives all text on phones */
-    line-height: 1.7 !important;
-  }
 }
 
 .section__copy--short {
@@ -69,14 +69,6 @@
 }
 
 .text-large {
-  font-size: 1rem;
-
-  @include media("<=site-700") {
-    font-size: 16px;
-  }
-}
-
-.section__heading>.section__copy--short {
   font-size: 1rem;
 
   @include media("<=site-700") {
@@ -98,6 +90,31 @@
   &__title {
     margin: 0;
     color: var(--ink);
+  }
+
+  &--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  &--center .block-head__title {
+    color: var(--color-olive);
+    text-wrap: balance;
+  }
+
+  &__lead {
+    margin: 0;
+    font: 400 1.25rem/1.5 var(--sans);
+    color: var(--color-moss-grey);
+    text-wrap: pretty;
+
+    @include media("<=site-1100") {
+      font-size: 1.0625rem;
+    }
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 }
 
@@ -140,33 +157,6 @@
   /* the block below brings its own space */
   &--tight {
     padding-bottom: 0;
-  }
-}
-
-.block-head {
-  &--center {
-    align-items: center;
-    text-align: center;
-  }
-
-  &--center .block-head__title {
-    color: var(--color-olive);
-    text-wrap: balance;
-  }
-
-  &__lead {
-    margin: 0;
-    font: 400 1.25rem/1.5 var(--sans);
-    color: var(--color-moss-grey);
-    text-wrap: pretty;
-
-    @include media("<=site-1100") {
-      font-size: 1.0625rem;
-    }
-
-    @include media("<=site-700") {
-      font-size: 14px;
-    }
   }
 }
 

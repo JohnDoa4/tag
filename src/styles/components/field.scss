@@ -69,23 +69,7 @@
       color: var(--color-terracotta);
     }
   }
-}
 
-/* several fields side by side; one column on phones */
-.field-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 1.5rem;
-  align-items: start;
-  width: 100%;
-
-  @include media("<=site-700") {
-    grid-template-columns: minmax(0,1fr);
-    gap: 16px;
-  }
-}
-
-.field {
   &__hint {
     margin: .5rem 0 0;
     font: 400 .875rem/1.5 var(--sans);
@@ -101,8 +85,9 @@
     &--select::after {
       position: absolute;
       right: .25rem;
-      width: .375rem;
-      height: .375rem;
+
+      @include size(.375rem);
+
       pointer-events: none;
       content: '';
       border: solid var(--muted);
@@ -117,11 +102,9 @@
     appearance: none;
     cursor: pointer;
   }
-}
 
-/* the field being typed in turns white, without a frame; its line stays. The white reaches a little past the
+  /* the field being typed in turns white, without a frame; its line stays. The white reaches a little past the
    text on both sides, and the text itself does not move. */
-.field {
   &__control {
     &:focus-within {
       padding-inline: .75rem;
@@ -141,5 +124,19 @@
     &--select:focus-within::after {
       right: 1rem;
     }
+  }
+}
+
+/* several fields side by side; one column on phones */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 1.5rem;
+  align-items: start;
+  width: 100%;
+
+  @include media("<=site-700") {
+    grid-template-columns: minmax(0,1fr);
+    gap: 16px;
   }
 }

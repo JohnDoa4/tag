@@ -41,10 +41,10 @@
       font-size: 14px;
     }
   }
-}
 
-@include media(">=site-701") {
-  .info-list--two {
-    grid-template-columns: repeat(2,minmax(0,1fr));
+  &--two {
+    @include media(">=site-701") {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+    }
   }
 }
