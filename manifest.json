@@ -1,9 +1,9 @@
 {
-  "_main-BE_9dXsp.js": {
-    "file": "assets/main-BE_9dXsp.js",
+  "_main-CJ-1gcnm.js": {
+    "file": "assets/main-CJ-1gcnm.js",
     "name": "main",
     "css": [
-      "assets/main-Bd4DpkHo.css"
+      "assets/main-CUrJ5kML.css"
     ],
     "assets": [
       "fonts/CormorantGaramond-Italic-500-700-latin-ext-PWzi_-0y.woff2",
@@ -30,9 +30,9 @@
       "images/botanical-branch-v1-aZh3fCAJ.jpg"
     ]
   },
-  "_main-Bd4DpkHo.css": {
-    "file": "assets/main-Bd4DpkHo.css",
-    "src": "_main-Bd4DpkHo.css"
+  "_main-CUrJ5kML.css": {
+    "file": "assets/main-CUrJ5kML.css",
+    "src": "_main-CUrJ5kML.css"
   },
   "src/fonts/CormorantGaramond-Italic-500-700-latin-ext.woff2": {
     "file": "fonts/CormorantGaramond-Italic-500-700-latin-ext-PWzi_-0y.woff2",
