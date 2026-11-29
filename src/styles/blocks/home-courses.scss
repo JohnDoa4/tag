@@ -92,6 +92,14 @@
   &__price {
     font-size: .875rem;
   }
+
+  &__link {
+    transition: color .2s ease;
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
 }
 
 /* 17, #1F3026: section lead texts */

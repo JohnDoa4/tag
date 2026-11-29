@@ -126,6 +126,14 @@
     text-wrap: balance;
   }
 
+  &__link {
+    transition: color .2s ease;
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
+
   &__text {
     margin: 0;
     font: 400 1rem/1.5 var(--sans);

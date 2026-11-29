@@ -112,10 +112,6 @@
     font: 400 1rem/1.5 var(--sans);
     color: var(--muted);
     text-wrap: pretty;
-
-    @include media("<=site-700") {
-      font-size: 14px;
-    }
   }
 }
 

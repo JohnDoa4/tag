@@ -149,8 +149,9 @@ img[src$="/books.jpg"] {
    Sizes, spacing, hidden descriptions, horizontal scrollers, hero scene and the staggered gallery follow the design. */
 
   /* body text; titles keep their own line height (components/title.scss), and so does an element marked
-     .own-leading: its block sets the phone line height itself */
-  main :is(p,a,span,label,button,summary,li):where(:not(.title,.title *,.eyebrow,.own-leading)) {
+     .own-leading (its block sets the phone line height itself) and the paragraphs and lists the editor writes
+     in an event or an article */
+  main :is(p,a,span,label,button,summary,li):where(:not(.title,.title *,.eyebrow,.own-leading,.event__article p,.event__article li)) {
     line-height: 1.366 !important;
   }
 }

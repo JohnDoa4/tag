@@ -73,7 +73,6 @@
     @include media("<=site-700") {
       gap: 32px;
       padding-block: var(--section-space-phone);
-      font-size: 14px;
     }
   }
 
@@ -95,10 +94,6 @@
       margin: 0;
       font-size: 1rem;
       text-wrap: pretty;
-
-      @include media("<=site-700") {
-        font-size: 14px;
-      }
     }
 
     ul {
@@ -247,6 +242,10 @@
 
   &--course .programme__text {
     line-height: 1.1;
+
+    @include media("<=site-700") {
+      line-height: 1.5;
+    }
   }
 }
 
@@ -523,6 +522,7 @@
 
   &__title {
     margin: 0;
+    transition: color .2s ease;
   }
 
   &__meta {
@@ -535,6 +535,10 @@
   @include hover-focus {
     .event-card__image {
       transform: scale(1.06);
+    }
+
+    .event-card__title {
+      color: var(--color-terracotta);
     }
   }
 }

@@ -37,6 +37,14 @@
     }
   }
 
+  &__link {
+    transition: color .2s ease;
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
+
   .text-link {
     @include media("<=site-700") {
       margin-top: 12px;

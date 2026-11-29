@@ -56,6 +56,14 @@
     @include size(1rem);
   }
 
+  &__link {
+    transition: color .2s ease;
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
+
   &__body {
     display: flex;
     flex-direction: column;

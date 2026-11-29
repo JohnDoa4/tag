@@ -7,7 +7,6 @@ import archParallax from './modules/archParallax.js';
 import auth from './modules/auth.js';
 import basket from './modules/basket.js';
 import calendarViews from './modules/calendarViews.js';
-import cardLinks from './modules/cardLinks.js';
 import checkout from './modules/checkout.js';
 import daySheet from './modules/daySheet.js';
 import demoForm from './modules/demoForm.js';
@@ -37,7 +36,7 @@ import toc from './modules/toc.js';
 const MODULES = {
   i18n, accountLink, header, hero, reveal, filters, calendarViews, filterPanel, daySheet, accordion, demoForm,
   formCheck, checkout, archParallax, aboutPhotos, lightbox, photoFit, shelf, productView, basket, auth,
-  passwordToggle, modal, account, hashViews, flyIn, slideshow, cardLinks, toc, likes, share, revealMore,
+  passwordToggle, modal, account, hashViews, flyIn, slideshow, toc, likes, share, revealMore,
   stickyFit,
 };
 

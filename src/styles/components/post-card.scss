@@ -70,11 +70,17 @@
 
   &__link {
     color: inherit;
+    transition: color .2s ease;
 
+    /* covers the card, so the picture leads there too */
     &::after {
       position: absolute;
       inset: 0;
       content: '';
+    }
+
+    @include hover-focus {
+      color: var(--color-terracotta);
     }
   }
 

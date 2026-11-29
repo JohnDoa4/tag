@@ -100,8 +100,10 @@
     margin: 0;
   }
 
+  /* the whole card is the link; its title answers with colour */
   &__title {
     margin: 0;
+    transition: color .2s ease;
   }
 
   &__foot {
@@ -152,6 +154,10 @@
 
       .event-go .arrow {
         filter: brightness(0) invert(1);
+      }
+
+      .event-cell__title {
+        color: var(--color-terracotta);
       }
     }
   }
@@ -252,16 +258,35 @@
     font-size: var(--title-block);
   }
 
-  /* the same element as a tag lying on a picture: blog cards ("14 NOV 15:24") */
+  /* the date in one line ("14 NOV 15:24"): large over the leading blog note (--line), a dark badge lying on a blog
+     card picture (--badge). Figma 1422:45718 and 1422:44868 */
+  &.event-date--line,
   &.event-date--badge {
     flex: none;
     flex-direction: row;
     gap: .25rem;
     align-items: center;
     width: auto;
+  }
+
+  /* the day number takes only the height of its figures, so the month and the time centre on it */
+  &.event-date--line &__day,
+  &.event-date--badge &__day {
+    text-box: trim-both cap alphabetic;
+  }
+
+  &.event-date--line &__day {
+    font-size: 2.5rem;
+
+    @include media("<=site-700") {
+      font-size: 2rem;
+    }
+  }
+
+  &.event-date--badge {
     padding: .5rem;
     color: var(--color-cream);
-    background: var(--color-olive);
+    background: var(--color-ink);
   }
 
   &.event-date--badge &__day {

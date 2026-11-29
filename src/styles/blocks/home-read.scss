@@ -59,6 +59,19 @@
   &__kind {
     margin-bottom: 0.625rem;
   }
+
+  /* the picture is a link as well */
+  &__photo {
+    display: block;
+  }
+
+  &__link {
+    transition: color .2s ease;
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
+  }
 }
 
 @include media(">=site-701") {

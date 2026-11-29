@@ -32,6 +32,7 @@
   }
 
   &__photo {
+    display: block;
     aspect-ratio: 4/5;
     overflow: hidden;
 
@@ -57,6 +58,14 @@
   &__photo--art .booking__image {
     padding: .75rem;
     object-fit: contain;
+  }
+
+  &__link {
+    transition: color .2s ease;
+
+    @include hover-focus {
+      color: var(--color-terracotta);
+    }
   }
 
   &__body {
