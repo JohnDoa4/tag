@@ -9,19 +9,28 @@
   padding-inline: var(--gutter);
   margin: var(--section-space) auto;
 
+  @include media("<=site-700") {
+    padding-inline: var(--page-side-phone);
+    margin: var(--section-space-phone) 0 calc(96px + 3.05vw);
+  }
+
   &__main {
     aspect-ratio: 1296/666;
     margin: 0;
     overflow: hidden;
 
-    /* the pictures are a little taller than their frames, so they have room to drift inside */
-    img {
-      position: relative;
-      top: -10%;
-      width: 100%;
-      height: 120%;
-      object-fit: cover;
+    @include media("<=site-700") {
+      aspect-ratio: 4/3;
     }
+  }
+
+  /* the pictures are a little taller than their frames, so they have room to drift inside */
+  &__wide {
+    position: relative;
+    top: -10%;
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
   }
 
   &__snap {
@@ -34,20 +43,33 @@
     container-type: inline-size;
     background: var(--color-cream);
     rotate: -5deg;
+
+    @include media("<=site-1100") {
+      /* narrower screens (no frames in Figma) */
+      left: calc(var(--gutter) + (100% - var(--gutter) * 2) * .0522);
+      width: calc((100% - var(--gutter) * 2) * .4157);
+    }
+
+    @include media("<=site-700") {
+      /* the snapshot hangs below the wide photo (56px and a little more for its tilt): the margin leaves a section
+     space between it and the quote */
+      inset: auto 30px -56px auto;
+      width: 72%;
+    }
   }
 
   &__window {
     position: absolute;
     inset: 5.94cqw;
     overflow: hidden;
+  }
 
-    img {
-      position: relative;
-      top: -6%;
-      width: 100%;
-      height: 112%;
-      object-fit: cover;
-    }
+  &__small {
+    position: relative;
+    top: -6%;
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
   }
 }
 
@@ -61,6 +83,17 @@
   padding: 0 10rem var(--section-space);
   margin-inline: auto;
 
+  @include media("<=site-1100") {
+    gap: 2.5rem;
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
   &__quote {
     margin: 0;
 
@@ -70,13 +103,26 @@
       font: 350 4.5rem/1 var(--display);
       color: var(--color-olive);
       content: '“';
+
+      @include media("<=site-700") {
+        height: 28px;
+        font-size: 56px;
+      }
+    }
+  }
+
+  &__saying {
+    margin: 0;
+    font-size: 3.5rem;
+    color: var(--color-olive);
+    text-wrap: balance;
+
+    @include media("<=site-1100") {
+      font-size: 2.75rem;
     }
 
-    p {
-      margin: 0;
-      font-size: 3.5rem;
-      color: var(--color-olive);
-      text-wrap: balance;
+    @include media("<=site-700") {
+      font-size: 28px;
     }
   }
 
@@ -86,74 +132,22 @@
     gap: 1rem;
     align-items: flex-start;
 
-    p {
-      margin: 0;
-      font: 400 1.25rem/1.5 var(--sans);
-      color: var(--color-moss-grey);
+    @include media("<=site-700") {
+      gap: 12px;
     }
   }
-}
 
-@include media("<=site-1100") {
-  /* narrower screens (no frames in Figma) */
-  .about-photos__snap {
-    left: calc(var(--gutter) + (100% - var(--gutter) * 2) * .0522);
-    width: calc((100% - var(--gutter) * 2) * .4157);
-  }
+  &__paragraph {
+    margin: 0;
+    font: 400 1.25rem/1.5 var(--sans);
+    color: var(--color-moss-grey);
 
-  .about-intro {
-    gap: 2.5rem;
-    padding-inline: var(--gutter);
-
-    &__quote p {
-      font-size: 2.75rem;
-    }
-
-    &__text p {
+    @include media("<=site-1100") {
       font-size: 1.0625rem;
     }
-  }
-}
 
-@include media("<=site-700") {
-  /* the snapshot hangs below the wide photo (56px and a little more for its tilt): the margin leaves a section
-     space between it and the quote */
-  .about-photos {
-    padding-inline: var(--page-side-phone);
-    margin: var(--section-space-phone) 0 calc(96px + 3.05vw);
-
-    &__main {
-      aspect-ratio: 4/3;
-    }
-
-    &__snap {
-      inset: auto 30px -56px auto;
-      width: 72%;
-    }
-  }
-
-  .about-intro {
-    grid-template-columns: minmax(0,1fr);
-    gap: 24px;
-    padding: var(--section-space-phone) var(--page-side-phone);
-
-    &__quote {
-      &::before {
-        height: 28px;
-        font-size: 56px;
-      }
-
-      p {
-        font-size: 28px;
-      }
-    }
-
-    &__text {
-      gap: 12px;
-
-      p {
-        font-size: 14px;
-      }
+    @include media("<=site-700") {
+      font-size: 14px;
     }
   }
 }
@@ -165,15 +159,15 @@
   .about-photos {
     &__main {
       view-timeline-name: --about-main;
-
-      img {
-        animation: about-drift-zoom linear both;
-        animation-timeline: --about-main;
-        animation-range: cover 0% cover 100%;
-      }
     }
 
-    &__window img {
+    &__wide {
+      animation: about-drift-zoom linear both;
+      animation-timeline: --about-main;
+      animation-range: cover 0% cover 100%;
+    }
+
+    &__small {
       animation: about-drift-snap linear both;
       animation-timeline: --about-snap;
       animation-range: cover 0% cover 100%;
@@ -188,19 +182,14 @@
   }
 }
 
-.is-still .about-photos__main img,
-.is-still .about-photos__window img,
+.is-still .about-photos__wide,
+.is-still .about-photos__small,
 .is-still .about-photos__snap {
   animation: none;
 }
 
-.page p {
-  text-wrap: pretty;
-}
-
-/* 10% and 6% of the frame, written as shares of the taller picture */
-
-/* the wide photo also zooms out, 1.15 to 1, over the same way */
+/* the drift: 10% and 6% of the frame, written as shares of the taller picture; the wide photo also zooms out,
+   1.15 to 1, over the same way */
 @keyframes about-drift-zoom {
   from {
     transform: translate3d(0,-8.333%,0) scale(1.15);

@@ -2,84 +2,66 @@
 
 /* Home: ways to join */
 .ways {
-  &>a:last-child {
-    border-bottom: 1px solid var(--color-grey-mid-bbc7b7);
-  }
-
-  &>a>span:last-child {
-    font-size: 1.5rem;
-  }
-
-  &>a {
-    @include hover-focus {
-      h3 {
-        color: var(--color-terracotta);
-      }
-    }
-  }
-
-  /* Remove decorative numbering while retaining the event dates. */
-  &>a {
+  /* one way to join: a whole row is the link */
+  &__item {
     display: grid;
     grid-template-columns: 1fr 1fr 1.875rem;
     gap: 1.5625rem;
     align-items: center;
     padding: 1.5625rem 0;
     border-top: 1px solid var(--color-grey-mid-bbc7b7);
-  }
-}
 
-@include media("<=site-700") {
-  .ways {
-    &>a>span:last-child {
-      grid-row: 1;
-      grid-column: 2;
+    &:last-child {
+      border-bottom: 1px solid var(--color-grey-mid-bbc7b7);
     }
 
-    /* ways to join rows */
-    &>a {
+    @include hover-focus {
+      .ways__title {
+        color: var(--color-terracotta);
+      }
+    }
+
+    @include media("<=site-700") {
       grid-template-columns: 1fr 1.25rem;
       gap: 4px 12px;
       padding: 12px 0;
     }
   }
-}
 
-/* ===== text pass: sizes and colours of descriptive texts ===== */
-.ways p {
-  max-width: 26.25rem;
-  font-size: 1rem;
-  color: var(--muted);
-}
+  &__text {
+    max-width: 26.25rem;
+    font-size: 1rem;
+    color: var(--muted);
 
-@include media("<=site-700") {
-  /* card labels stay small */
-  .ways p {
-    grid-column: 1;
-    font-size: 16px;
-  }
-}
-
-.ways {
-  a>span .arrow {
-    margin: 0;
-    vertical-align: middle;
+    @include media("<=site-700") {
+      grid-column: 1;
+      font-size: 16px;
+    }
   }
 
-  a>span:last-child {
+  &__go {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    font-size: 1.5rem;
+
+    @include media("<=site-700") {
+      grid-row: 1;
+      grid-column: 2;
+    }
+
+    .arrow {
+      margin: 0;
+      vertical-align: middle;
+    }
   }
 }
 
 /* Ways to join, Shop, Keep the conversation going, Letters from the Akademi: background #ECE9C6 (same as the torn paper edges) */
-#join {
+.section.join-section {
   background: var(--color-sand);
-}
 
-@include media(">=site-701") {
-  #join {
+  @include media(">=site-701") {
     padding-block: var(--section-space);
   }
 }

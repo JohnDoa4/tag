@@ -255,6 +255,16 @@ body.page {
   }
 }
 
+/* page-wide typography: titles in balanced lines, paragraphs without a short last line */
+.page h1 {
+  font-family: var(--display);
+  text-wrap: balance;
+}
+
+.page p {
+  text-wrap: pretty;
+}
+
 /* no scrolling under an open window (filters, day sheet) */
 html.is-locked {
   overflow: hidden;

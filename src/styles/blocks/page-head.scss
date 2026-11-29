@@ -6,6 +6,10 @@
 .page {
   &--plain {
     --header-h: 6.25rem;
+
+    @include media("<=site-700") {
+      --header-h: 88px;
+    }
   }
 }
 
@@ -52,11 +56,20 @@
     font: 400 1.125rem/1.5 var(--sans);
     color: var(--ink);
     text-wrap: pretty;
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 
   &--back .page-head__nav {
     min-height: 5rem;
     padding-block: 1rem;
+
+    @include media("<=site-700") {
+      min-height: 0;
+      padding-block: 16px 0;
+    }
   }
 }
 
@@ -91,10 +104,6 @@ html.is-intro-running .page--plain .page__main>:not(.page-head) {
 }
 
 @include media("<=site-700") {
-  .page--plain {
-    --header-h: 88px;
-  }
-
   /* phones: the same room above and below the title on every such page. The breadcrumbs are hidden, so without a
      back button their row takes no room, and the block after the title adds no room of its own. */
   .page-head {
@@ -103,17 +112,8 @@ html.is-intro-running .page--plain .page__main>:not(.page-head) {
       padding: 0 var(--page-side-phone);
     }
 
-    &--back .page-head__nav {
-      min-height: 0;
-      padding-block: 16px 0;
-    }
-
     &__title {
       padding: var(--section-space-phone) var(--page-side-phone);
-    }
-
-    &__lead {
-      font-size: 14px;
     }
   }
 }

@@ -10,6 +10,14 @@
   background: var(--color-sand);
   isolation: isolate;
 
+  @include media("<=site-1100") {
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    padding: var(--torn-space) var(--page-side-phone);
+  }
+
   &__edge {
     position: absolute;
     left: 0;
@@ -31,6 +39,12 @@
     gap: 1.5rem 5rem;
     align-items: flex-end;
     justify-content: space-between;
+
+    @include media("<=site-700") {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
   }
 
   &__list {
@@ -40,31 +54,12 @@
     padding: 0;
     margin: 0;
     list-style: none;
-  }
-}
 
-@include media("<=site-1100") {
-  .more-products {
-    padding-inline: var(--gutter);
-
-    &__list {
+    @include media("<=site-1100") {
       grid-template-columns: repeat(2,minmax(0,1fr));
     }
-  }
-}
 
-@include media("<=site-700") {
-  .more-products {
-    padding: var(--torn-space) var(--page-side-phone);
-
-    &__head {
-      flex-direction: column;
-      gap: 12px;
-      align-items: flex-start;
-    }
-
-    /* the same row as the shop on the home page: 150px cards, name 12px under the picture, link 20px under the name */
-    &__list {
+    @include media("<=site-700") {
       display: flex;
       padding-inline: var(--page-side-phone);
       margin-inline: calc(var(--page-side-phone) * -1);
@@ -73,7 +68,14 @@
       scroll-snap-type: x mandatory;
       scroll-padding-inline: var(--page-side-phone);
       scrollbar-width: none;
+    }
+  }
+}
 
+@include media("<=site-700") {
+  .more-products {
+    /* the same row as the shop on the home page: 150px cards, name 12px under the picture, link 20px under the name */
+    &__list {
       &::-webkit-scrollbar {
         display: none;
       }

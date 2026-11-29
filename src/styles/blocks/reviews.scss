@@ -9,6 +9,15 @@
   padding: var(--section-space) var(--page-side);
   scroll-margin-top: var(--stick,0);
 
+  @include media("<=site-1100") {
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    gap: var(--section-space-phone);
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
   &__block {
     display: flex;
     flex-direction: column;
@@ -21,16 +30,14 @@
     gap: .5rem 1.5rem;
     align-items: flex-end;
     justify-content: space-between;
+
+    /* the list starts a head space under the heading; "More reviews" stays close to the list */
+    margin-bottom: calc(var(--head-space) - 1.5rem);
   }
 
-  /* the list starts a head space under the heading; "More reviews" stays close to the list */
-  &__head {
-    margin-bottom: calc(var(--head-space) - 1.5rem);
-
-    h2 {
-      margin: 0;
-      color: var(--ink);
-    }
+  &__title {
+    margin: 0;
+    color: var(--ink);
   }
 
   &__count {
@@ -53,12 +60,22 @@
   padding-block: 1.5rem;
   border-bottom: 1px solid var(--line);
 
+  @include media("<=site-700") {
+    gap: 12px;
+    padding-block: 16px;
+  }
+
   &__photo {
     flex: none;
     width: 3.5rem;
     height: 3.5rem;
     object-fit: cover;
     border-radius: 50%;
+
+    @include media("<=site-700") {
+      width: 40px;
+      height: 40px;
+    }
   }
 
   &__body {
@@ -90,6 +107,10 @@
     font: 400 1rem/1.5 var(--sans);
     color: var(--muted);
     text-wrap: pretty;
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 }
 
@@ -122,20 +143,14 @@
   padding-block: 1.25rem .5rem;
   line-height: 1.5;
   resize: vertical;
-}
 
-@include media("<=site-1100") {
-  .reviews {
-    padding-inline: var(--gutter);
+  @include media("<=site-700") {
+    height: 64px;
+    font-size: 16px;
   }
 }
 
 @include media("<=site-700") {
-  .reviews {
-    gap: var(--section-space-phone);
-    padding: var(--section-space-phone) var(--page-side-phone);
-  }
-
   .reviews__block,
   .review-form {
     gap: 16px;
@@ -144,24 +159,5 @@
   .reviews__head,
   .review-form__title {
     margin-bottom: calc(var(--head-space) - 16px);
-  }
-
-  .review {
-    gap: 12px;
-    padding-block: 16px;
-
-    &__photo {
-      width: 40px;
-      height: 40px;
-    }
-
-    &__text {
-      font-size: 14px;
-    }
-  }
-
-  .field__input.review-form__text {
-    height: 64px;
-    font-size: 16px;
   }
 }

@@ -5,6 +5,17 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--card-space);
+
+  @include media("<=site-700") {
+    display: flex;
+    grid-template-columns: 1fr;
+    padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
 }
 
 .image-button {
@@ -29,11 +40,20 @@
 }
 
 .home-course {
+  @include media("<=site-700") {
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+  }
+
   &__meta {
     display: flex;
     gap: 0.9375rem;
     justify-content: space-between;
     margin: 1.25rem 0 0.8125rem;
+
+    @include media("<=site-700") {
+      margin: 12px 0 8px;
+    }
   }
 
   &__bottom {
@@ -45,12 +65,17 @@
     margin-top: 1.5rem;
     font-size: .75rem;
     border-top: 1px solid var(--line);
+
+    @include media("<=site-700") {
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
   }
 }
 
 .image-button {
   @include hover-focus {
-    img {
+    .image-button__image {
       filter: brightness(.95);
     }
   }
@@ -59,85 +84,64 @@
 @include media("<=site-700") {
   /* courses, shop, recommendations: horizontal scrollers */
   .home-courses {
-    display: flex;
-    grid-template-columns: 1fr;
-    padding-inline: var(--gutter);
-    margin-inline: calc(var(--gutter) * -1);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
-    scrollbar-width: none;
-
     &::-webkit-scrollbar {
       display: none;
     }
   }
 
   .home-course {
-    flex: 0 0 300px;
-    scroll-snap-align: start;
-
-    .image-button img {
+    .image-button__image {
       width: 100%;
       height: auto;
       max-height: none;
       aspect-ratio: 300/220;
     }
-
-    &__meta {
-      margin: 12px 0 8px;
-    }
-
-    &__bottom {
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
   }
 }
 
-.home-course__bottom>span {
+.home-course__price {
   font-size: .875rem;
 }
 
 /* 17, #1F3026: section lead texts */
 @include media(">=site-701") {
-  #courses {
+  .section.courses-section {
     padding-block: var(--section-space);
   }
 }
 
 .page {
-  &--home :is(.home-course .image-button img,.product__photo,.moments figure img,.recommendations__photo img) {
+  &--home :is(.home-course .image-button__image,.product__photo,.moments__item .moments__image,.recommendations__photo .recommendations__image) {
     transition: transform .8s var(--ease-soft);
   }
 
-  &--home :is(.home-course:has(:focus-visible) .image-button img,.product:has(:focus-visible) .product__photo,.moments figure:has(:focus-visible) img,.recommendations article:has(:focus-visible) .recommendations__photo img) {
+  &--home :is(.home-course:has(:focus-visible) .image-button__image,.product:has(:focus-visible) .product__photo,.moments__item:has(:focus-visible) .moments__image,.recommendations__item:has(:focus-visible) .recommendations__image) {
     transform: scale(1.06);
   }
 }
 
 @media (hover:hover) {
-  .page--home :is(.home-course:hover .image-button img,.product:hover .product__photo,.moments figure:hover img,.recommendations article:hover .recommendations__photo img) {
+  .page--home :is(.home-course:hover .image-button__image,.product:hover .product__photo,.moments__item:hover .moments__image,.recommendations__item:hover .recommendations__image) {
     transform: scale(1.06);
   }
 }
 
 .page--home .image-button {
   @include hover-focus {
-    img {
+    .image-button__image {
       filter: none;
     }
   }
 }
 
-.is-still .page--home :is(.home-course .image-button img,.product__photo,.moments figure img,.recommendations__photo img),
-html.is-still .page--home :is(.home-course:hover .image-button img,.product:hover .product__photo,.moments figure:hover img,.recommendations article:hover .recommendations__photo img) {
+.is-still .page--home :is(.home-course .image-button__image,.product__photo,.moments__item .moments__image,.recommendations__photo .recommendations__image),
+html.is-still .page--home :is(.home-course:hover .image-button__image,.product:hover .product__photo,.moments__item:hover .moments__image,.recommendations__item:hover .recommendations__image) {
   transform: none;
   transition: none;
 }
 
 @include media("<=site-700") {
-  .page--home .home-course h3 br {
+  .page--home .home-course__break {
     display: none;
   }
 }

@@ -8,6 +8,15 @@
   max-width: 112.5rem;
   padding: var(--section-space) var(--page-side);
   margin-inline: auto;
+
+  @include media("<=site-1100") {
+    /* narrower screens (no frames in Figma) */
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
 }
 
 /* course card: square photo, number of meetings, title, text, two facts, button and price */
@@ -19,20 +28,34 @@
   border: 1px solid var(--line);
   transition: background-color .8s ease;
 
+  @include media("<=site-1100") {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);
+  }
+
+  @include media("<=site-700") {
+    grid-template-columns: minmax(0,1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
   &__photo {
     position: relative;
     display: block;
     aspect-ratio: 1;
     overflow: hidden;
 
-    img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .8s var(--ease-soft);
+    @include media("<=site-700") {
+      aspect-ratio: 4/3;
     }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--ease-soft);
   }
 
   &__body {
@@ -41,6 +64,15 @@
     gap: 1rem;
     min-width: 0;
     padding: 2.5rem;
+
+    @include media("<=site-1100") {
+      padding: 1.5rem;
+    }
+
+    @include media("<=site-700") {
+      gap: 12px;
+      padding: 0;
+    }
   }
 
   &__count {
@@ -48,56 +80,81 @@
     gap: 1rem;
     align-items: center;
 
-    strong {
-      display: flex;
-      flex: none;
-      align-items: center;
-      justify-content: center;
-      width: 5rem;
-      height: 5rem;
-      font: 300 6.6667rem/1 var(--display);
-      font-variant-numeric: lining-nums;
-      color: var(--color-pine);
-      letter-spacing: -.02em;
-      background: url("../../images/branch-mark.png") center/contain no-repeat;
-    }
-
-    p {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      margin: 0;
-      font: 600 1rem/1.1 var(--sans);
-      text-transform: uppercase;
-      letter-spacing: .1rem;
+    @include media("<=site-700") {
+      gap: 12px;
     }
   }
-}
 
-.page .course-card h2 {
-  margin: 0;
-  text-wrap: balance;
-}
+  &__number {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 5rem;
+    height: 5rem;
+    font: 300 6.6667rem/1 var(--display);
+    font-variant-numeric: lining-nums;
+    color: var(--color-pine);
+    letter-spacing: -.02em;
+    background: url("../../images/branch-mark.png") center/contain no-repeat;
 
-.course-card {
-  .course-card__text {
+    @include media("<=site-700") {
+      width: 56px;
+      height: 56px;
+      font-size: 72px;
+    }
+  }
+
+  &__note {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    font: 600 1rem/1.1 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: .1rem;
+
+    @include media("<=site-700") {
+      font-size: 12px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  &__text {
     margin: 0;
     font: 400 1rem/1.5 var(--sans);
     text-wrap: pretty;
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 
   &__facts {
     display: flex;
     margin: 0;
 
-    div {
-      display: flex;
-      flex: 1 1 0;
-      flex-direction: column;
-      gap: .5rem;
-      min-width: 0;
-      padding: 1rem;
-      border-left: 1px solid var(--line);
+    @include media("<=site-349") {
+      flex-wrap: wrap;
+    }
+  }
+
+  &__fact {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: .5rem;
+    min-width: 0;
+    padding: 1rem;
+    border-left: 1px solid var(--line);
+
+    @include media("<=site-700") {
+      gap: 6px;
+      padding: 8px 12px;
     }
   }
 
@@ -107,13 +164,17 @@
     gap: 1rem 2.5rem;
     align-items: center;
     justify-content: space-between;
+
+    @include media("<=site-700") {
+      gap: 12px 8px;
+    }
   }
 
   &:focus-within {
     background: var(--color-ivory);
   }
 
-  &:focus-within .course-card__photo img {
+  &:focus-within &__image {
     transform: scale(1.06);
   }
 }
@@ -124,89 +185,32 @@
       background: var(--color-ivory);
     }
 
-    &:hover .course-card__photo img {
+    &:hover .course-card__image {
       transform: scale(1.06);
     }
   }
 }
 
-.is-still .course-card__photo img {
+.is-still .course-card__image {
   transform: none;
   transition: none;
 }
 
-@include media("<=site-1100") {
-  /* narrower screens (no frames in Figma) */
-  .courses {
-    padding-inline: var(--gutter);
-  }
-
-  .course-card {
-    grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);
-
-    &__body {
-      padding: 1.5rem;
-    }
-  }
-}
-
 @include media("<=site-700") {
-  .courses {
-    padding: var(--section-space-phone) var(--page-side-phone);
-  }
-
   .course-card {
-    grid-template-columns: minmax(0,1fr);
-    gap: 12px;
-    padding: 16px;
-
-    &__photo {
-      aspect-ratio: 4/3;
-    }
-
-    &__body {
-      gap: 12px;
-      padding: 0;
-    }
-
-    &__count {
-      gap: 12px;
-
-      strong {
-        width: 56px;
-        height: 56px;
-        font-size: 72px;
-      }
-
-      p {
-        font-size: 12px;
-      }
-    }
-
-    .course-card__text {
-      font-size: 14px;
-    }
-
-    &__facts {
-      div {
-        gap: 6px;
-        padding: 8px 12px;
-      }
-
-      div:first-child {
+    &__fact {
+      &:first-child {
         flex: 0 0 auto;
         padding-left: 0;
         border-left: 0;
       }
+    }
 
-      dd {
-        white-space: nowrap;
-      }
+    &__value {
+      white-space: nowrap;
     }
 
     &__buy {
-      gap: 12px 8px;
-
       .btn-solid {
         padding: 0 14px;
       }
@@ -217,14 +221,10 @@
 @include media("<=site-349") {
   /* very narrow phones: the second fact moves under the first */
   .course-card {
-    &__facts {
-      flex-wrap: wrap;
-
-      div:last-child {
-        flex: 1 0 100%;
-        padding-left: 0;
-        border-left: 0;
-      }
+    &__fact:last-child {
+      flex: 1 0 100%;
+      padding-left: 0;
+      border-left: 0;
     }
   }
 }

@@ -9,6 +9,14 @@
   min-height: 100svh;
   margin-top: calc(var(--header-h) * -1);
 
+  @include media("<=site-700") {
+    position: relative;
+    display: flex;
+    min-height: calc(100svh - var(--header-h));
+    margin-top: 0;
+    isolation: isolate;
+  }
+
   /* the form sits in the middle of the screen; on a short one it stays clear of the header and the space under it
    gives way first */
   &__main {
@@ -17,6 +25,12 @@
     grid-template-columns: minmax(0,1fr);
     justify-items: center;
     padding-inline: var(--gutter);
+
+    @include media("<=site-700") {
+      flex: 1;
+      grid-template-rows: minmax(24px,1fr) auto minmax(24px,1fr);
+      padding-inline: var(--page-side-phone);
+    }
   }
 
   &__body {
@@ -26,6 +40,12 @@
     gap: 1.5rem;
     width: 100%;
     max-width: 25rem;
+
+    @include media("<=site-700") {
+      gap: 16px;
+      padding: 24px;
+      background: var(--color-cream);
+    }
   }
 
   &__head,
@@ -91,6 +111,12 @@
     overflow: hidden;
     background: var(--color-sand);
     isolation: isolate;
+
+    @include media("<=site-700") {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
   }
 
   &__photo {
@@ -109,6 +135,15 @@
     color: var(--color-white);
     text-align: center;
     text-wrap: balance;
+
+    @include media("<=site-1100") {
+      padding: 2.5rem;
+      font-size: 2rem;
+    }
+
+    @include media("<=site-700") {
+      display: none;
+    }
   }
 
   &__quote-accent {
@@ -156,13 +191,6 @@ html.is-intro-running .page--auth .auth__body {
   animation: intro-drop .8s .9s var(--ease-soft) backwards;
 }
 
-@include media("<=site-1100") {
-  .auth .auth__quote {
-    padding: 2.5rem;
-    font-size: 2rem;
-  }
-}
-
 @include media("<=site-700") {
   .page {
     &--auth .header {
@@ -179,35 +207,6 @@ html.is-intro-running .page--auth .auth__body {
   }
 
   .auth {
-    position: relative;
-    display: flex;
-    min-height: calc(100vh - var(--header-h));
-    min-height: calc(100svh - var(--header-h));
-    margin-top: 0;
-    isolation: isolate;
-
-    &__main {
-      flex: 1;
-      grid-template-rows: minmax(24px,1fr) auto minmax(24px,1fr);
-      padding-inline: var(--page-side-phone);
-    }
-
-    &__art {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-    }
-
-    .auth__quote {
-      display: none;
-    }
-
-    &__body {
-      gap: 16px;
-      padding: 24px;
-      background: var(--color-cream);
-    }
-
     &__head {
       gap: 16px;
     }

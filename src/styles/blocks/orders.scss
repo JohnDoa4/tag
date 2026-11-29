@@ -24,14 +24,29 @@
     &:last-child {
       padding-right: 0;
       text-align: right;
+
+      @include media("<=site-1320") {
+        padding-right: 0;
+      }
     }
 
     &--date {
       width: 4rem;
+
+      @include media("<=site-1100") {
+        grid-area: date;
+        align-self: start;
+        width: auto;
+      }
     }
 
     &--receipt {
       white-space: nowrap;
+
+      @include media("<=site-1100") {
+        grid-area: receipt;
+        text-align: right;
+      }
     }
 
     .title {
@@ -55,17 +70,13 @@
     &__cell {
       padding-right: 1.5rem;
     }
-
-    &__cell:last-child {
-      padding-right: 0;
-    }
   }
 }
 
 @include media("<=site-1100") {
   .orders {
     &,
-    tbody {
+    &__body {
       display: block;
     }
 
@@ -95,12 +106,6 @@
       padding: 0;
       border: 0;
 
-      &--date {
-        grid-area: date;
-        align-self: start;
-        width: auto;
-      }
-
       &--item {
         grid-area: item;
       }
@@ -111,11 +116,6 @@
 
       &--total {
         grid-area: total;
-        text-align: right;
-      }
-
-      &--receipt {
-        grid-area: receipt;
         text-align: right;
       }
 

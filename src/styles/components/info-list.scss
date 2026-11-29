@@ -9,6 +9,15 @@
   margin: 0;
   list-style: none;
 
+  @include media("<=site-1100") {
+    gap: 2.5rem;
+  }
+
+  @include media("<=site-700") {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+  }
+
   &__item {
     display: flex;
     flex-direction: column;
@@ -16,32 +25,19 @@
     padding-top: 1rem;
     border-top: 1px solid var(--color-sage-300);
   }
-}
 
-.page .info-list__item h3 {
-  margin: 0;
-  color: var(--ink);
-}
-
-.info-list__item p {
-  margin: 0;
-  font: 400 1rem/1.5 var(--sans);
-  color: var(--color-moss-grey);
-  text-wrap: pretty;
-}
-
-@include media("<=site-1100") {
-  .info-list {
-    gap: 2.5rem;
+  &__title {
+    margin: 0;
+    color: var(--ink);
   }
-}
 
-@include media("<=site-700") {
-  .info-list {
-    grid-template-columns: minmax(0,1fr);
-    gap: 24px;
+  &__text {
+    margin: 0;
+    font: 400 1rem/1.5 var(--sans);
+    color: var(--color-moss-grey);
+    text-wrap: pretty;
 
-    &__item p {
+    @include media("<=site-700") {
       font-size: 14px;
     }
   }

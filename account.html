@@ -17,7 +17,7 @@
 <main class="page__main" id="main">
 <div data-intro>
 <div class="page-head page-head--bare">
-  <nav class="page-head__nav" aria-label="Breadcrumb"><ol class="crumbs page-head__crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">My account</li></ol></nav>
+  <nav class="page-head__nav" aria-label="Breadcrumb"><ol class="crumbs page-head__crumbs"><li class="crumbs__item"><a class="crumbs__link" href="index.html">Home</a></li><li class="crumbs__item" aria-current="page">My account</li></ol></nav>
 </div>
 
 <div class="account" data-account>
@@ -46,7 +46,7 @@
         <div class="account__list-view" id="cal-list">
       <div class="account__block">
         <article class="booking cell" data-account-next="lamp">
-          <div class="event-date booking__date"><strong>07</strong><b>NOV</b><span>SAT · 15.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">07</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 15.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-painting.jpg" alt="Participants painting fabric lampshades at a workshop" loading="lazy" width="1024" height="1536"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Workshop</p>
@@ -57,7 +57,7 @@
           <div class="booking__side"><span class="event-cost is-free">Free</span></div>
         </article>
         <article class="booking cell" data-account-next="reading" hidden>
-          <div class="event-date booking__date"><strong>14</strong><b>NOV</b><span>SAT · 18.30</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">14</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 18.30</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/book-read-people.jpg" alt="The book Read People Like a Book on a painted table" loading="lazy" width="512" height="686"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Reading group</p>
@@ -68,7 +68,7 @@
           <div class="booking__side"><span class="event-cost">₺450</span></div>
         </article>
         <article class="booking cell" data-account-next="training" hidden>
-          <div class="event-date booking__date"><strong>21</strong><b>NOV</b><span>SAT · 14.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">21</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 14.00</span></div>
           <div class="booking__photo booking__photo--art"><img class="booking__image cell__image" src="src/images/conversation.png" alt="Two armchairs facing each other" loading="lazy" width="1494" height="626"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Training</p>
@@ -83,7 +83,7 @@
       <div class="account__block">
         <h2 class="eyebrow">You may also like</h2>
         <article class="booking cell">
-          <div class="event-date booking__date"><strong>18</strong><b>NOV</b><span>WED · 19.30</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">18</strong><b class="event-date__month">NOV</b><span class="event-date__time">WED · 19.30</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy" width="1448" height="1086"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Workshop</p>
@@ -94,7 +94,7 @@
           <div class="booking__side"><span class="event-cost">₺600</span></div>
         </article>
         <article class="booking cell">
-          <div class="event-date booking__date"><strong>14</strong><b>NOV</b><span>SAT · 11.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">14</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 11.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-setup.jpg" alt="A table set for a morning drawing workshop" loading="lazy" width="1536" height="1024"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Workshop</p>
@@ -119,7 +119,7 @@
       <p class="notice" data-account-notice data-no-i18n hidden></p>
       <div class="account__list" data-account-upcoming>
         <article class="booking cell" data-account-booking="lamp">
-          <div class="event-date booking__date"><strong>07</strong><b>NOV</b><span>SAT · 15.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">07</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 15.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-painting.jpg" alt="Participants painting fabric lampshades at a workshop" loading="lazy" width="1024" height="1536"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Workshop</p>
@@ -130,7 +130,7 @@
           <div class="booking__side"><span class="status status--confirmed" data-i18n-ctx="status">Confirmed</span><span class="event-cost is-free">Free</span></div>
         </article>
         <article class="booking cell" data-account-booking="reading">
-          <div class="event-date booking__date"><strong>14</strong><b>NOV</b><span>SAT · 18.30</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">14</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 18.30</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/book-read-people.jpg" alt="The book Read People Like a Book on a painted table" loading="lazy" width="512" height="686"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Reading group</p>
@@ -141,7 +141,7 @@
           <div class="booking__side"><span class="status status--paid" data-i18n-ctx="status">Paid</span><span class="event-cost">₺450</span></div>
         </article>
         <article class="booking cell" data-account-booking="training">
-          <div class="event-date booking__date"><strong>21</strong><b>NOV</b><span>SAT · 14.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">21</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 14.00</span></div>
           <div class="booking__photo booking__photo--art"><img class="booking__image cell__image" src="src/images/conversation.png" alt="Two armchairs facing each other" loading="lazy" width="1494" height="626"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Training</p>
@@ -158,7 +158,7 @@
         <div class="account__block">
           <h3 class="eyebrow">Completed gatherings</h3>
         <article class="booking cell">
-          <div class="event-date booking__date"><strong>24</strong><b>OCT</b><span>SAT · 11.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">24</strong><b class="event-date__month">OCT</b><span class="event-date__time">SAT · 11.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-workshop-table-v1.jpg" alt="People painting lampshades around a shared workshop table" loading="lazy" width="1800" height="1200"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Workshop</p>
@@ -168,7 +168,7 @@
           </div>
         </article>
         <article class="booking cell">
-          <div class="event-date booking__date"><strong>17</strong><b>OCT</b><span>SAT · 17.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">17</strong><b class="event-date__month">OCT</b><span class="event-date__time">SAT · 17.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/client-reading-group.jpg" alt="Members of the Akademi reading club with their books" loading="lazy" width="1672" height="941"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Reading group</p>
@@ -178,7 +178,7 @@
           </div>
         </article>
         <article class="booking cell">
-          <div class="event-date booking__date"><strong>03</strong><b>OCT</b><span>SAT · 15.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">03</strong><b class="event-date__month">OCT</b><span class="event-date__time">SAT · 15.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/workshop.jpg" alt="Hands assembling a mosaic lamp" loading="lazy" width="1448" height="1086"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Workshop</p>
@@ -195,7 +195,7 @@
       <h2 class="account__title title title--block" id="courses-title">My courses</h2>
       <div class="account__list">
         <article class="booking cell">
-          <div class="event-date booking__date"><strong>07</strong><b>NOV</b><span>SAT · 17.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">07</strong><b class="event-date__month">NOV</b><span class="event-date__time">SAT · 17.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/books.jpg" alt="An engraved open book with a leafy branch" loading="lazy" width="1200" height="900"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Reading course</p>
@@ -206,7 +206,7 @@
           </div>
         </article>
         <article class="booking cell">
-          <div class="event-date booking__date"><strong>12</strong><b>DEC</b><span>SAT · 11.00</span></div>
+          <div class="event-date booking__date"><strong class="event-date__day">12</strong><b class="event-date__month">DEC</b><span class="event-date__time">SAT · 11.00</span></div>
           <div class="booking__photo"><img class="booking__image cell__image" src="src/images/ceramics.jpg" alt="Hands shaping a bowl on a potter’s wheel" loading="lazy" width="1448" height="1086"></div>
           <div class="booking__body">
             <p class="card-kind booking__kind">Ceramics course</p>
@@ -223,30 +223,30 @@
       <h2 class="account__title title title--block" id="orders-title">Orders</h2>
       <table class="orders">
         <thead class="orders__head"><tr><th class="orders__label" scope="col">Date</th><th class="orders__label" scope="col">Item</th><th class="orders__label" scope="col">Status</th><th class="orders__label" scope="col">Total</th><th class="orders__label" scope="col"><span class="sr-only">Receipt</span></th></tr></thead>
-        <tbody>
+        <tbody class="orders__body">
           <tr class="orders__row">
-            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>02</strong><b>NOV</b><span>MON · 09.40</span></div></td>
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong class="event-date__day">02</strong><b class="event-date__month">NOV</b><span class="event-date__time">MON · 09.40</span></div></td>
             <td class="orders__cell orders__cell--item"><h3 class="title title--card">A closer look at human experience · place</h3><p class="orders__number">Order TGA-1044</p></td>
             <td class="orders__cell orders__cell--status"><span class="status status--waiting" data-i18n-ctx="status" data-account-active="training">Awaiting payment</span><span class="status" data-i18n-ctx="status" data-account-gone="training" hidden>Cancelled</span></td>
             <td class="orders__cell orders__cell--total"><span class="event-cost">₺1,200</span></td>
             <td class="orders__cell orders__cell--receipt"><button class="arrow-link" type="button" data-modal-open="payment-modal" data-modal-subject="TGA-1044" data-account-active="training">Pay now <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></td>
           </tr>
           <tr class="orders__row">
-            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>28</strong><b>OCT</b><span>WED · 18.05</span></div></td>
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong class="event-date__day">28</strong><b class="event-date__month">OCT</b><span class="event-date__time">WED · 18.05</span></div></td>
             <td class="orders__cell orders__cell--item"><h3 class="title title--card">Thinking with our hands · course</h3><p class="orders__number">Order TGA-1043</p></td>
             <td class="orders__cell orders__cell--status"><span class="status status--paid" data-i18n-ctx="status">Paid</span></td>
             <td class="orders__cell orders__cell--total"><span class="event-cost">₺3,200</span></td>
             <td class="orders__cell orders__cell--receipt"><button class="arrow-link" type="button" data-modal-open="receipt-modal" data-modal-subject="TGA-1043">Receipt <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></td>
           </tr>
           <tr class="orders__row">
-            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>26</strong><b>OCT</b><span>MON · 12.20</span></div></td>
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong class="event-date__day">26</strong><b class="event-date__month">OCT</b><span class="event-date__time">MON · 12.20</span></div></td>
             <td class="orders__cell orders__cell--item"><h3 class="title title--card">Reading slowly · course</h3><p class="orders__number">Order TGA-1042</p></td>
             <td class="orders__cell orders__cell--status"><span class="status status--paid" data-i18n-ctx="status">Paid</span></td>
             <td class="orders__cell orders__cell--total"><span class="event-cost">₺2,400</span></td>
             <td class="orders__cell orders__cell--receipt"><button class="arrow-link" type="button" data-modal-open="receipt-modal" data-modal-subject="TGA-1042">Receipt <img class="arrow" src="src/images/arrow.png" alt="" width="16" height="16"></button></td>
           </tr>
           <tr class="orders__row">
-            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong>20</strong><b>OCT</b><span>TUE · 21.15</span></div></td>
+            <td class="orders__cell orders__cell--date"><div class="event-date event-date--compact"><strong class="event-date__day">20</strong><b class="event-date__month">OCT</b><span class="event-date__time">TUE · 21.15</span></div></td>
             <td class="orders__cell orders__cell--item"><h3 class="title title--card">One book, many stories · place</h3><p class="orders__number">Order TGA-1041</p></td>
             <td class="orders__cell orders__cell--status"><span class="status status--paid" data-i18n-ctx="status">Paid</span></td>
             <td class="orders__cell orders__cell--total"><span class="event-cost">₺450</span></td>
@@ -265,7 +265,7 @@
             <div class="field"><label class="field__label" for="profile-name">Name</label><div class="field__control"><input class="field__input" id="profile-name" name="name" type="text" autocomplete="name"></div></div>
             <div class="field"><label class="field__label" for="profile-email">Email</label><div class="field__control"><input class="field__input" id="profile-email" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false"></div></div>
             <div class="field"><label class="field__label" for="profile-dob">Date of birth</label><div class="field__control"><input class="field__input" id="profile-dob" name="dob" type="date" autocomplete="bday"></div></div>
-            <div class="field"><label class="field__label" for="profile-lang">Language</label><div class="field__control field__control--select"><select class="field__input" id="profile-lang" name="lang" data-no-i18n><option>English</option><option>Türkçe</option></select></div></div>
+            <div class="field"><label class="field__label" for="profile-lang">Language</label><div class="field__control field__control--select"><select class="field__input field__input--select" id="profile-lang" name="lang" data-no-i18n><option>English</option><option>Türkçe</option></select></div></div>
           </div>
           <label class="check"><input class="check__box" type="checkbox" name="news"><span class="check__text">Send me news and event announcements from the Akademi.</span></label>
           <button class="btn-solid btn-solid--compact btn-solid--wide-phone" type="submit"><span class="btn-solid__label">Save changes</span></button>
@@ -295,7 +295,7 @@
 </div>
 </div>
 
-<dialog class="modal" id="cancel-modal" aria-labelledby="cancel-title" data-modal>
+<dialog class="modal dialog" id="cancel-modal" aria-labelledby="cancel-title" data-modal>
   <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
   <h2 class="modal__title title title--block" id="cancel-title">Cancel your place?</h2>
     <div class="modal__part" data-modal-part="lamp" hidden><p class="modal__text">An evening in colour, Saturday, 7 November, 15.00.</p><p class="modal__note">You can cancel up to 24 hours before the start.</p></div>
@@ -304,7 +304,7 @@
   <div class="action-row modal__actions"><button class="btn-solid btn-solid--compact" type="button" data-modal-close><span class="btn-solid__label">Keep my place</span></button><button class="btn-solid btn-solid--outline btn-solid--compact" type="button" data-account-cancel><span class="btn-solid__label">Cancel my place</span></button></div>
 </dialog>
 
-<dialog class="modal" id="receipt-modal" aria-label="Receipt" data-modal>
+<dialog class="modal dialog" id="receipt-modal" aria-label="Receipt" data-modal>
   <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
     <div class="modal__part" data-modal-part="TGA-1043" hidden>
       <h2 class="modal__title title title--block">Receipt TGA-1043</h2>
@@ -325,7 +325,7 @@
   <div class="action-row modal__actions"><button class="btn-solid btn-solid--compact" type="button" data-modal-close><span class="btn-solid__label">Close</span></button></div>
 </dialog>
 
-<dialog class="modal" id="payment-modal" aria-label="Payment" data-modal>
+<dialog class="modal dialog" id="payment-modal" aria-label="Payment" data-modal>
   <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
     <div class="modal__part" data-modal-part="TGA-1044" hidden>
       <h2 class="modal__title title title--block">Payment TGA-1044</h2>
@@ -336,7 +336,7 @@
   <div class="action-row modal__actions"><a class="btn-solid btn-solid--compact" href="checkout.html"><span class="btn-solid__label">Go to payment</span></a><button class="btn-solid btn-solid--outline btn-solid--compact" type="button" data-modal-close><span class="btn-solid__label">Close</span></button></div>
 </dialog>
 
-<dialog class="modal" id="delete-modal" aria-labelledby="delete-title" data-modal>
+<dialog class="modal dialog" id="delete-modal" aria-labelledby="delete-title" data-modal>
   <button class="modal__close" type="button" aria-label="Close" data-modal-close>&times;</button>
   <h2 class="modal__title title title--block" id="delete-title">Delete your account?</h2>
   <p class="modal__text">We will remove your profile and your bookings. This cannot be undone.</p>

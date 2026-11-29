@@ -19,6 +19,13 @@
   transition: top .32s var(--ease-glide),translate .2s var(--ease-soft);
   animation: basket-chip-in .35s var(--ease-soft) both;
 
+  @include media("<=site-700") {
+    top: calc(var(--stick,88px) + 12px);
+    right: 12px;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
   &[hidden] {
     display: none;
   }
@@ -62,11 +69,6 @@ html.is-intro-running .basket-chip {
 
 @include media("<=site-700") {
   .basket-chip {
-    top: calc(var(--stick,88px) + 12px);
-    right: 12px;
-    gap: 8px;
-    padding: 8px 10px;
-
     /* phones: bag and number only, so the chip does not cover the page title */
     &__label {
       position: absolute;

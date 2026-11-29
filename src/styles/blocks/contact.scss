@@ -9,6 +9,21 @@
   align-items: start;
   padding: var(--section-space) 16rem;
 
+  @include media("<=site-1320") {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 2.5rem;
+  }
+
+  @include media("<=site-1100") {
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    grid-template-columns: minmax(0,1fr);
+    gap: calc(var(--section-space-phone) * 2);
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
   &__column,
   &__form {
     display: flex;
@@ -23,6 +38,10 @@
   .contact__title {
     margin: 0 0 calc(var(--head-space) - 1.5rem);
     color: var(--color-olive);
+
+    @include media("<=site-700") {
+      margin-bottom: calc(var(--head-space) - 16px);
+    }
   }
 }
 
@@ -42,16 +61,30 @@
   padding-block: 1rem;
   color: var(--ink);
 
+  @include media("<=site-700") {
+    gap: 12px;
+    padding-block: 12px;
+  }
+
   &__icon {
     flex: none;
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
 
+    @include media("<=site-700") {
+      width: 40px;
+      height: 40px;
+    }
+
     /* a sign without its own circle sits on a white one */
     &--inset {
       padding: .3125rem;
       background: var(--color-white);
+
+      @include media("<=site-700") {
+        padding: 5px;
+      }
     }
   }
 
@@ -70,6 +103,10 @@
   &__note {
     font: 400 .875rem/1.5 var(--sans);
     overflow-wrap: anywhere;
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 
   &__arrow {
@@ -77,6 +114,11 @@
     width: 1rem;
     height: 1rem;
     transition: translate .3s var(--ease-lift);
+
+    @include media("<=site-700") {
+      width: 16px;
+      height: 16px;
+    }
   }
 
   &:focus-visible .channel__title {
@@ -105,63 +147,18 @@
   transition: none;
 }
 
-@include media("<=site-1320") {
-  .contact {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 2.5rem;
-  }
-}
-
-@include media("<=site-1100") {
-  .contact {
-    padding-inline: var(--gutter);
-  }
-}
-
 @include media("<=site-700") {
   .contact {
-    grid-template-columns: minmax(0,1fr);
-
     /* as much air above "Reach us here" as above the questions: two section spaces and the padding
        under the last channel */
-    gap: calc(var(--section-space-phone) * 2);
-    padding: var(--section-space-phone) var(--page-side-phone);
-
     &__column,
     &__form {
       gap: 16px;
     }
-
-    .contact__title {
-      margin-bottom: calc(var(--head-space) - 16px);
-    }
   }
 
   /* the last row ends with the block, so the room under it is the block's own */
-  .channels > li:last-child > .channel {
+  .channels__item:last-child > .channel {
     padding-bottom: 0;
-  }
-
-  .channel {
-    gap: 12px;
-    padding-block: 12px;
-
-    &__icon {
-      width: 40px;
-      height: 40px;
-
-      &--inset {
-        padding: 5px;
-      }
-    }
-
-    &__note {
-      font-size: 14px;
-    }
-
-    &__arrow {
-      width: 16px;
-      height: 16px;
-    }
   }
 }

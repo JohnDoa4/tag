@@ -1,29 +1,23 @@
 @use "abstracts" as *;
 
 /* Title row of a gatherings block */
-@include media(">=site-701") {
-  #calendar {
-    padding-top: 0;
-    padding-bottom: var(--section-space);
-  }
-
-  .page--home #calendar {
-    padding-top: var(--section-space);
-  }
-}
-
-@include media("<=site-700") {
-  .page--home #calendar {
-    padding-top: var(--section-space-phone);
-  }
-}
 
 /* ===== v3 home: Upcoming gatherings (Figma 1040:6220): three cards; spacing from the shared variables ===== */
-.page--home #calendar.gatherings {
+.page--home .gatherings {
   display: flex;
   flex-direction: column;
   gap: var(--head-space);
   padding: var(--section-space) var(--page-side);
+
+  @include media("<=site-1320") {
+    /* narrower laptops: the same three cards, tighter */
+    padding: var(--section-space) var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    /* phones (no mobile frame in Figma yet): one card per row */
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
 }
 
 .gatherings {
@@ -44,28 +38,14 @@
     align-items: flex-end;
     justify-content: space-between;
 
-    h2 {
-      margin: 0;
+    @include media("<=site-700") {
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
     }
   }
-}
 
-@include media("<=site-1320") {
-  /* narrower laptops: the same three cards, tighter */
-  .page--home #calendar.gatherings {
-    padding: var(--section-space) var(--gutter);
-  }
-}
-
-@include media("<=site-700") {
-  .gatherings__head {
-    flex-direction: column;
-    gap: 12px;
-    align-items: flex-start;
-  }
-
-  /* phones (no mobile frame in Figma yet): one card per row */
-  .page--home #calendar.gatherings {
-    padding: var(--section-space-phone) var(--page-side-phone);
+  &__title {
+    margin: 0;
   }
 }

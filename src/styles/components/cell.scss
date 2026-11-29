@@ -14,6 +14,16 @@
   border: 1px solid var(--line);
   transition: background-color .8s ease;
 
+  @include media("<=site-1320") {
+    --cell-pad: 1rem;
+  }
+
+  @include media("<=site-700") {
+    --cell-pad: 16px;
+
+    gap: 12px;
+  }
+
   &__image {
     width: 100%;
     height: 100%;
@@ -49,18 +59,4 @@
 .is-still .cell .cell__image {
   transform: none;
   transition: none;
-}
-
-@include media("<=site-1320") {
-  .cell {
-    --cell-pad: 1rem;
-  }
-}
-
-@include media("<=site-700") {
-  .cell {
-    --cell-pad: 16px;
-
-    gap: 12px;
-  }
 }

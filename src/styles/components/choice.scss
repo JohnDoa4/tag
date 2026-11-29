@@ -28,6 +28,10 @@
   border: 1px solid var(--line);
   transition: background-color .3s var(--ease-soft),border-color .3s var(--ease-soft);
 
+  @include media("<=site-700") {
+    padding: 16px;
+  }
+
   &:has(.choice__radio:checked) {
     background: var(--color-sand);
   }
@@ -70,11 +74,5 @@
 @media (hover:hover) {
   .choice:hover {
     border-color: var(--color-olive);
-  }
-}
-
-@include media("<=site-700") {
-  .choice {
-    padding: 16px;
   }
 }

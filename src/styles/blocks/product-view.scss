@@ -11,6 +11,21 @@
   padding-inline: var(--page-side);
   margin-inline: auto;
 
+  @include media("<=site-1100") {
+    grid-template-areas: 'photo side' 'thumbs side';
+    grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+    gap: 1.5rem 2.5rem;
+    align-items: start;
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    grid-template-areas: 'photo' 'thumbs' 'side';
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+    padding: 0 var(--page-side-phone) var(--section-space-phone);
+  }
+
   &__thumbs {
     display: grid;
     grid-area: thumbs;
@@ -19,6 +34,14 @@
     padding: 0;
     margin: 0;
     list-style: none;
+
+    @include media("<=site-1100") {
+      grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    @include media("<=site-700") {
+      gap: 8px;
+    }
   }
 
   &__thumb {
@@ -33,6 +56,10 @@
     border: .25rem solid var(--color-cream);
     isolation: isolate;
     transition: border-color .3s var(--ease-soft);
+
+    @include media("<=site-700") {
+      border-width: 3px;
+    }
 
     &[aria-pressed="true"] {
       border-color: var(--color-olive);
@@ -63,6 +90,10 @@
     gap: 1.5rem;
     align-items: flex-start;
     min-width: 0;
+
+    @include media("<=site-1100") {
+      align-self: center;
+    }
   }
 
   &__price {
@@ -70,40 +101,5 @@
     font: 350 2rem/1.1 var(--display);
     color: var(--ink);
     letter-spacing: -.02em;
-  }
-}
-
-@include media("<=site-1100") {
-  .product-view {
-    grid-template-areas: 'photo side' 'thumbs side';
-    grid-template-columns: minmax(0,2fr) minmax(0,1fr);
-    gap: 1.5rem 2.5rem;
-    align-items: start;
-    padding-inline: var(--gutter);
-
-    &__thumbs {
-      grid-template-columns: repeat(4,minmax(0,1fr));
-    }
-
-    &__side {
-      align-self: center;
-    }
-  }
-}
-
-@include media("<=site-700") {
-  .product-view {
-    grid-template-areas: 'photo' 'thumbs' 'side';
-    grid-template-columns: minmax(0,1fr);
-    gap: 24px;
-    padding: 0 var(--page-side-phone) var(--section-space-phone);
-
-    &__thumbs {
-      gap: 8px;
-    }
-
-    &__thumb {
-      border-width: 3px;
-    }
   }
 }

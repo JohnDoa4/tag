@@ -7,6 +7,10 @@
   padding: 3rem;
   border: 0;
 
+  @include media("<=site-700") {
+    padding: 32px var(--page-side-phone);
+  }
+
   &[open] {
     animation: modal-in .35s var(--ease-lift);
   }
@@ -40,6 +44,11 @@
     margin: 0 2.5rem 1.5rem 0;
     color: var(--ink);
     text-wrap: balance;
+
+    @include media("<=site-700") {
+      margin-top: 40px;
+      margin-right: 0;
+    }
   }
 
   &__text {
@@ -58,6 +67,12 @@
   &__actions {
     gap: 1rem;
     margin-top: 1.5rem;
+
+    @include media("<=site-700") {
+      flex-direction: column;
+      gap: 12px;
+      align-items: stretch;
+    }
   }
 }
 
@@ -89,21 +104,4 @@
 
 .is-still .modal[open] {
   animation: none;
-}
-
-@include media("<=site-700") {
-  .modal {
-    padding: 32px var(--page-side-phone);
-
-    .modal__title {
-      margin-top: 40px;
-      margin-right: 0;
-    }
-
-    &__actions {
-      flex-direction: column;
-      gap: 12px;
-      align-items: stretch;
-    }
-  }
 }

@@ -22,6 +22,10 @@
     border-bottom: 1px solid transparent;
     transition: border-color .3s var(--ease-soft),color .3s var(--ease-soft);
 
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
+
     &[aria-current] {
       border-bottom-color: var(--ink);
     }
@@ -31,11 +35,5 @@
     @include hover-focus {
       color: var(--color-terracotta);
     }
-  }
-}
-
-@include media("<=site-700") {
-  .tabs__tab {
-    font-size: 14px;
   }
 }

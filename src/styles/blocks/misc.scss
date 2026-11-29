@@ -4,15 +4,11 @@
 .section {
   padding-block: var(--section-space);
 
+  @include media("<=site-700") {
+    padding-block: var(--section-space-phone);
+  }
+
   &>.eyebrow {
     margin-bottom: var(--label-space);
   }
 }
-
-@include media("<=site-700") {
-  .section {
-    padding-block: var(--section-space-phone);
-  }
-}
-
-/* Accent phrases inside h2: Cormorant Garamond Medium Italic (Figma 450:2); no own background for Letters from the Akademi */

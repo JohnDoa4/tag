@@ -7,9 +7,30 @@
   display: grid;
   grid-template-columns: repeat(5,minmax(0,1fr));
   gap: var(--card-space);
+
+  @include media("<=site-1050") {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+
+  @include media("<=site-700") {
+    display: flex;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    padding-inline: var(--gutter);
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
 }
 
 .product {
+  @include media("<=site-700") {
+    flex: 0 0 300px;
+    flex-basis: 150px;
+    scroll-snap-align: start;
+  }
+
   &__image {
     position: relative;
     display: block;
@@ -30,14 +51,12 @@
     object-position: center;
   }
 
-  h3 {
+  &__title {
     margin: 1.1875rem 0 0.5rem;
-  }
-}
 
-@include media("<=site-1050") {
-  .shop__grid {
-    grid-template-columns: repeat(3,minmax(0,1fr));
+    @include media("<=site-700") {
+      margin-top: 12px;
+    }
   }
 }
 
@@ -47,73 +66,47 @@
     &__grid::-webkit-scrollbar {
       display: none;
     }
-
-    &__grid {
-      display: flex;
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      padding-inline: var(--gutter);
-      margin-inline: calc(var(--gutter) * -1);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--gutter);
-      scrollbar-width: none;
-    }
   }
 
   .product {
-    flex: 0 0 300px;
-    flex-basis: 150px;
-    scroll-snap-align: start;
-
     .text-link {
       margin-top: 12px;
     }
   }
 }
 
-@include media("<=site-700") {
-  .product h3 {
-    margin-top: 12px;
-  }
-}
-
-#shop::before,
-#shop::after {
-  position: absolute;
-  right: 0;
-  left: 0;
-  z-index: 1;
-  height: var(--torn-edge);
-  pointer-events: none;
-  content: '';
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
-}
-
-#shop::before {
-  top: 0;
-  background-image: url("../../images/paper-1.png");
-}
-
-#shop::after {
-  bottom: 0;
-  background-image: url("../../images/paper-2.png");
-}
-
-#shop::before,
-#shop::after {
-  width: 100%;
-  max-width: 100%;
-}
-
-/* a block with torn edges: a section space between the edge and the content (tokens.css) */
-#shop.shop {
-  padding-block: var(--torn-space);
-}
-
-/* Shop as an inset: torn paper edges above and below the tinted block */
-#shop {
+/* Shop as an inset: torn paper edges above and below the tinted block, a section space inside them (tokens.scss) */
+.section--tinted.shop,
+.shop {
   position: relative;
+  padding-block: var(--torn-space);
   overflow: clip;
   background: var(--color-sand);
+}
+
+.shop {
+  &::before,
+  &::after {
+    position: absolute;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    max-width: 100%;
+    height: var(--torn-edge);
+    pointer-events: none;
+    content: '';
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  &::before {
+    top: 0;
+    background-image: url("../../images/paper-1.png");
+  }
+
+  &::after {
+    bottom: 0;
+    background-image: url("../../images/paper-2.png");
+  }
 }

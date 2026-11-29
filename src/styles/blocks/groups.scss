@@ -22,6 +22,14 @@
     grid-template-columns: 22.4375rem minmax(0,1fr);
     gap: 2.5rem;
     align-items: start;
+
+    @include media("<=site-75rem") {
+      grid-template-columns: minmax(0,1fr);
+    }
+
+    @include media("<=site-700") {
+      gap: var(--head-space);
+    }
   }
 
   &__intro {
@@ -30,38 +38,54 @@
     gap: 1rem;
     font: 400 1rem/1.5 var(--sans);
     color: var(--ink);
+
+    @include media("<=site-75rem") {
+      /* narrower screens (no frames in Figma): the introduction moves above the list */
+      max-width: 36rem;
+    }
+
+    @include media("<=site-700") {
+      gap: 12px;
+      font-size: 14px;
+    }
   }
 }
 
-.page .group__intro h2 {
-  margin: 0;
-  color: var(--color-moss-grey);
-}
-
 .group {
-  &__intro {
-    p {
-      margin: 0;
-      font-size: 1rem;
-      text-wrap: pretty;
-    }
+  &__title {
+    margin: 0;
+    color: var(--color-moss-grey);
+  }
 
-    ul {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
+  &__text {
+    margin: 0;
+    font-size: 1rem;
+    text-wrap: pretty;
 
-    li {
-      position: relative;
-      padding-left: 1.875rem;
-      line-height: 1.2;
+    @include media("<=site-700") {
+      font-size: 14px;
     }
+  }
 
-    li::before {
+  &__points {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    @include media("<=site-700") {
+      gap: 10px;
+    }
+  }
+
+  &__point {
+    position: relative;
+    padding-left: 1.875rem;
+    line-height: 1.2;
+
+    &::before {
       position: absolute;
       top: .2rem;
       left: 0;
@@ -91,16 +115,36 @@
   align-items: center;
   color: var(--ink);
 
+  @include media(">=site-701", "<=site-1320") {
+    grid-template-columns: 4rem 12.5rem minmax(0,1fr) auto;
+  }
+
+  @include media(">=site-701", "<=site-900") {
+    grid-template-columns: 4rem 9rem minmax(0,1fr) auto;
+    gap: 1.25rem;
+  }
+
+  @include media("<=site-700") {
+    grid-template-areas: "photo photo date" "kind kind kind" "title title title" "text text text" "chips price price";
+    grid-template-columns: minmax(0,1fr) auto 4rem;
+    gap: 8px 16px;
+    align-items: start;
+  }
+
   &__photo {
     aspect-ratio: 4/5;
     overflow: hidden;
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .8s var(--ease-soft);
+    @include media("<=site-700") {
+      grid-area: photo;
     }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--ease-soft);
   }
 
   &__copy {
@@ -109,16 +153,20 @@
     gap: .5rem;
     min-width: 0;
 
+    @include media("<=site-700") {
+      display: contents;
+    }
+
     .group-row__kind {
       margin: 0;
     }
   }
-}
 
-.page .group-row__copy h3 {
-  margin: 0;
-  text-wrap: balance;
-  transition: color .2s ease;
+  &__title {
+    margin: 0;
+    text-wrap: balance;
+    transition: color .2s ease;
+  }
 }
 
 .group-row {
@@ -134,45 +182,26 @@
     flex-wrap: wrap;
     gap: .5rem;
   }
-
-  &:focus-visible .group-row__photo img {
-    transform: scale(1.06);
-  }
 }
 
 .group-row {
   @include hover-focus {
-    .group-row__photo img {
+    .group-row__image {
       transform: scale(1.06);
     }
-  }
-}
 
-.page .group-row {
-  @include hover-focus {
-    h3 {
+    .group-row__title {
       color: var(--color-terracotta);
     }
   }
 }
 
-.is-still .group-row__photo img {
+.is-still .group-row__image {
   transform: none;
   transition: none;
 }
 
 @include media("<=site-75rem") {
-  /* narrower screens (no frames in Figma): the introduction moves above the list */
-  .group {
-    &__inner {
-      grid-template-columns: minmax(0,1fr);
-    }
-
-    &__intro {
-      max-width: 36rem;
-    }
-  }
-
   .group {
     padding-inline: var(--gutter);
   }
@@ -184,63 +213,22 @@
     &--short {
       padding: var(--section-space-phone) var(--page-side-phone);
     }
-
-    &__inner {
-      gap: var(--head-space);
-    }
-
-    &__intro {
-      gap: 12px;
-      font-size: 14px;
-
-      p {
-        font-size: 14px;
-      }
-
-      ul {
-        gap: 10px;
-      }
-    }
-  }
-}
-
-@include media(">=site-701", "<=site-1320") {
-  .group-row {
-    grid-template-columns: 4rem 12.5rem minmax(0,1fr) auto;
-  }
-}
-
-@include media(">=site-701", "<=site-900") {
-  .group-row {
-    grid-template-columns: 4rem 9rem minmax(0,1fr) auto;
-    gap: 1.25rem;
   }
 }
 
 @include media("<=site-700") {
   /* Groups, phones: photo with the date on its right (as in the home and Calendar cards), text below, chips left and price right */
   .group-row {
-    grid-template-areas: "photo photo date" "kind kind kind" "title title title" "text text text" "chips price price";
-    grid-template-columns: minmax(0,1fr) auto 4rem;
-    gap: 8px 16px;
-    align-items: start;
-
-    &__photo {
-      grid-area: photo;
-    }
-
     &>.event-date {
       grid-area: date;
     }
 
     &__copy {
-      display: contents;
-
       .group-row__kind {
         grid-area: kind;
       }
 
-      h3 {
+      .group-row__title {
         grid-area: title;
         min-width: 0;
       }
@@ -320,11 +308,10 @@
   gap: .75rem;
   align-items: center;
   padding: var(--strip-space) 0;
+  margin-inline: var(--gutter);
   border-block: 1px solid var(--color-sage-200);
-}
 
-@include media(">=site-701") {
-  .page--inner .jumpbar {
+  @include media(">=site-701") {
     position: sticky;
     top: var(--stick,0);
     z-index: 30;
@@ -333,20 +320,8 @@
     clip-path: inset(0 -100vmax);
     transition: top .32s var(--ease-glide);
   }
-}
 
-@include media("<=site-700") {
-  .page--inner .jumpbar::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-.page--inner .jumpbar {
-  margin-inline: var(--gutter);
-}
-
-@include media("<=site-700") {
-  .page--inner .jumpbar {
+  @include media("<=site-700") {
     position: sticky;
     top: var(--stick,0);
     z-index: 30;
@@ -358,5 +333,11 @@
     background: var(--paper);
     box-shadow: 0 0 0 100vmax var(--paper);
     clip-path: inset(0 -100vmax);
+  }
+}
+
+@include media("<=site-700") {
+  .page--inner .jumpbar::-webkit-scrollbar {
+    display: none;
   }
 }

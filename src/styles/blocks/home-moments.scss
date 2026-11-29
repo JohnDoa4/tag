@@ -7,53 +7,55 @@
   gap: 1.625rem;
   align-items: start;
 
+  @include media("<=site-700") {
+    grid-template-columns: 1fr 1fr;
+  }
+
   &__item {
-    &--one img {
+    &--one .moments__image {
       aspect-ratio: 4/5;
+
+      @include media("<=site-700") {
+        aspect-ratio: 4/3;
+      }
     }
 
     &--two {
       margin-top: 6.25rem;
+
+      @include media("<=site-700") {
+        margin-top: 1.25rem;
+      }
     }
 
-    &--two img {
+    &--two .moments__image {
       aspect-ratio: 1;
     }
 
     &--three {
       margin-top: 2.1875rem;
+
+      @include media("<=site-700") {
+        margin-top: 2.8125rem;
+      }
     }
 
-    &--three img {
+    &--three .moments__image {
       aspect-ratio: 3/4;
     }
   }
 
-  figcaption {
+  &__caption {
     margin-top: 0.75rem;
   }
 }
 
 @include media("<=site-700") {
   .moments {
-    grid-template-columns: 1fr 1fr;
-
     &__item {
       &--one {
         grid-column: 1/-1;
         max-width: 90%;
-      }
-
-      &--one img {
-        aspect-ratio: 4/3;
-      }
-
-      &--two {
-        margin-top: 1.25rem;
-      }
-
-      &--three {
-        margin-top: 2.8125rem;
       }
     }
   }
@@ -66,106 +68,145 @@
     gap: clamp(1.125rem,2.5vw,2.5rem);
     align-items: start;
 
-    figure {
+    @include media("<=site-700") {
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 1.75rem 1.125rem;
+    }
+
+    .moments__item {
       max-width: none;
       margin: 0;
     }
 
-    img {
+    .moments__image {
       width: 100%;
       object-fit: cover;
+
+      @include media(">=site-701") {
+        width: 100%;
+        height: 100%;
+        aspect-ratio: auto;
+        object-fit: cover;
+      }
     }
 
     .moments__item--one {
       grid-column: 1/span 5;
+
+      @include media("<=site-700") {
+        grid-column: 1/-1;
+      }
+
+      @include media(">=site-701") {
+        top: 0;
+        left: 0;
+        width: 35.4167%;
+        aspect-ratio: 459/573.75;
+      }
     }
 
-    .moments__item--one img {
+    .moments__item--one .moments__image {
       aspect-ratio: 4/5;
+
+      @include media("<=site-700") {
+        aspect-ratio: 4/3;
+      }
     }
 
     .moments__item--two {
       grid-column: 6/span 4;
       margin-top: 10vw;
+
+      @include media("<=site-700") {
+        grid-column: 1;
+        margin-top: 0;
+      }
+
+      @include media(">=site-701") {
+        top: 11.8908%;
+        left: 41.8981%;
+        width: 28.7037%;
+        aspect-ratio: 1;
+      }
     }
 
-    .moments__item--two img {
+    .moments__item--two .moments__image {
       aspect-ratio: 1;
+
+      @include media("<=site-700") {
+        aspect-ratio: 4/5;
+      }
     }
 
     .moments__item--three {
       grid-column: 10/span 3;
       margin-top: 2vw;
+
+      @include media("<=site-700") {
+        grid-column: 2;
+        margin-top: 2.8125rem;
+      }
+
+      @include media(">=site-701") {
+        top: 0;
+        right: 0;
+        left: auto;
+        width: 22.9167%;
+        aspect-ratio: 297/396;
+      }
     }
 
-    .moments__item--three img {
+    .moments__item--three .moments__image {
       aspect-ratio: 3/4;
     }
 
     .moments__item--four {
       grid-column: 2/span 5;
       margin-top: -3vw;
+
+      @include media("<=site-700") {
+        grid-column: 1/-1;
+        margin-top: 0;
+      }
+
+      @include media(">=site-701") {
+        top: 64.6314%;
+        left: 7.4074%;
+        width: 37.2543%;
+        aspect-ratio: 482.816/362.112;
+      }
     }
 
-    .moments__item--four img {
+    .moments__item--four .moments__image {
       aspect-ratio: 4/3;
     }
 
     .moments__item--five {
       grid-column: 8/span 5;
       margin-top: 4vw;
+
+      @include media("<=site-700") {
+        grid-column: 1/-1;
+        margin-top: 0;
+      }
+
+      @include media(">=site-701") {
+        top: 57.0544%;
+        left: 51.8519%;
+        width: 40.0463%;
+        aspect-ratio: 519/324.375;
+      }
     }
 
-    .moments__item--five img {
+    .moments__item--five .moments__image {
       aspect-ratio: 16/10;
     }
   }
 }
 
-@include media("<=site-700") {
-  .moments {
-    &__mosaic {
-      grid-template-columns: repeat(2,minmax(0,1fr));
-      gap: 1.75rem 1.125rem;
-
-      .moments__item--one {
-        grid-column: 1/-1;
-      }
-
-      .moments__item--one img {
-        aspect-ratio: 4/3;
-      }
-
-      .moments__item--two {
-        grid-column: 1;
-        margin-top: 0;
-      }
-
-      .moments__item--two img {
-        aspect-ratio: 4/5;
-      }
-
-      .moments__item--three {
-        grid-column: 2;
-        margin-top: 2.8125rem;
-      }
-
-      .moments__item--four {
-        grid-column: 1/-1;
-        margin-top: 0;
-      }
-
-      .moments__item--five {
-        grid-column: 1/-1;
-        margin-top: 0;
-      }
-    }
-  }
-}
-
 .moments {
-  &__item--two img,
-  &__mosaic .moments__item--two img {
+  &__item--two .moments__image,
+  &__mosaic .moments__item--two .moments__image {
     object-fit: cover;
     mix-blend-mode: normal;
   }
@@ -187,10 +228,14 @@
       background: rgb(206 222 200 / 84%);
       opacity: 0;
       transition: opacity .22s ease;
+
+      @include media("<=site-700") {
+        display: none;
+      }
     }
   }
 
-  figure figcaption.moments__caption {
+  .moments__item .moments__caption {
     position: absolute;
     inset: 0;
     z-index: 2;
@@ -204,40 +249,49 @@
     opacity: 0;
     transform: translateY(.75rem);
     transition: opacity .22s ease,transform .22s ease;
+
+    @media (hover:none) {
+      inset: auto 0 0;
+      place-items: end start;
+      padding: .75rem;
+      text-align: left;
+      opacity: 1;
+      transform: none;
+    }
+
+    @include media("<=site-700") {
+      /* gallery: no captions on the photos; the text appears only in the full-screen viewer */
+      display: none;
+    }
   }
 }
 
 @media (hover:hover) {
   .moments {
-    figure:hover .moments__open::after,
-    figure:has(.moments__open:focus-visible) .moments__open::after {
+    .moments__item:hover .moments__open::after,
+    .moments__item:has(.moments__open:focus-visible) .moments__open::after {
       opacity: 1;
     }
 
-    figure:hover figcaption.moments__caption,
-    figure:has(.moments__open:focus-visible) figcaption.moments__caption {
+    .moments__item:hover .moments__caption,
+    .moments__item:has(.moments__open:focus-visible) .moments__caption {
       opacity: 1;
       transform: none;
     }
   }
 }
 
-@media (hover:none) {
-  .moments figure figcaption.moments__caption {
-    inset: auto 0 0;
-    place-items: end start;
-    padding: .75rem;
-    text-align: left;
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Seminar photos: caption inside the frame, shown on hover; click opens the viewer. */
-.moments figure {
+.moments .moments__item {
   position: relative;
   overflow: hidden;
   will-change: transform;
+
+  @include media("<=site-700") {
+    position: absolute;
+    max-width: none;
+    margin: 0;
+  }
 }
 
 @include media("<=site-700") {
@@ -248,14 +302,8 @@
     gap: 0;
     height: 552px;
 
-    figure {
-      position: absolute;
-      max-width: none;
-      margin: 0;
-    }
-
     .moments__open,
-    figure img {
+    .moments__image {
       display: block;
       width: 100%;
       height: 100%;
@@ -296,49 +344,46 @@
       width: 160px;
       height: 100px;
     }
-
-    /* gallery: no captions on the photos; the text appears only in the full-screen viewer */
-    figure figcaption.moments__caption {
-      display: none;
-    }
-
-    &__open::after {
-      display: none;
-    }
   }
 }
 
 /* "The many ways of being together": botanical branch behind the photos (Figma 450:352 web, 460:252 mobile) */
-#moments {
-  position: relative;
-  overflow: clip;
-  isolation: isolate;
-}
+.section {
+  &.moments-section {
+    position: relative;
+    overflow: clip;
+    isolation: isolate;
 
-#moments::before {
-  position: absolute;
-  bottom: 0;
-  left: 6.4583%;
-  z-index: -1;
-  width: 87.0833%;
-  aspect-ratio: 1;
-  pointer-events: none;
-  content: '';
-  background: url("../../images/botanical-branch-v1.jpg") center/100% 100% no-repeat;
-}
+    @include media(">=site-701") {
+      padding-block: var(--section-space);
+    }
 
-@include media("<=site-700") {
-  #moments::before {
-    left: -25.6%;
-    width: 207.7%;
+    @include media("<=site-700") {
+      /* ===== home, phones: "Around the table" photos fill the text column, staggered only vertically, --card-space apart.
+   --a is the width of a portrait (4:5), --b of a square; the column is the container (#moments). */
+      container-type: inline-size;
+    }
+  }
+
+  &.moments-section::before {
+    position: absolute;
+    bottom: 0;
+    left: 6.4583%;
+    z-index: -1;
+    width: 87.0833%;
+    aspect-ratio: 1;
+    pointer-events: none;
+    content: '';
+    background: url("../../images/botanical-branch-v1.jpg") center/100% 100% no-repeat;
+
+    @include media("<=site-700") {
+      left: -25.6%;
+      width: 207.7%;
+    }
   }
 }
 
 @include media(">=site-701") {
-  #moments {
-    padding-block: var(--section-space);
-  }
-
   /* "Around the table" photo cards, web (Figma 450:352): container 1296x1026, cards placed by % of that frame */
   .moments {
     &.moments__mosaic {
@@ -352,11 +397,11 @@
     }
 
     &__mosaic {
-      figure,
-      figure[class] {
+      .moments__item,
+      .moments__item[class] {
         position: absolute;
         max-width: none;
-        margin: 0 !important;
+        margin: 0;
         overflow: hidden;
       }
 
@@ -364,56 +409,13 @@
         display: block;
         height: 100%;
       }
-
-      figure img {
-        width: 100%;
-        height: 100%;
-        aspect-ratio: auto;
-        object-fit: cover;
-      }
-
-      .moments__item--one {
-        top: 0;
-        left: 0;
-        width: 35.4167%;
-        aspect-ratio: 459/573.75;
-      }
-
-      .moments__item--two {
-        top: 11.8908%;
-        left: 41.8981%;
-        width: 28.7037%;
-        aspect-ratio: 1;
-      }
-
-      .moments__item--three {
-        top: 0;
-        right: 0;
-        left: auto;
-        width: 22.9167%;
-        aspect-ratio: 297/396;
-      }
-
-      .moments__item--four {
-        top: 64.6314%;
-        left: 7.4074%;
-        width: 37.2543%;
-        aspect-ratio: 482.816/362.112;
-      }
-
-      .moments__item--five {
-        top: 57.0544%;
-        left: 51.8519%;
-        width: 40.0463%;
-        aspect-ratio: 519/324.375;
-      }
     }
   }
 }
 
 /* gallery: no text over the photos and no tint; the captions stay for the full-screen viewer */
 .page {
-  &--home .moments figure figcaption.moments__caption {
+  &--home .moments .moments__item .moments__caption {
     display: none;
   }
 
@@ -428,12 +430,6 @@
 }
 
 @include media("<=site-700") {
-  /* ===== home, phones: "Around the table" photos fill the text column, staggered only vertically, --card-space apart.
-   --a is the width of a portrait (4:5), --b of a square; the column is the container (#moments). */
-  #moments {
-    container-type: inline-size;
-  }
-
   .page {
     &--home .moments.moments__mosaic {
       --a: calc((100cqw - var(--card-space)) * .4656);
@@ -448,7 +444,7 @@
       aspect-ratio: auto;
     }
 
-    &--home .moments.moments__mosaic figure {
+    &--home .moments.moments__mosaic .moments__item {
       position: absolute;
       max-width: none;
       margin: 0;
@@ -496,7 +492,7 @@
     }
 
     &--home .moments.moments__mosaic .moments__open,
-    &--home .moments.moments__mosaic figure img {
+    &--home .moments.moments__mosaic .moments__image {
       display: block;
       width: 100%;
       height: 100%;

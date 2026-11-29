@@ -4,6 +4,10 @@
 .text-large {
   max-width: 36em;
   margin: 1.625rem 0 1.125rem;
+
+  @include media("<=site-700") {
+    margin: 16px 0 0;
+  }
 }
 
 .section {
@@ -13,6 +17,10 @@
     align-items: end;
     justify-content: space-between;
     margin-bottom: var(--head-space);
+
+    @include media("<=site-700") {
+      display: block;
+    }
   }
 
   &--tinted {
@@ -21,14 +29,8 @@
 }
 
 @include media("<=site-700") {
-  .text-large {
-    margin: 16px 0 0;
-  }
-
   .section {
     &__heading {
-      display: block;
-
       &>.section__copy--short {
         margin-top: 8px;
       }
@@ -43,35 +45,43 @@
 /* 16: list descriptions */
 .section__copy--short {
   max-width: 26rem;
-}
 
-@include media("<=site-700") {
-  .section__copy--short {
+  @include media("<=site-700") {
     max-width: none;
   }
 }
 
-/* one style for all section lead texts: 16px, #1F3026 (web and mobile) */
-.section__heading>.section__copy--short,
+/* one style for all section lead texts: #1F3026; 18px semibold, 16px beside a section title and in .text-large */
 .section__copy--short,
 .text-large {
-  font-size: 1rem !important;
-  line-height: 1.7 !important;
+  line-height: 1.7;
   color: var(--color-ink);
-}
 
-@include media("<=site-700") {
-  .section__heading>.section__copy--short,
-  .section__copy--short,
-  .text-large {
-    font-size: 16px !important;
+  @include media("<=site-700") {
+    /* beats the line height base.scss gives all text on phones */
+    line-height: 1.7 !important;
   }
 }
 
-/* Section lead texts: 18px semibold */
 .section__copy--short {
-  font-size: 18px !important;
+  font-size: 18px;
   font-weight: 600;
+}
+
+.text-large {
+  font-size: 1rem;
+
+  @include media("<=site-700") {
+    font-size: 16px;
+  }
+}
+
+.section__heading>.section__copy--short {
+  font-size: 1rem;
+
+  @include media("<=site-700") {
+    font-size: 16px;
+  }
 }
 
 /* shared: section title (small label above a large heading), section block, columns with a line on top */
@@ -84,11 +94,11 @@
   .eyebrow {
     margin: 0;
   }
-}
 
-.page .block-head h2 {
-  margin: 0;
-  color: var(--ink);
+  &__title {
+    margin: 0;
+    color: var(--ink);
+  }
 }
 
 .sec-block {
@@ -133,40 +143,42 @@
   }
 }
 
-.block-head--center {
-  align-items: center;
-  text-align: center;
-}
+.block-head {
+  &--center {
+    align-items: center;
+    text-align: center;
+  }
 
-.page .block-head--center h2 {
-  color: var(--color-olive);
-  text-wrap: balance;
-}
+  &--center .block-head__title {
+    color: var(--color-olive);
+    text-wrap: balance;
+  }
 
-.block-head--center>p {
-  margin: 0;
-  font: 400 1.25rem/1.5 var(--sans);
-  color: var(--color-moss-grey);
-  text-wrap: pretty;
+  &__lead {
+    margin: 0;
+    font: 400 1.25rem/1.5 var(--sans);
+    color: var(--color-moss-grey);
+    text-wrap: pretty;
+
+    @include media("<=site-1100") {
+      font-size: 1.0625rem;
+    }
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
+  }
 }
 
 @include media("<=site-1100") {
   .lead-block {
     padding-inline: var(--gutter);
   }
-
-  .block-head--center>p {
-    font-size: 1.0625rem;
-  }
 }
 
 @include media("<=site-700") {
   .lead-block {
     padding: var(--section-space-phone) var(--page-side-phone);
-  }
-
-  .block-head--center>p {
-    font-size: 14px;
   }
 }
 

@@ -10,6 +10,23 @@
   gap: 2rem;
   align-items: center;
 
+  @include media("<=site-1320") {
+    grid-template-columns: auto 10rem minmax(0,1fr) auto;
+    gap: 1.5rem;
+  }
+
+  @include media("<=site-1100") {
+    grid-template-areas: "date photo body" "date photo side";
+    grid-template-columns: auto 8rem minmax(0,1fr);
+    gap: 1rem 1.5rem;
+  }
+
+  @include media("<=site-700") {
+    grid-template-areas: "photo date" "body body" "side side";
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 16px;
+  }
+
   &[hidden] {
     display: none;
   }
@@ -17,6 +34,14 @@
   &__photo {
     aspect-ratio: 4/5;
     overflow: hidden;
+
+    @include media("<=site-1100") {
+      grid-area: photo;
+    }
+
+    @include media("<=site-700") {
+      aspect-ratio: 1;
+    }
 
     &--art {
       background: var(--color-grey-light-f4f3ea);
@@ -40,6 +65,14 @@
     gap: 1rem;
     align-items: flex-start;
     min-width: 0;
+
+    @include media("<=site-1100") {
+      grid-area: body;
+    }
+
+    @include media("<=site-700") {
+      gap: 12px;
+    }
   }
 
   .booking__kind {
@@ -63,6 +96,18 @@
     flex-direction: column;
     gap: .5rem;
     align-items: flex-end;
+
+    @include media("<=site-1100") {
+      flex-direction: row;
+      grid-area: side;
+      gap: 1rem;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    @include media("<=site-700") {
+      justify-content: space-between;
+    }
   }
 }
 
@@ -84,38 +129,11 @@
   }
 }
 
-@include media("<=site-1320") {
-  .booking {
-    grid-template-columns: auto 10rem minmax(0,1fr) auto;
-    gap: 1.5rem;
-  }
-}
-
 /* narrower panel: status and price move under the text */
 @include media("<=site-1100") {
   .booking {
-    grid-template-areas: "date photo body" "date photo side";
-    grid-template-columns: auto 8rem minmax(0,1fr);
-    gap: 1rem 1.5rem;
-
     &__date {
       grid-area: date;
-    }
-
-    &__photo {
-      grid-area: photo;
-    }
-
-    &__body {
-      grid-area: body;
-    }
-
-    &__side {
-      flex-direction: row;
-      grid-area: side;
-      gap: 1rem;
-      align-items: center;
-      justify-content: flex-start;
     }
   }
 }
@@ -123,28 +141,14 @@
 /* phones: photo beside the date, the rest below */
 @include media("<=site-700") {
   .booking {
-    grid-template-areas: "photo date" "body body" "side side";
-    grid-template-columns: minmax(0,1fr) auto;
-    gap: 16px;
-
     &__date {
       align-self: start;
     }
 
-    &__photo {
-      aspect-ratio: 1;
-    }
-
     &__side {
-      justify-content: space-between;
-
       &>:only-child {
         margin-left: auto;
       }
-    }
-
-    &__body {
-      gap: 12px;
     }
 
     .booking__kind {

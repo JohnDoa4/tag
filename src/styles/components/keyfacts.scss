@@ -4,23 +4,21 @@
 
 /* facts, label above value: <dl class="keyfacts"> (event page row, course card) */
 .keyfacts {
-  dt {
+  &__label {
     font: 600 .75rem/1 var(--sans);
     color: var(--color-moss-grey);
     text-transform: uppercase;
     letter-spacing: .125rem;
   }
 
-  dd {
+  &__value {
     margin: 0;
     font: 350 1.25rem/1.1 var(--display);
     color: var(--ink);
     letter-spacing: -.02em;
-  }
-}
 
-@include media("<=site-700") {
-  .keyfacts dd {
-    font-size: 18px;
+    @include media("<=site-700") {
+      font-size: 18px;
+    }
   }
 }

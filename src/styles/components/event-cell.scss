@@ -9,7 +9,15 @@
   margin: 0;
   list-style: none;
 
-  &>li {
+  @include media("<=site-1099") {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  @include media("<=site-700") {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  &__item {
     display: flex;
   }
 }
@@ -19,12 +27,20 @@
   &--card {
     min-height: 32.5rem;
     color: var(--ink);
+
+    @include media("<=site-1320") {
+      min-height: 0;
+    }
   }
 
   &__top {
     display: flex;
     gap: 1.5rem;
     align-items: flex-start;
+
+    @include media("<=site-1320") {
+      gap: 1rem;
+    }
   }
 
   &__photo {
@@ -32,13 +48,13 @@
     min-width: 0;
     aspect-ratio: 4/5;
     overflow: hidden;
+  }
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .8s var(--ease-soft);
-    }
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--ease-soft);
   }
 
   &__copy {
@@ -52,7 +68,7 @@
     margin: 0;
   }
 
-  &__copy h3 {
+  &__title {
     margin: 0;
   }
 
@@ -60,6 +76,10 @@
     display: flex;
     gap: 1.5rem;
     align-items: center;
+
+    @include media("<=site-1320") {
+      gap: .75rem;
+    }
   }
 }
 
@@ -94,36 +114,14 @@
   }
 }
 
-.is-still .event-cell__photo img {
+.is-still .event-cell__image {
   transform: none;
   transition: none;
 }
 
-@include media("<=site-1320") {
-  .event-cell {
-    &--card {
-      min-height: 0;
-    }
-
-    &__top {
-      gap: 1rem;
-    }
-
-    &__foot {
-      gap: .75rem;
-    }
-  }
-}
-
-@include media("<=site-1099") {
-  .event-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-}
-
 /* ===== v3 calendar, list view: the same cards as "Upcoming gatherings" on the home page ===== */
 .event-grid[hidden],
-.event-grid>li[hidden] {
+.event-grid__item[hidden] {
   display: none;
 }
 
@@ -132,11 +130,11 @@
     &.is-art {
       background: var(--color-grey-light-f4f3ea);
     }
+  }
 
-    &.is-art img {
-      padding: .75rem;
-      object-fit: contain;
-    }
+  &__photo.is-art &__image {
+    padding: .75rem;
+    object-fit: contain;
   }
 }
 
@@ -152,35 +150,31 @@
   color: var(--ink);
   white-space: nowrap;
 
-  strong {
+  @include media("<=site-1320") {
+    flex-basis: 4rem;
+    width: 4rem;
+  }
+
+  &__day {
     font: 350 4rem/1.1 var(--display);
     font-variant-numeric: tabular-nums;
     letter-spacing: -.02em;
+
+    @include media("<=site-1320") {
+      font-size: 3rem;
+    }
+
+    @include media("<=site-700") {
+      font-size: 40px;
+    }
   }
 
-  b {
+  &__month {
     font: 600 .75rem/1 var(--sans);
   }
 
-  span {
+  &__time {
     font: 400 .75rem/1 var(--sans);
-  }
-}
-
-@include media("<=site-1320") {
-  .event-date {
-    flex-basis: 4rem;
-    width: 4rem;
-
-    strong {
-      font-size: 3rem;
-    }
-  }
-}
-
-@include media("<=site-700") {
-  .event-date strong {
-    font-size: 40px;
   }
 }
 
@@ -192,7 +186,7 @@
   gap: .5rem;
 }
 
-main .tag.tag {
+.tag {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -208,23 +202,23 @@ main .tag.tag {
   background: transparent;
   border: 1px solid var(--line);
   border-radius: 1.5rem;
+
+  @include media("<=site-700") {
+    font-size: 12px;
+  }
 }
 
 .event-cell__tag {
   margin-right: auto;
 }
 
-main .tag.tag>.tag__logo {
+/* a platform logo instead of its name */
+.tag__logo {
   display: block;
   width: auto;
   height: 1rem;
   margin: 0;
-}
-
-@include media("<=site-700") {
-  main .tag.tag {
-    font-size: 12px;
-  }
+  vertical-align: middle;
 }
 
 /* ===== event price: one element for every event cell (home, Calendar, Groups), the Calendar look.
@@ -235,19 +229,17 @@ main .tag.tag>.tag__logo {
   letter-spacing: -.02em;
   white-space: nowrap;
 
+  @include media("<=site-700") {
+    font-size: 20px;
+  }
+
   &.is-free {
     color: var(--color-pine);
   }
 
-  small {
+  &__note {
     font: 400 .75rem/1 var(--sans);
     letter-spacing: 0;
-  }
-}
-
-@include media("<=site-700") {
-  .event-cost {
-    font-size: 20px;
   }
 }
 
@@ -256,6 +248,10 @@ main .tag.tag>.tag__logo {
   display: flex;
   gap: .75rem;
   align-items: center;
+
+  @include media("<=site-700") {
+    gap: 12px;
+  }
 }
 
 @include media("<=site-700") {
@@ -268,10 +264,6 @@ main .tag.tag>.tag__logo {
     color: var(--ink);
     border: 1px solid var(--line);
     transition: background-color .8s ease;
-  }
-
-  .event-grid {
-    grid-template-columns: minmax(0,1fr);
   }
 
   .event-cell {
@@ -287,10 +279,6 @@ main .tag.tag>.tag__logo {
 
     &.group-row {
       gap: 8px 16px;
-    }
-
-    &__end {
-      gap: 12px;
     }
 
     .event-go {
@@ -309,7 +297,7 @@ main .tag.tag>.tag__logo {
       gap: .5rem;
     }
 
-    &--card .event-cost small {
+    &--card .event-cost__note {
       display: block;
       text-align: right;
     }
@@ -323,7 +311,7 @@ main .tag.tag>.tag__logo {
     width: 4rem;
   }
 
-  &--compact strong {
+  &--compact &__day {
     font-size: var(--title-block);
   }
 
@@ -339,11 +327,11 @@ main .tag.tag>.tag__logo {
     background: var(--color-olive);
   }
 
-  &.event-date--badge strong {
+  &.event-date--badge &__day {
     font-size: var(--title-minor);
   }
 
-  &.event-date--badge span {
+  &.event-date--badge &__time {
     font-weight: 600;
   }
 }

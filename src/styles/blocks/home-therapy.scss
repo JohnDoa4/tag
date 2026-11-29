@@ -3,6 +3,10 @@
 /* Home: psychotherapy */
 .therapy-section {
   padding-block: var(--section-space);
+
+  @include media("<=site-700") {
+    padding-block: var(--section-space-phone);
+  }
 }
 
 .therapy {
@@ -11,60 +15,52 @@
   gap: 4.375rem;
   align-items: center;
 
-  h2 {
+  @include media("<=site-700") {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  &__title {
     margin-top: var(--label-space);
   }
 }
 
-@include media("<=site-700") {
-  .therapy-section {
-    padding-block: var(--section-space-phone);
-  }
-
-  .therapy {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-}
-
 /* Psychotherapy block: warm tint, room before the link */
-#psychotherapy {
+.section--tinted.therapy-section {
   background: var(--color-brown-light-eee3cd);
-}
 
-.therapy .text-link {
-  margin-top: 1.125rem;
-}
-
-@include media("<=site-700") {
-  .therapy .text-link {
-    margin-top: 16px;
-  }
-}
-
-@include media(">=site-701") {
-  #psychotherapy {
+  @include media(">=site-701") {
     padding-block: var(--section-space);
   }
 }
 
-/* Psychotherapy illustration (conversation.png 1494x626): show the whole picture, fit to its block width, no crop */
-.therapy__image {
-  width: 100%;
-  height: auto;
-  max-height: none;
-  aspect-ratio: 1494/626;
-  object-fit: contain;
-  mix-blend-mode: normal;
-  object-view-box: none;
+.therapy {
+  .text-link {
+    margin-top: 1.125rem;
+
+    @include media("<=site-700") {
+      margin-top: 16px;
+    }
+  }
+
+  /* Psychotherapy illustration (conversation.png 1494x626): show the whole picture, fit to its block width, no crop */
+  &__image {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 1494/626;
+    object-fit: contain;
+    mix-blend-mode: normal;
+    object-view-box: none;
+
+    @include media("<=site-700") {
+      aspect-ratio: 1494/626;
+      margin-left: auto;
+    }
+  }
 }
 
 @include media("<=site-700") {
-  .therapy__image {
-    aspect-ratio: 1494/626;
-    margin-left: auto;
-  }
-
   /* as before: on phones the arrow of the link here stands without its gap */
   .therapy .text-link .arrow {
     margin-left: 0;

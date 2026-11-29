@@ -10,6 +10,10 @@
   border-left: 1px solid var(--line);
   transition: top .32s var(--ease-glide);
 
+  @include media("<=site-900") {
+    position: static;
+  }
+
   &__link {
     position: relative;
     display: flex;
@@ -43,11 +47,5 @@
     @include hover-focus {
       color: var(--color-terracotta);
     }
-  }
-}
-
-@include media("<=site-900") {
-  .toc {
-    position: static;
   }
 }

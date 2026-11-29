@@ -12,11 +12,49 @@
   gap: var(--section-space);
   align-items: start;
   padding: var(--section-space) var(--page-side);
+
+  @include media("<=site-1100") {
+    grid-template-columns: 14rem minmax(0,1fr);
+    gap: 2.5rem;
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-900") {
+    /* one column; flex, so the row of sections can stay at the top all the way down (a grid cell would hold it) */
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    scroll-margin-top: var(--header-h);
+  }
+
+  @include media("<=site-700") {
+    /* a full section space between the row of sections and the content */
+    gap: var(--section-space-phone);
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
 }
 
 .account-nav {
   display: flex;
   flex-direction: column;
+
+  @include media("<=site-900") {
+    position: sticky;
+    top: var(--stick,0);
+    z-index: 30;
+    flex: none;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    transition: top .32s var(--ease-glide);
+  }
+
+  @include media("<=site-700") {
+    padding-inline: var(--page-side-phone);
+    margin-inline: calc(var(--page-side-phone) * -1);
+  }
 
   &__link {
     position: relative;
@@ -31,6 +69,18 @@
     border-bottom: 1px solid var(--line);
     transition: background-color .3s var(--ease-soft);
 
+    @include media("<=site-900") {
+      flex: none;
+      gap: .5rem;
+      min-height: 3rem;
+      padding: 0 1rem;
+      border-bottom: 0;
+    }
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
+
     /* the bar of the current section */
     &::before {
       position: absolute;
@@ -40,6 +90,13 @@
       background: var(--color-olive);
       opacity: 0;
       transition: opacity .3s var(--ease-soft);
+
+      @include media("<=site-900") {
+        /* the sections become a row to swipe; it stays under the header, or at the top while the header is hidden */
+        inset: auto 0 0;
+        width: auto;
+        height: 3px;
+      }
     }
 
     &[aria-current] {
@@ -115,12 +172,26 @@
   padding: 0;
   margin: 0;
   list-style: none;
+
+  @include media("<=site-700") {
+    grid-template-columns: minmax(0,1fr);
+  }
 }
 
 .stat {
   display: flex;
   gap: 1rem;
   align-items: center;
+
+  @include media("<=site-1100") {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  @include media("<=site-700") {
+    flex-direction: row;
+    align-items: center;
+  }
 
   &__number {
     display: grid;
@@ -133,6 +204,12 @@
     color: var(--color-pine);
     letter-spacing: var(--title-tracking);
     background: url("../../images/branch-mark.png") 50% 50%/contain no-repeat;
+
+    @include media("<=site-700") {
+      width: 64px;
+      height: 64px;
+      font-size: 64px;
+    }
   }
 
   &__body {
@@ -141,6 +218,10 @@
     gap: 1rem;
     align-items: flex-start;
     min-width: 0;
+
+    @include media("<=site-700") {
+      gap: 8px;
+    }
   }
 
   .stat__label {
@@ -184,6 +265,10 @@
     flex-direction: column;
     gap: 2.5rem;
 
+    @include media("<=site-700") {
+      gap: 32px;
+    }
+
     &[hidden] {
       display: none;
     }
@@ -199,6 +284,10 @@
   justify-content: space-between;
   padding: 2rem;
   background: var(--color-sand);
+
+  @include media("<=site-700") {
+    padding: 24px 16px;
+  }
 
   &__title {
     margin: 0 0 .5rem;
@@ -226,6 +315,11 @@
     padding-block: 2.5rem;
     border-top: 1px solid var(--line);
 
+    @include media("<=site-700") {
+      gap: 16px;
+      padding-block: 32px;
+    }
+
     &:first-child {
       padding-top: 0;
       border-top: 0;
@@ -251,6 +345,10 @@
     gap: 1.5rem;
     align-items: flex-start;
     width: 100%;
+
+    @include media("<=site-700") {
+      gap: 16px;
+    }
   }
 
   &__text {
@@ -289,73 +387,7 @@
   }
 }
 
-@include media("<=site-1100") {
-  .account {
-    grid-template-columns: 14rem minmax(0,1fr);
-    gap: 2.5rem;
-    padding-inline: var(--gutter);
-  }
-
-  .stat {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-@include media("<=site-900") {
-  /* one column; flex, so the row of sections can stay at the top all the way down (a grid cell would hold it) */
-  .account {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    scroll-margin-top: var(--header-h);
-  }
-
-  /* the sections become a row to swipe; it stays under the header, or at the top while the header is hidden */
-  .account-nav {
-    position: sticky;
-    top: var(--stick,0);
-    z-index: 30;
-    flex: none;
-    flex-direction: row;
-    overflow-x: auto;
-    scrollbar-width: none;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
-    transition: top .32s var(--ease-glide);
-
-    &__link {
-      flex: none;
-      gap: .5rem;
-      min-height: 3rem;
-      padding: 0 1rem;
-      border-bottom: 0;
-
-      &::before {
-        inset: auto 0 0;
-        width: auto;
-        height: 3px;
-      }
-    }
-  }
-}
-
 @include media("<=site-700") {
-  .account {
-    /* a full section space between the row of sections and the content */
-    gap: var(--section-space-phone);
-    padding: var(--section-space-phone) var(--page-side-phone);
-  }
-
-  .account-nav {
-    padding-inline: var(--page-side-phone);
-    margin-inline: calc(var(--page-side-phone) * -1);
-
-    &__link {
-      font-size: 14px;
-    }
-  }
-
   .account {
     &__panel {
       gap: 32px;
@@ -363,44 +395,6 @@
       &--profile {
         gap: 0;
       }
-    }
-
-    &__list-view {
-      gap: 32px;
-    }
-  }
-
-  .stats {
-    grid-template-columns: minmax(0,1fr);
-  }
-
-  .stat {
-    flex-direction: row;
-    align-items: center;
-
-    &__number {
-      width: 64px;
-      height: 64px;
-      font-size: 64px;
-    }
-
-    &__body {
-      gap: 8px;
-    }
-  }
-
-  .empty-note {
-    padding: 24px 16px;
-  }
-
-  .profile {
-    &__section {
-      gap: 16px;
-      padding-block: 32px;
-    }
-
-    &__form {
-      gap: 16px;
     }
   }
 }

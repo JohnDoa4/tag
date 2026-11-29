@@ -3,19 +3,31 @@
 /* Blog article: the event page layout (event.css) with a long text and the authors beside it. */
 .event__facts .article__reactions {
   justify-content: center;
+
+  @include media("<=site-1100") {
+    padding-inline: 8px 0;
+  }
 }
 
-.article__reactions dd {
+.article__reaction {
   font: inherit;
 }
 
 .event__article .article-body__lead {
   font-size: 1.25rem;
+
+  @include media("<=site-700") {
+    font-size: 16px;
+  }
 }
 
 .article-body__quote {
   padding-block: 2rem;
   margin: 0;
+
+  @include media("<=site-700") {
+    padding-block: 8px;
+  }
 }
 
 .event__article .article-body__quote .title {
@@ -45,6 +57,28 @@
   display: flex;
   flex-direction: column;
   gap: 2.5rem;
+
+  @include media(">=site-1101") {
+    /* the column stays on the screen while the text scrolls: under the header when it is shown; a column taller than
+     the window is held by its lower edge, so the booking stays in view (--sticky-h: js/modules/stickyFit.js) */
+    position: sticky;
+    top: min(calc(var(--stick,0px) + 1rem),calc(100vh - var(--sticky-h,0px) - 1rem));
+    padding-block: 0;
+    margin-block: var(--section-space);
+    transition: top .32s var(--ease-glide);
+  }
+
+  @include media("<=site-1100") {
+    /* narrower screens: the text first, the authors and the gathering after it */
+    order: 0;
+    padding-bottom: var(--section-space);
+  }
+
+  @include media("<=site-700") {
+    gap: 32px;
+    padding-top: var(--section-space-phone);
+    padding-bottom: var(--section-space-phone);
+  }
 }
 
 .article {
@@ -73,6 +107,10 @@
   gap: 1.5rem;
   align-items: center;
 
+  @include media("<=site-700") {
+    gap: 16px;
+  }
+
   /* any proportions fill the circle; the crop leans to the top, where faces are (style="--focus:50% 40%" moves it) */
   &__photo {
     flex: none;
@@ -81,6 +119,11 @@
     object-fit: cover;
     object-position: var(--focus,50% 25%);
     border-radius: 50%;
+
+    @include media("<=site-700") {
+      width: 80px;
+      height: 80px;
+    }
   }
 
   &__body {
@@ -102,16 +145,6 @@
 }
 
 @include media(">=site-1101") {
-  /* the column stays on the screen while the text scrolls: under the header when it is shown; a column taller than
-     the window is held by its lower edge, so the booking stays in view (--sticky-h: js/modules/stickyFit.js) */
-  .event__side.article__side {
-    position: sticky;
-    top: min(calc(var(--stick,0px) + 1rem),calc(100vh - var(--sticky-h,0px) - 1rem));
-    padding-block: 0;
-    margin-block: var(--section-space);
-    transition: top .32s var(--ease-glide);
-  }
-
   /* low windows (stickyFit.js): smaller portraits and gaps, so the whole column fits */
   .event__side.article__side.is-compact,
   .article__side.is-compact .article__block {
@@ -140,47 +173,10 @@
   }
 }
 
-@include media("<=site-1100") {
-  .event {
-    &__facts .article__reactions {
-      padding-inline: 8px 0;
-    }
-
-    /* narrower screens: the text first, the authors and the gathering after it */
-    &__side.article__side {
-      order: 0;
-      padding-bottom: var(--section-space);
-    }
-  }
-}
-
 @include media("<=site-700") {
-  .event__article .article-body__lead {
-    font-size: 16px;
-  }
-
-  .article-body__quote {
-    padding-block: 8px;
-  }
-
   .event {
     &__article .article-body__caption {
       font-size: 12px;
-    }
-
-    &__side.article__side {
-      gap: 32px;
-      padding-top: var(--section-space-phone);
-      padding-bottom: var(--section-space-phone);
-    }
-  }
-
-  .author {
-    gap: 16px;
-
-    &__photo {
-      width: 80px;
-      height: 80px;
     }
   }
 }

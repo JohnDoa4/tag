@@ -2,31 +2,34 @@
 
 /* Home: follow us */
 .follow {
+  background: var(--color-sand);
+
+  @include media(">=site-701") {
+    padding-block: var(--section-space);
+  }
+
   &__row {
     display: grid;
     grid-template-columns: repeat(3,1fr);
     gap: var(--card-space);
 
-    a {
-      display: flex;
-      gap: 0.9375rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--color-green-mid-a5b29e);
+    @include media("<=site-700") {
+      /* follow rows */
+      grid-template-columns: 1fr;
+      gap: 0;
     }
   }
-}
 
-@include media("<=site-700") {
-  /* follow rows */
-  .follow__row {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-}
+  &__link {
+    display: flex;
+    gap: 0.9375rem;
+    align-items: center;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-green-mid-a5b29e);
 
-@include media("<=site-700") {
-  .follow__row a {
-    padding: 12px 0;
+    @include media("<=site-700") {
+      padding: 12px 0;
+    }
   }
 }
 
@@ -39,34 +42,28 @@
     margin-right: -.2em;
   }
 
-  &__row {
-    b .arrow {
+  &__go {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    font-weight: 400;
+
+    .arrow {
       margin: 0;
       vertical-align: middle;
     }
+  }
 
-    b {
-      display: flex;
-      align-items: center;
-      margin-left: auto;
-      font-weight: 400;
-    }
-
-    /* "Find us in between": 50px icons on the web; icon and arrow centred on the cap height of Josefin Sans
+  /* "Find us in between": 50px icons on the web; icon and arrow centred on the cap height of Josefin Sans
    (its line box sits low, so the box centre is ~0.11em below the visual centre of the letters) */
-    a {
-      align-items: center;
-    }
-
-    a>.follow__icon,
-    a>b {
-      transform: translateY(-.11em);
-    }
+  &__link>&__icon,
+  &__link>&__go {
+    transform: translateY(-.11em);
   }
 }
 
 @include media(">=site-701") {
-  .follow__row a>.follow__icon {
+  .follow__link>.follow__icon {
     width: 3.125rem;
     height: 3.125rem;
     margin-right: 0;
@@ -74,19 +71,9 @@
 }
 
 @include media("<=site-700") {
-  .follow__row a>.follow__icon {
+  .follow__link>.follow__icon {
     width: 32px;
     height: 32px;
     margin-right: 0;
-  }
-}
-
-.follow {
-  background: var(--color-sand);
-}
-
-@include media(">=site-701") {
-  .follow {
-    padding-block: var(--section-space);
   }
 }

@@ -2,6 +2,7 @@
   Photo viewer, one for the site.
   Markup: <dialog data-lightbox>; any button[data-lightbox-open] opens it. The picture is the one in the button's item
   (its parent); the caption is the item's <figcaption>, or else its name (h3) with the line under it (p).
+  The viewer itself: .lightbox__image and .lightbox__caption (a second line is .lightbox__line).
   data-lightbox-open="phone": for phones only, the viewer closes if the screen grows wider.
   Arrows, keys and swipes step through all items.
 */
@@ -21,8 +22,8 @@ export default (root = document) => {
 
   if (!dialog || !openers.length) return;
 
-  const image = dialog.querySelector('.lightbox__figure img');
-  const caption = dialog.querySelector('figcaption');
+  const image = dialog.querySelector('.lightbox__image');
+  const caption = dialog.querySelector('.lightbox__caption');
   const phone = window.matchMedia('(max-width: 700px)');
   let source = null;
   let closing = false;
@@ -44,6 +45,7 @@ export default (root = document) => {
     if (line) {
       const small = document.createElement('small');
 
+      small.className = 'lightbox__line';
       small.textContent = line.textContent;
       caption.append(small);
     }

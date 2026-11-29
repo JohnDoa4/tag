@@ -9,6 +9,21 @@
   align-items: start;
   padding: 0 var(--page-side) var(--section-space);
 
+  @include media("<=site-1100") {
+    grid-template-columns: minmax(0,1fr) 20rem;
+    gap: 2.5rem;
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-900") {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  @include media("<=site-700") {
+    gap: calc(var(--section-space-phone) * 2);
+    padding: 0 var(--page-side-phone) var(--section-space-phone);
+  }
+
   &__form,
   &__section,
   &__fields {
@@ -24,6 +39,10 @@
   &__section--ruled {
     padding-top: 2.5rem;
     border-top: 1px solid var(--line);
+
+    @include media("<=site-700") {
+      padding-top: 32px;
+    }
   }
 
   .title {
@@ -43,6 +62,21 @@
   border: 1px solid var(--line);
   transition: top .32s var(--ease-glide);
 
+  @include media("<=site-1100") {
+    padding: 1.5rem;
+  }
+
+  @include media("<=site-900") {
+    /* one column: the order first, so the "Pay" button stays at the end */
+    position: static;
+    order: -1;
+  }
+
+  @include media("<=site-700") {
+    gap: 16px;
+    padding: 24px 16px;
+  }
+
   &__items {
     padding: 0;
     margin: 0;
@@ -55,6 +89,15 @@
     align-items: center;
     padding-block: 1rem;
     border-top: 1px solid var(--line);
+
+    @include media("<=site-700") {
+      /* the price goes under the name, so the name has room */
+      display: grid;
+      grid-template-areas: "image body" "image price";
+      grid-template-columns: auto minmax(0,1fr);
+      gap: 8px 16px;
+      align-content: center;
+    }
   }
 
   &__image {
@@ -62,6 +105,12 @@
     width: 4.5rem;
     height: 5.625rem;
     object-fit: cover;
+
+    @include media("<=site-700") {
+      grid-area: image;
+      width: 56px;
+      height: 70px;
+    }
   }
 
   &__body {
@@ -70,6 +119,10 @@
     flex-direction: column;
     gap: .375rem;
     min-width: 0;
+
+    @include media("<=site-700") {
+      grid-area: body;
+    }
   }
 
   &__meta {
@@ -127,69 +180,16 @@
   }
 }
 
-@include media("<=site-1100") {
-  .checkout {
-    grid-template-columns: minmax(0,1fr) 20rem;
-    gap: 2.5rem;
-    padding-inline: var(--gutter);
-  }
-
-  .summary {
-    padding: 1.5rem;
-  }
-}
-
-/* one column: the order first, so the "Pay" button stays at the end */
-@include media("<=site-900") {
-  .checkout {
-    grid-template-columns: minmax(0,1fr);
-  }
-
-  .summary {
-    position: static;
-    order: -1;
-  }
-}
-
 @include media("<=site-700") {
   .checkout {
-    gap: calc(var(--section-space-phone) * 2);
-    padding: 0 var(--page-side-phone) var(--section-space-phone);
-
     &__form,
     &__section,
     &__fields {
       gap: 24px;
     }
-
-    &__section--ruled {
-      padding-top: 32px;
-    }
   }
 
   .summary {
-    gap: 16px;
-    padding: 24px 16px;
-
-    /* the price goes under the name, so the name has room */
-    &__item {
-      display: grid;
-      grid-template-areas: "image body" "image price";
-      grid-template-columns: auto minmax(0,1fr);
-      gap: 8px 16px;
-      align-content: center;
-    }
-
-    &__image {
-      grid-area: image;
-      width: 56px;
-      height: 70px;
-    }
-
-    &__body {
-      grid-area: body;
-    }
-
     &__price {
       grid-area: price;
     }

@@ -14,6 +14,11 @@
   margin-top: calc(var(--header-h) * -1);
   isolation: isolate;
 
+  @include media("<=site-700") {
+    grid-template-rows: minmax(calc(var(--header-h) + 24px),1fr) auto minmax(24px,1fr);
+    padding-inline: var(--page-side-phone);
+  }
+
   &__art {
     position: absolute;
     inset: 0;
@@ -39,6 +44,11 @@
     text-align: center;
     background: var(--color-cream);
 
+    @include media("<=site-700") {
+      gap: 16px;
+      padding: 24px;
+    }
+
     &[hidden] {
       display: none;
     }
@@ -48,6 +58,11 @@
     margin: 0;
     margin-bottom: calc(var(--label-space) - 1.5rem);
     color: var(--muted);
+
+    @include media("<=site-700") {
+      /* the card has 16px between its parts here, the same as the label space */
+      margin-bottom: 0;
+    }
   }
 
   .confirm__title {
@@ -60,6 +75,10 @@
     font: 400 1rem/1.5 var(--sans);
     color: var(--muted);
     text-wrap: balance;
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 }
 
@@ -69,6 +88,10 @@
     width: 100%;
     font-size: .875rem;
     text-align: left;
+
+    @include media("<=site-700") {
+      font-size: 14px;
+    }
   }
 
   &--receipt .ticket__top,
@@ -154,25 +177,7 @@ html.is-intro-running .confirm__card {
 }
 
 @include media("<=site-700") {
-  .confirm {
-    grid-template-rows: minmax(calc(var(--header-h) + 24px),1fr) auto minmax(24px,1fr);
-    padding-inline: var(--page-side-phone);
-
-    &__card {
-      gap: 16px;
-      padding: 24px;
-    }
-
-    &__lead {
-      font-size: 14px;
-    }
-  }
-
   .ticket {
-    &--receipt {
-      font-size: 14px;
-    }
-
     /* long values wrap on a narrow screen */
     &--receipt .ticket__value {
       line-height: 1.3;
@@ -186,12 +191,5 @@ html.is-intro-running .confirm__card {
     &--receipt .ticket__value--sum {
       font-size: 20px;
     }
-  }
-}
-
-@include media("<=site-700") {
-  /* the card has 16px between its parts here, the same as the label space */
-  .confirm__eyebrow {
-    margin-bottom: 0;
   }
 }

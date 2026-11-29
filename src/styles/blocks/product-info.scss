@@ -6,14 +6,30 @@
   padding: var(--section-space) 10rem;
   margin-inline: auto;
 
+  @include media("<=site-1100") {
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    padding: var(--section-space-phone) var(--page-side-phone);
+  }
+
   &__item {
     padding-block: 1.5rem;
     border-top: 1px solid var(--line);
+
+    @include media("<=site-700") {
+      padding-block: 16px;
+    }
   }
 
   .product-info__title {
     margin: 0;
     color: var(--ink);
+
+    @include media("<=site-700") {
+      margin-bottom: 8px;
+    }
   }
 
   &__text {
@@ -21,28 +37,8 @@
     font: 400 1rem/1.5 var(--sans);
     color: var(--muted);
     text-wrap: pretty;
-  }
-}
 
-@include media("<=site-1100") {
-  .product-info {
-    padding-inline: var(--gutter);
-  }
-}
-
-@include media("<=site-700") {
-  .product-info {
-    padding: var(--section-space-phone) var(--page-side-phone);
-
-    &__item {
-      padding-block: 16px;
-    }
-
-    .product-info__title {
-      margin-bottom: 8px;
-    }
-
-    &__text {
+    @include media("<=site-700") {
       font-size: 14px;
     }
   }

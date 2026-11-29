@@ -1,225 +1,172 @@
 @use "abstracts" as *;
 
-/* Newsletter block */
+/*
+  Subscription block (phones: Figma 935:5507), the same on every page:
+  <section class="section newsletter-section"><div class="wrap newsletter">…<form class="newsletter__form">
+*/
+.newsletter-section {
+  background: none;
+
+  @include media(">=site-701") {
+    padding-block: var(--section-space);
+  }
+}
+
+.page--calendar .newsletter-section {
+  padding-block: var(--section-space);
+
+  @include media("<=site-700") {
+    padding-block: var(--section-space-phone);
+  }
+}
+
 .newsletter {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 5rem;
   align-items: end;
 
-  h2 {
+  @include media("<=site-1050") {
+    gap: 2.5rem;
+  }
+
+  @include media("<=site-700") {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  &__title {
     margin: var(--label-space) 0;
   }
 
-  &>div>p:last-child {
-    font-size: 0.75rem;
+  &__lead {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-ink);
+
+    @include media("<=site-700") {
+      font-size: 16px;
+
+      /* beats the line height base.scss gives all text on phones; the same below */
+      line-height: 1.5 !important;
+    }
   }
 
-  form>label {
+  &__label {
     font-size: .75rem;
     text-transform: uppercase;
     letter-spacing: .12em;
-  }
 
-  &__email {
-    display: flex;
-    margin: 0.5rem 0 1.25rem;
-    border-bottom: 1px solid var(--ink);
-
-    input {
-      width: 100%;
-      min-width: 0;
-      padding: 0.875rem 0;
-      font-size: 1rem;
-      color: var(--ink);
-      background: none;
-      border: 0;
-    }
-  }
-}
-
-.checkbox {
-  display: flex;
-  gap: 0.625rem;
-  align-items: start;
-  font-size: .75rem !important;
-  text-transform: none !important;
-  letter-spacing: 0 !important;
-
-  input {
-    margin-top: 0.3125rem;
-    accent-color: var(--accent);
-  }
-}
-
-@include media("<=site-1050") {
-  .newsletter {
-    gap: 2.5rem;
-  }
-}
-
-@include media("<=site-700") {
-  .newsletter {
-    form>label {
-      margin: 0;
-    }
-
-    &__email {
-      margin: 12px 0 0;
-    }
-  }
-
-  .checkbox {
-    margin: 12px 0 0;
-  }
-}
-
-.newsletter {
-  &__email {
-    button .arrow {
-      margin: 0;
-      vertical-align: middle;
-    }
-
-    button {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.3125rem 0.875rem;
-      font-size: 1.75rem;
-      background: transparent;
-      border: 0;
-    }
-  }
-
-  &>div>p:not(.eyebrow) {
-    font-size: 1rem;
-    line-height: 1.7 !important;
-    color: var(--color-ink);
-  }
-}
-
-@include media(">=site-701") {
-  /* Desktop vertical rhythm: 100px top and bottom for every home block.
-   Calendar keeps its tuned top gap under the hero; shop adds 40px for the torn edges (visible space 100px). */
-
-  /* 100px at 1440 and below; 6.25rem scales with the page on wider screens, like the type does */
-  #newsletter {
-    padding-block: var(--section-space);
-  }
-}
-
-.newsletter-section {
-  background: none !important;
-}
-
-@include media("<=site-700") {
-  /* ===== Mobile, all pages: subscription block (Figma 935:5507) and footer (Figma 935:5534) =====
-   moved here from calendar-v1.css so that every page shows the same block */
-
-  /* subscription block: 16px between eyebrow, heading and text; 40px before the form */
-  .newsletter {
-    grid-template-columns: 1fr;
-    gap: 40px;
-
-    &>div>p:not(.eyebrow) {
-      font-size: 16px;
-      line-height: 1.5 !important;
-    }
-
-    .newsletter__email {
-      margin: 8px 0 0;
-    }
-
-    .checkbox {
-      gap: 10px;
-      padding: 16px 0 0;
-      margin: 0;
-      font-size: 12px;
-    }
-
-    .checkbox span {
-      font-size: 12px;
-      line-height: 1.5 !important;
-    }
-
-    form>label:not(.checkbox) {
+    @include media("<=site-700") {
       display: block;
+      margin: 0;
       font-size: 12px;
       line-height: 1 !important;
       letter-spacing: 2px;
     }
+  }
 
-    .newsletter__email input {
+  /* the same as .field: white while typing, no frame, the line stays */
+  &__email {
+    display: flex;
+    margin: .5rem 0 1.25rem;
+    border-bottom: 1px solid var(--ink);
+    transition: background-color .2s var(--ease-soft);
+
+    &:focus-within {
+      padding-inline: .75rem;
+      margin-inline: -.75rem;
+      background: var(--color-white);
+    }
+
+    @include media("<=site-700") {
+      margin: 8px 0 0;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    min-width: 0;
+    padding: .875rem 0;
+    font-size: 1rem;
+    color: var(--ink);
+    background: none;
+    border: 0;
+
+    &:focus,
+    &:focus-visible {
+      outline: none;
+    }
+
+    @include media("<=site-700") {
       height: 44px;
       min-height: 0;
       padding-block: 0;
       font-size: 16px;
       line-height: 1;
     }
+  }
 
-    .newsletter__email button {
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .3125rem .875rem;
+    font-size: 1.75rem;
+    background: transparent;
+    border: 0;
+
+    .arrow {
+      margin: 0;
+      vertical-align: middle;
+    }
+
+    @include media("<=site-700") {
       height: 44px;
       padding: 0 14px;
       line-height: 1 !important;
     }
   }
 
-  .page--home .newsletter__form .newsletter__email+.checkbox {
-    margin-top: 0;
+  /* one answer line on every page */
+  &__status {
+    min-height: 1.6em;
+    margin: 1rem 0 0;
+    font-size: .875rem;
+    color: var(--accent);
+
+    /* the empty answer takes no room (it stays in the page, so screen readers hear it when it is filled) */
+    &:empty {
+      position: absolute;
+      min-height: 0;
+      margin: 0;
+    }
   }
 }
 
-/* one answer line on every page */
-.newsletter .newsletter__status {
-  min-height: 1.6em;
-  margin: 1rem 0 0;
-  font-size: .875rem;
-  color: var(--accent);
-}
+/* the consent under the form */
+.checkbox {
+  display: flex;
+  gap: .625rem;
+  align-items: start;
+  font-size: .75rem;
 
-/* ---------- list rows (Figma 742:443) ---------- */
-
-/* newsletter: no own background, the rhythm of the sections */
-.page--calendar .newsletter-section {
-  padding-block: var(--section-space);
-  background: none;
-}
-
-@include media("<=site-700") {
-  .page--calendar .newsletter-section {
-    padding-block: var(--section-space-phone);
-  }
-}
-
-@include media(">=site-701") {
-  /* desktop vertical rhythm: 100px (scales like the type above 1440) + torn edge height for Three small steps */
-  .page--calendar .newsletter-section {
-    padding-block: var(--section-space);
-  }
-}
-
-/* the same as .field: white while typing, no frame, the line stays */
-.newsletter {
-  &__email {
-    transition: background-color .2s var(--ease-soft);
-  }
-
-  .newsletter__email:focus-within {
-    padding-inline: .75rem;
-    margin-inline: -.75rem;
-    background: var(--color-white);
-  }
-
-  &__email .newsletter__input:focus,
-  &__email .newsletter__input:focus-visible {
-    outline: none;
-  }
-
-  /* the empty answer takes no room (it stays in the page, so screen readers hear it when it is filled) */
-  .newsletter__status:empty {
-    position: absolute;
-    min-height: 0;
+  @include media("<=site-700") {
+    gap: 10px;
+    padding: 16px 0 0;
     margin: 0;
+    font-size: 12px;
+  }
+
+  &__input {
+    margin-top: .3125rem;
+    accent-color: var(--accent);
+  }
+
+  &__text {
+    @include media("<=site-700") {
+      font-size: 12px;
+      line-height: 1.5 !important;
+    }
   }
 }

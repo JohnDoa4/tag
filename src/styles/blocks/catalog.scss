@@ -7,6 +7,14 @@
   padding: 0 var(--page-side) var(--section-space);
   margin-inline: auto;
 
+  @include media("<=site-1100") {
+    padding-inline: var(--gutter);
+  }
+
+  @include media("<=site-700") {
+    padding: 0 var(--page-side-phone) var(--section-space-phone);
+  }
+
   &__list {
     --catalog-gap: var(--card-space);
 
@@ -16,6 +24,10 @@
     padding: 0;
     margin: 0;
     list-style: none;
+
+    @include media("<=site-700") {
+      flex-flow: column nowrap;
+    }
   }
 
   &__item {
@@ -35,21 +47,9 @@
   }
 }
 
-@include media("<=site-1100") {
-  .catalog {
-    padding-inline: var(--gutter);
-  }
-}
-
 @include media("<=site-700") {
   /* the room above comes from the title block (page-head.css) */
   .catalog {
-    padding: 0 var(--page-side-phone) var(--section-space-phone);
-
-    &__list {
-      flex-flow: column nowrap;
-    }
-
     &__item,
     &__item:nth-last-child(4):nth-child(3n+1),
     &__item:nth-last-child(4):nth-child(3n+1)~.catalog__item,

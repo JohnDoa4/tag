@@ -10,71 +10,67 @@
   padding: 0;
   margin: 0;
   list-style: none;
+
+  @include media(">=site-701", "<=site-900") {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  @include media("<=site-700") {
+    /* team on phones: two columns; a tap on a card opens the photo viewer */
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
 }
 
 .member {
+  position: relative;
+  min-width: 0;
+
   &__photo {
     aspect-ratio: 1122/1402;
     margin-bottom: 1rem;
     overflow: hidden;
 
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .8s var(--ease-soft);
+    @include media("<=site-700") {
+      margin-bottom: 8px;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--ease-soft);
+  }
+
+  &__name {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  &__role {
+    margin: 0;
+    font: 400 1rem/1.5 var(--sans);
+    color: var(--color-moss-grey);
+
+    @include media("<=site-700") {
+      font-size: 14px;
     }
   }
 }
 
 @media (hover:hover) {
-  .member:hover .member__photo img {
+  .member:hover .member__image {
     transform: scale(1.06);
   }
 }
 
-.is-still .member__photo img {
+.is-still .member__image {
   transform: none;
   transition: none;
 }
 
-.page .member h3 {
-  margin: 0;
-  color: var(--ink);
-}
-
-.member p {
-  margin: 0;
-  font: 400 1rem/1.5 var(--sans);
-  color: var(--color-moss-grey);
-}
-
-@include media(">=site-701", "<=site-900") {
-  .member-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-}
-
-@include media("<=site-700") {
-  .member p {
-    font-size: 14px;
-  }
-
-  /* team on phones: two columns; a tap on a card opens the photo viewer */
-  .member-grid {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .member__photo {
-    margin-bottom: 8px;
-  }
-}
-
 /* the tap target of a team card exists on phones only (no viewer on wider screens) */
 .member {
-  position: relative;
-  min-width: 0;
-
   &__open {
     position: absolute;
     inset: 0;
@@ -85,11 +81,9 @@
     cursor: pointer;
     background: transparent;
     border: 0;
-  }
-}
 
-@include media("<=site-700") {
-  .member__open {
-    display: block;
+    @include media("<=site-700") {
+      display: block;
+    }
   }
 }

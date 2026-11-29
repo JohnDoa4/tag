@@ -3,22 +3,10 @@
 /* Home: recommendations */
 .recommendations {
   display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: var(--card-space);
 
-  article>p:not(.recommendations__kind) {
-    margin: 0.875rem 0 1.25rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  &__image {
-    margin-bottom: 1.375rem;
-    object-fit: cover;
-    mix-blend-mode: normal;
-  }
-}
-
-@include media("<=site-700") {
-  .recommendations {
+  @include media("<=site-700") {
     display: flex;
     padding-inline: var(--gutter);
     margin-inline: calc(var(--gutter) * -1);
@@ -26,18 +14,38 @@
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
+  }
 
+  @include media(">=site-701", "<=site-1050") {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  &__image {
+    /* Read, watch, think: four cells, pictures 4:5 */
+    max-height: none;
+    aspect-ratio: 4/5;
+    margin-bottom: 1.375rem;
+    object-fit: cover;
+    mix-blend-mode: normal;
+
+    @include media("<=site-700") {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4/5;
+      margin-bottom: 12px;
+    }
+  }
+}
+
+@include media("<=site-700") {
+  .recommendations {
     &::-webkit-scrollbar {
       display: none;
     }
 
-    article {
+    &__item {
       flex: 0 0 300px;
       scroll-snap-align: start;
-    }
-
-    article>p:not(.recommendations__kind) {
-      display: none;
     }
 
     .text-link {
@@ -51,38 +59,14 @@
 }
 
 @include media(">=site-701") {
-  #read {
+  .section.read-section {
     padding-block: var(--section-space);
-  }
-}
-
-/* Read, watch, think: four cells, pictures 4:5 */
-.recommendations {
-  grid-template-columns: repeat(4,1fr);
-  gap: var(--card-space);
-
-  &__image {
-    max-height: none;
-    aspect-ratio: 4/5;
-  }
-}
-
-@include media(">=site-701", "<=site-1050") {
-  .recommendations {
-    grid-template-columns: repeat(2,1fr);
   }
 }
 
 @include media("<=site-700") {
   .recommendations {
-    &__image {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 4/5;
-      margin-bottom: 12px;
-    }
-
-    h3 {
+    &__title {
       margin-top: 4px;
     }
   }
@@ -93,15 +77,13 @@
   &--home .recommendations .recommendations__photo {
     margin-bottom: 1.375rem;
     overflow: hidden;
+
+    @include media("<=site-700") {
+      margin-bottom: 12px;
+    }
   }
 
-  &--home .recommendations .recommendations__photo img {
+  &--home .recommendations__photo .recommendations__image {
     margin-bottom: 0;
-  }
-}
-
-@include media("<=site-700") {
-  .page--home .recommendations .recommendations__photo {
-    margin-bottom: 12px;
   }
 }
