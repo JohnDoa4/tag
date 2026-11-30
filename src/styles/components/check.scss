@@ -1,6 +1,6 @@
 @use "abstracts" as *;
 
-/* Checkbox with its text.
+/* Checkbox with its text. Every checkbox on the site is this one; the calendar filter uses .check__box for its radios.
    <label class="check"><input class="check__box" type="checkbox"><span class="check__text">…</span></label> */
 .check {
   display: flex;

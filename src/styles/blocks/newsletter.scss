@@ -78,7 +78,7 @@
     }
 
     @include media("<=site-700") {
-      margin: 8px 0 0;
+      margin: 8px 0 16px;
     }
   }
 
@@ -138,33 +138,6 @@
       position: absolute;
       min-height: 0;
       margin: 0;
-    }
-  }
-}
-
-/* the consent under the form */
-.checkbox {
-  display: flex;
-  gap: .625rem;
-  align-items: start;
-  font-size: .75rem;
-
-  @include media("<=site-700") {
-    gap: 10px;
-    padding: 16px 0 0;
-    margin: 0;
-    font-size: 12px;
-  }
-
-  &__input {
-    margin-top: .3125rem;
-    accent-color: var(--accent);
-  }
-
-  &__text {
-    @include media("<=site-700") {
-      font-size: 12px;
-      line-height: 1.5;
     }
   }
 }
