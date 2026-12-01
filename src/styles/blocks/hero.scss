@@ -268,7 +268,9 @@
 @supports (view-timeline-name:--hero) and (animation-range:exit-crossing 0% exit-crossing 100%) {
   /* Smooth parallax: the browser ties both layers to the scroll position itself (same frame as the page, no script lag).
    0 -> 100% = the hero leaving the top of the screen. 70% is the share the photo holds back, 90deg the flare turn;
-   hero-v3.has-js repeats both numbers for browsers without scroll-driven animations. */
+   js/modules/hero.js repeats both numbers for browsers without scroll-driven animations.
+   The photo also grows on the way: --hero-zoom is the final scale, set by the script from data-hero-zoom
+   (percent) on the section; 1.2 (20%) without the attribute. */
   .hero {
     view-timeline-inset: 0;
     view-timeline-name: --hero;
@@ -466,13 +468,14 @@ html.is-intro-running .hero__copy.hero__copy--plate {
   }
 }
 
+/* the scale stands after the move: the zoom does not change the parallax distance */
 @keyframes home-hero-lag {
   from {
-    transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0) scale(1);
   }
 
   to {
-    transform: translate3d(0,70%,0);
+    transform: translate3d(0,70%,0) scale(var(--hero-zoom,1.2));
   }
 }
 

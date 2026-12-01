@@ -1,9 +1,11 @@
 /*
   Photo hero of every page (styles: styles/blocks/hero.scss).
   - load intro: photo (fade and zoom out), header, texts, once the pictures and fonts are ready;
-  - parallax and a turning flare (CSS where the browser can, this script otherwise);
+  - parallax, a zoom of the photo and a turning flare (CSS where the browser can, this script otherwise);
   - .hero-fold: full screen first, then it folds so the content below shows.
   Markup: [data-hero] with .hero__bg and an optional .hero__flare; [data-back] is a "back" or "close" link.
+  data-hero-zoom="20" on [data-hero]: how much (percent) the photo grows while the hero leaves the screen;
+  without the attribute it is 20, "0" turns the zoom off.
   A page without a hero marks the block that arrives with [data-intro]; pictures to wait for are
   [data-intro-photo] inside it.
 */
@@ -12,6 +14,14 @@ import { isStill, prefersReducedMotion } from '../utils/motion.js';
 
 const LAG = 0.7; // keep in step with the home-hero keyframes in styles/blocks/hero.scss
 const TURN = 90;
+const ZOOM = 20;
+
+// the final scale of the photo: 1.2 for 20%; a missing or wrong value means the default
+const readZoom = (hero) => {
+  const percent = Number.parseFloat(hero.dataset.heroZoom);
+
+  return 1 + (Number.isFinite(percent) && percent >= 0 ? percent : ZOOM) / 100;
+};
 
 const initBackLink = (link) => {
   // return to the page the visitor came from; the link itself is the fallback
@@ -83,7 +93,7 @@ const initIntro = (hero, layers) => {
   });
 };
 
-const initParallax = (hero, background, flare) => {
+const initParallax = (hero, background, flare, zoom) => {
   let queued = false;
 
   const draw = () => {
@@ -98,7 +108,9 @@ const initParallax = (hero, background, flare) => {
     const height = hero.offsetHeight;
     const position = Math.max(0, Math.min(height, window.scrollY - hero.offsetTop));
 
-    background.style.transform = `translate3d(0,${position * LAG}px,0)`;
+    const scale = height ? 1 + ((zoom - 1) * position) / height : 1;
+
+    background.style.transform = `translate3d(0,${position * LAG}px,0) scale(${scale})`;
 
     if (flare) {
       flare.style.transform = `translate(-50%,-50%) rotate(${height ? (TURN * position) / height : 0}deg)`;
@@ -137,7 +149,9 @@ export default (root = document) => {
 
   const background = hero.querySelector('.hero__bg');
   const flare = hero.querySelector('.hero__flare');
+  const zoom = readZoom(hero);
 
+  hero.style.setProperty('--hero-zoom', zoom);
   initIntro(hero, [background, flare].filter(Boolean));
 
   // where the browser can link animations to scrolling, CSS moves the layers
@@ -145,6 +159,6 @@ export default (root = document) => {
     && CSS.supports('animation-range', 'exit-crossing 0% exit-crossing 100%');
 
   if (!cssParallax) {
-    initParallax(hero, background, flare);
+    initParallax(hero, background, flare, zoom);
   }
 };
